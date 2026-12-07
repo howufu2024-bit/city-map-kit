@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
 <title>鄰居小島元件示範</title>
 <style>
   body { font-family: system-ui, "Microsoft JhengHei", sans-serif; margin: 0 auto; max-width: 720px; padding: 16px; }
@@ -11,7 +12,7 @@
 </head>
 <body>
 <h1>鄰居小島元件示範</h1>
-<p>需用本機伺服器開啟（例如在 kits/widget 目錄執行 <code>npx --yes http-server -p 8000</code>（或 <code>python -m http.server 8000</code>），再開 http://localhost:8000/demo.html），因為元件用 fetch 讀 demo-status.json。</p>
+<p>需用本機伺服器開啟（在專案根目錄執行 <code>ROOT=kits/widget PORT=8974 node tools/dev-server.mjs</code>，再開 http://127.0.0.1:8974/demo.html），因為元件用 fetch 讀 demo-status.json。示範資料 5 筆，顯示 3 張，另 2 筆因網址不合格被過濾。</p>
 <div id="khmap-visit"></div>
 <script src="visit-widget.js" data-status="demo-status.json" defer></script>
 </body>

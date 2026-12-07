@@ -109,7 +109,7 @@ node -e "fetch('http://127.0.0.1:8972/data/items.json').then(r=>r.json()).then(j
 
 ### 步驟 5：編輯成自己的內容
 
-只改 `my-islands/src/` 內的檔案，改完重新組站，再重新整理瀏覽器：
+只改 `my-islands/src/` 內的檔案，改完重新組站，再重新整理瀏覽器（`layout.json` 的改法見下表與下面兩節）：
 
 ```
 node tools/platform/build_islands.mjs --src ../my-islands/src --out ../my-islands/site
@@ -119,7 +119,7 @@ node tools/platform/build_islands.mjs --src ../my-islands/src --out ../my-island
 
 | 檔案 | 編輯什麼 |
 |---|---|
-| `src/layout.json` | 島：每座島一個物件，欄位 `id`、`name`、`en`、`color`（調色盤編號）、`hex`（`[q, r]` 格座標；`free` 版型為 `pos` 座標）。`bridges` 為 `"auto"` 時依相鄰關係自動連橋，也可列出 `[島 id, 島 id]` 配對。`seed` 決定裝飾的亂數 |
+| `src/layout.json` | 島（從零改寫整份檔時的最小欄位見下方「改寫 `layout.json`」）：每座島一個物件，欄位 `id`、`name`、`en`、`color`（調色盤編號）、`hex`（`[q, r]` 格座標；`free` 版型為 `pos` 座標）。`bridges` 為 `"auto"` 時依相鄰關係自動連橋，也可列出 `[島 id, 島 id]` 配對。`seed` 決定裝飾的亂數 |
 | `src/content.json` | 內容：`items` 陣列，每筆 `id`、`island`（必須是 layout 裡存在的島 id）、`title`、`title_en`、`type`、`model`（建築外型）、`content`（`summary` 必填，另有 `facts`、`timeline`、`owner`、`featured`、`sources` 等） |
 | `src/site.config.json` | 站名（`name`）、品牌色（`brand.color`）、頁尾（`footer`）、網址（`url`） |
 | `src/content-schema.json` | 內容欄位的定義，一般不用改 |
@@ -131,6 +131,22 @@ node tools/platform/build_islands.mjs --src ../my-islands/src --out ../my-island
 ```
 node -e "JSON.parse(require('fs').readFileSync(process.argv[1],'utf8')); console.log('VALID')" ../my-islands/src/content.json
 ```
+
+#### 改寫 `layout.json`
+
+整份從零改寫時，只替換 `islands`（有需要時連同 `bridges`），其餘的鍵照抄範本保留，不要刪：
+
+| 鍵 | 是否必填 | 範本的值 | 說明 |
+|---|---|---|---|
+| `version` | 必填 | `1` | 必須等於 1 |
+| `preset` | 必填 | `"hex"` | `hex` 或 `free`，與答案檔的 `shape` 對應；改了要同步改每座島用 `hex` 或 `pos` |
+| `seed` | 選填 | `20261129` | 裝飾亂數種子，整數；刪掉會改用預設值，島上的裝飾排列跟著變 |
+| `scale` | 選填 | `10` | 整體縮放，正數 |
+| `hex` | 選填 | `{ "radius": 2.02, "spacing": 2.28, "path": 1.8, "inner": 1.36 }` | 蜂巢格尺寸，只能有這四個鍵，都是正數；`preset` 為 `free` 時改為 `free` 區塊，沒有這個鍵 |
+| `islands` | 必填 | 12 座島 | 至少 1 座；每座島必填 `id`、`name`、`color`（0 至 5 的調色盤編號）、座標（`hex` 的 `[q, r]` 或 `free` 版的 `pos`）；`en`（英文名）選填，範本有填 |
+| `bridges` | `hex` 選填、`free` 必填 | `"auto"` | `hex` 只接受 `"auto"`（依相鄰關係自動連橋）；`free` 必須列出 `[島 id, 島 id]` 配對 |
+
+從 `src/layout.json` 複製一份，只動 `islands`，是最不會出錯的做法；缺 `version` 或 `preset` 組站會失敗，錯誤訊息開頭為 `layout：version`、`layout：preset`。
 
 #### 刪除一座島
 
@@ -178,7 +194,20 @@ node -e "JSON.parse(require('fs').readFileSync(process.argv[1],'utf8')); console
 
 ### 瀏覽器自動驗收（選做，維護者用）
 
-`tools/platform/probe_islands.mjs` 可在 Chrome 內檢查島數、項目數與主控台錯誤，借用外部安裝的 playwright-core 與 Chrome（路徑用環境變數 `PW_DIR`、`CHROME_PATH` 指定，或寫在被忽略的 `.local-paths.json`，兩者都沒有時以結束碼 2 結束並印出設定方式），用法見檔頭說明。一般站長用上面的 `curl` 結構檢查即可；本專案尚未把這個探針納入手冊試跑。
+`tools/platform/probe_islands.mjs` 可在 Chrome 內檢查島數、項目數、橋數與主控台錯誤。它借用外部安裝的 playwright-core 與 Chrome，路徑由兩個環境變數指定，或寫在被忽略的 `.local-paths.json`（兩者都沒有時以結束碼 2 結束並印出設定方式）：
+
+| 變數 | 內容 | 範例（Git Bash） | 範例（PowerShell） |
+|---|---|---|---|
+| `PW_DIR` | playwright-core 套件的資料夾，也就是 `node_modules` 底下的 `playwright-core`（不是 `playwright`），例如在某個專案執行過 `npm install playwright-core` 後的那個資料夾 | `export PW_DIR="/path/to/node_modules/playwright-core"` | `$env:PW_DIR = "path/to/node_modules/playwright-core"` |
+| `CHROME_PATH` | Chrome 執行檔 | macOS：`export CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"`；Linux：`export CHROME_PATH="/usr/bin/google-chrome"`；Windows（Git Bash）：`export CHROME_PATH="C:/Program Files/Google/Chrome/Application/chrome.exe"` | `$env:CHROME_PATH = "C:/Program Files/Google/Chrome/Application/chrome.exe"` |
+
+路徑含空格時整個值要加引號；Windows 路徑用正斜線，可避免反斜線被 shell 當成跳脫字元。先用步驟 4 的指令把 `site/` 預覽伺服器開著，再執行（預期值依實際內容調整，範本是 12 座島、48 筆內容、23 座橋）：
+
+```
+node tools/platform/probe_islands.mjs --url http://127.0.0.1:8972/ --expect '{"islands":12,"items":48,"bridges":23}'
+```
+
+PowerShell 的單引號內可直接放雙引號，同一行指令可原樣使用。全部相符輸出一行 JSON 並以結束碼 0 結束；不符為 1，用法或環境錯誤為 2；`--help` 印出用法與範例。`--expect` 的鍵可用 `islands`、`items`、`bridges`、`labels`、`card`、`links`、`ui`，沒列出的鍵不檢查；另外固定檢查主控台錯誤為 0。一般站長用上面的 `curl` 結構檢查即可，這個探針給維護者與想看畫面是否載入完成的人用。
 
 ## 雲端路徑
 

@@ -234,3 +234,23 @@ test("第三型尚未提供時，--type city 回 exit 2（步驟 6 之前）", a
   const r = await run(["--type", "city", "--city", "cities/x", "--pipeline-only"], { runner: stubRunner().runner });
   assert.equal(r.code, 2);
 });
+
+test("visit-static：保留網域與帶路徑、埠號的網址在寫檔前被擋下，不產生輸出目錄（結束碼 1）", async () => {
+  const dir = tmp();
+  try {
+    const bads = ["https://my-site.invalid", "https://localhost", "https://intranet.local", "https://my-site.example.com/blog", "https://my-site.example.com:8443", "https://192.168.0.1"];
+    for (const url of bads) {
+      const ans = join(dir, "a.json");
+      writeFileSync(ans, JSON.stringify({ type: "visit-static", site: { name: { zh: "測試" }, url } }), "utf8");
+      const out = join(dir, "out-" + bads.indexOf(url));
+      const r = await run(["--answers", ans, "--out", out], { runner: createRunner({ env: {} }) });
+      assert.equal(r.code, 1, url);
+      assert.match(r.err, /答案：site\.url：網址不合格/, url);
+      assert.equal(existsSync(out), false, "不得寫出半成品：" + url);
+    }
+    // 合格網址仍通過驗證
+    assert.deepEqual(validateAnswers({ type: "visit-static", site: { name: { zh: "測試" }, url: "https://my-site.example.com" } }), []);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

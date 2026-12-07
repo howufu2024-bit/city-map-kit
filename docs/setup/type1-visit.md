@@ -17,7 +17,7 @@
 
 ### 步驟 1：寫答案檔
 
-在專案根目錄建立檔案 `answers-visit.json`，內容如下（網域 `my-portfolio.example.com` 是範例，之後換成你的真網址；必須是 `https://` 開頭、沒有路徑）：
+建立答案檔 `answers-visit.json`。建議放在專案資料夾之外（例如專案上一層的 `../answers-visit.json`），否則它會成為 clone 裡的未追蹤檔；下面的指令都以 `../answers-visit.json` 為例，放別處就換成實際路徑。內容如下（網域 `my-portfolio.example.com` 是範例，之後換成你的真網址）：
 
 ```json
 {
@@ -38,7 +38,7 @@
 |---|---|---|
 | `site.name.zh` | 是 | 站名，1 至 40 字 |
 | `site.name.en` | 否 | 英文站名 |
-| `site.url` | 是 | 網站根網址，`https://` 開頭、不帶路徑 |
+| `site.url` | 是 | 網站根網址，`https://` 開頭、不帶路徑與埠號。必須是真實可解析的公開網域：`.invalid`、`.test`、`.example`、`.local`、`localhost`、內網網域與 IP 位址都會被拒收（名冊同一份規則）。想先試跑又還沒有網域時，用 `.com` 之類的網域暫代，例如 `https://my-portfolio.example.com`，上線前再換 |
 | `site.kind` | 否 | `travel-map`、`policy`、`community`、`portfolio`、`other` 之一，預設 `other` |
 | `site.color` | 否 | 代表色 `#rrggbb`，預設 `#ff8fab` |
 | `site.city` | 否 | 所在城市，中英文各一個字串 |
@@ -46,7 +46,7 @@
 ### 步驟 2：先 dry-run
 
 ```
-npm run setup -- --answers answers-visit.json --out ../my-visit-site --dry-run
+npm run setup -- --answers ../answers-visit.json --out ../my-visit-site --dry-run
 ```
 
 預期輸出（結束碼 0，沒有寫任何檔）：
@@ -70,7 +70,7 @@ npm run setup -- --answers answers-visit.json --out ../my-visit-site --dry-run
 ### 步驟 3：正式產生
 
 ```
-npm run setup -- --answers answers-visit.json --out ../my-visit-site
+npm run setup -- --answers ../answers-visit.json --out ../my-visit-site
 ```
 
 預期輸出末段（結束碼 0）：
@@ -97,8 +97,10 @@ api/visit/status               狀態檔（沒有副檔名，內容是 JSON）
 
 | 訊息 | 處理 |
 |---|---|
-| `輸出目錄已存在且非空：…，請換一個目錄` | 換新的目錄名稱，或自行刪除舊目錄 |
+| `輸出目錄已存在且非空：…，請換一個目錄` | 換新的目錄名稱，或自行刪除舊目錄。自查失敗時輸出目錄已經寫入，重跑前一定要先刪除（或換目錄），否則會看到這則訊息 |
 | `答案：site.url：必須是空字串或 https:// 開頭的網址` | 網址要 `https://` 開頭 |
+| `答案：site.url：網址不合格：不接受本機、內網或保留網域` | 網址用了 `.invalid`、`localhost`、`.local` 等保留網域。這類錯誤在寫檔前就被擋下，不會留下輸出目錄，改答案檔後直接重跑 |
+| `答案：site.url：網址不合格：只能是網站根網址…` | 網址帶了路徑、查詢、埠號，只留 `https://網域` |
 | `答案：site.url：串門子站必須填 https:// 網址（名冊只接受 https 網域）` | 第一型網址不能留空 |
 | 自查出現「不通過」 | 訊息會附原因（例如 `kind` 值不合格），改答案檔後換新目錄重跑 |
 
@@ -129,7 +131,7 @@ curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:8971/api/visit/status
 ROOT=kits/widget PORT=8974 node tools/dev-server.mjs
 ```
 
-瀏覽器開 `http://127.0.0.1:8974/demo.html`，會看到讀取 `kits/widget/demo-status.json` 畫出的鄰居卡片。注意：`demo.html` 頁面文字建議的 `npx` 指令會下載套件，不要用，以本步驟的 `dev-server.mjs` 為準。沒有瀏覽器時，用 `curl` 確認示範頁與資料檔都存在：
+瀏覽器開 `http://127.0.0.1:8974/demo.html`，會看到讀取 `kits/widget/demo-status.json` 畫出的鄰居卡片。示範資料檔有 5 筆，畫面顯示 3 張卡片：另外 2 筆刻意放了不合格的網址（`javascript:` 與 `http://`），元件依規則過濾掉，不顯示也不報錯。沒有瀏覽器時，用 `curl` 確認示範頁與資料檔都存在：
 
 ```
 curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:8974/demo.html
@@ -194,7 +196,7 @@ npx wrangler deploy
 也可以用答案檔走精靈（`"type": "visit-worker"`，只需要 `site.name`、`site.url`）：
 
 ```
-npm run setup -- --answers answers-worker.json
+npm run setup -- --answers ../answers-worker.json
 ```
 
 預期輸出：

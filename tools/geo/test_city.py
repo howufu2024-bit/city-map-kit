@@ -112,5 +112,29 @@ with tempfile.TemporaryDirectory() as tmp:
     check('進度：快取存在時印 skip', any('demo_q skip' in l for l in lines), lines)
     check('進度行純 ASCII', all(all(ord(c) < 128 for c in l) for l in lines), lines)
 
+# 9. fetch_osm 退避：預設 5、15、30、60、60 秒，之後沿用最後一個；6 次都失敗時只在前 5 次失敗後等候（共 170 秒），並印 giving up
+BACKOFF_CODE = '''
+import sys, os, json
+sys.path.insert(0, %r)
+import fetch_osm as F
+F.RAW = %r
+F.GAP = 0
+slept = []
+F.time.sleep = lambda s: slept.append(s)
+print(json.dumps([F.backoff_seconds(i) for i in range(8)]))
+F.post = lambda ep, q: (0, b"not json")
+try:
+    F.fetch("demo_b", "q")
+except SystemExit as e:
+    print("EXIT", e)
+print(json.dumps(slept))
+'''
+with tempfile.TemporaryDirectory() as tmp:
+    rc, out, err = run_py(BACKOFF_CODE % (HERE, tmp), unset=['CITY_DIR'])
+    out_lines = out.splitlines()
+    check('退避：序列 5、15、30、60、60、60、60、60', '[5.0, 15.0, 30.0, 60.0, 60.0, 60.0, 60.0, 60.0]' in out_lines, out)
+    check('退避：6 次失敗後以 giving up 結束', any(l.startswith('EXIT giving up on demo_b') for l in out_lines), out)
+    check('退避：每次請求前等 GAP，前 5 次失敗後各等 5、15、30、60、60 秒，第 6 次失敗後不再等', bool(out_lines) and out_lines[-1] == json.dumps([0, 5.0, 0, 15.0, 0, 30.0, 0, 60.0, 0, 60.0, 0]), out)
+
 print('失敗 %d 項' % len(fails))
 sys.exit(1 if fails else 0)

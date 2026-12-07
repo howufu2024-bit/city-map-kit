@@ -71,7 +71,7 @@ node tools/platform/check_shot_states.mjs --ctl shots/ctl1,shots/ctl2,shots/ctl3
 ## 三、遠端防護與 workflow 檢查
 
 1. 會組出遠端指令的只有 `tools/setup/cloud.mjs`；所有外部指令只經 `tools/setup/runner.mjs`。測試、模擬與試跑一律使用注入的替身或 `record:` 模式，不 spawn 遠端行程。
-2. 靜態檢查 workflow。`create-city.yml` 的位置不固定：可執行位置 `.github/workflows/create-city.yml`，或移到非執行位置後的 `templates/city-kit/workflows/create-city.yml`；測試與匯出工具一律經 `tools/setup/workflow_path.mjs` 依序找第一個存在的檔（兩處都沒有時報錯並列出兩個路徑），下列指令的 `<create-city.yml 的路徑>` 填實際位置：
+2. 靜態檢查 workflow。`create-city.yml` 在私人維護 repo 目前放在非執行位置 `templates/city-kit/workflows/create-city.yml`（公開 repo 匯出時才落到 `.github/workflows/create-city.yml`）；舊位置 `.github/workflows/create-city.yml` 仍列為候選；測試與匯出工具一律經 `tools/setup/workflow_path.mjs` 依序找第一個存在的檔（兩處都沒有時報錯並列出兩個路徑），下列指令的 `<create-city.yml 的路徑>` 填實際位置：
 
    ```
    node tools/setup/check_workflow.mjs <create-city.yml 的路徑>

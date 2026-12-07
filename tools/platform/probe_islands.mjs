@@ -7,7 +7,9 @@
 //       card（{ item, rows }：以 __kh.items.open(item) 開卡後，card.open() 等於該 id、card.rows() 等於 rows，clear() 後 card.open() 為 null）。
 // 另外固定檢查：主控台錯誤為 0、__kh.islands.select(第 1 島 id) 後 selected() 等於該 id、clear() 後為 null。
 // 用法：node tools/platform/probe_islands.mjs --url http://127.0.0.1:8960/ --expect '{"islands":3,"items":3,"bridges":3,"labels":3}'
-// 全部相符 exit 0，不符 exit 1，用法或環境錯誤 exit 2。
+// --expect 範例（範本站：12 座島、48 筆內容、23 座橋）：--expect '{"islands":12,"items":48,"bridges":23}'；沒列出的鍵不檢查。
+// 環境：PW_DIR 指向 playwright-core 資料夾，CHROME_PATH 指向 Chrome 執行檔（Windows 例：C:/Program Files/Google/Chrome/Application/chrome.exe）。
+// 全部相符 exit 0，不符 exit 1，用法或環境錯誤 exit 2；--help 印出用法並 exit 0。
 import { createRequire } from "node:module";
 import { existsSync } from "node:fs";
 import { playwrightPaths } from "./local_paths.mjs";
@@ -18,6 +20,24 @@ const arg = (n, d) => {
   const i = process.argv.indexOf(n);
   return i < 0 ? d : process.argv[i + 1];
 };
+const USAGE = [
+  "用法：node tools/platform/probe_islands.mjs --url <網址前綴，結尾含 /> --expect '<JSON 物件>'",
+  "",
+  "範例（範本站：12 座島、48 筆內容、23 座橋）：",
+  `  node tools/platform/probe_islands.mjs --url http://127.0.0.1:8972/ --expect '{"islands":12,"items":48,"bridges":23}'`,
+  "",
+  `--expect 是 JSON 物件，鍵可用：${KEYS.join("、")}；沒列出的鍵不檢查。另外固定檢查主控台錯誤為 0。`,
+  `  只檢查島數與項目數：--expect '{"islands":12,"items":48}'`,
+  `  不比對數值，只做固定檢查：--expect '{}'`,
+  "",
+  "環境：環境變數 PW_DIR 指向 playwright-core 資料夾，CHROME_PATH 指向 Chrome 執行檔（Windows 例：C:/Program Files/Google/Chrome/Application/chrome.exe），",
+  "或寫在被忽略的 .local-paths.json。缺值時以結束碼 2 結束並印出設定方式。",
+  "結束碼：0 全部相符，1 不符，2 用法或環境錯誤。",
+].join(String.fromCharCode(10));
+if (process.argv.includes("--help") || process.argv.includes("-h")) {
+  console.log(USAGE);
+  process.exit(0);
+}
 const base = arg("--url");
 let expect;
 try {
@@ -26,7 +46,7 @@ try {
   expect = null;
 }
 if (!base || !expect || typeof expect !== "object" || Array.isArray(expect)) {
-  console.error("用法：--url <網址前綴，結尾含 /> --expect '<JSON 物件>'");
+  console.error(USAGE);
   process.exit(2);
 }
 const unknown = Object.keys(expect).filter((k) => !KEYS.includes(k));

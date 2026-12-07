@@ -25,6 +25,8 @@
 - macOS、Linux、Git Bash：`export PYTHON=".venv/bin/python"`
 - Windows PowerShell：`$env:PYTHON = ".venv\Scripts\python.exe"`
 
+路徑含空格時，整個值要用引號包住（上面兩行的引號就是為此；沒有引號時 shell 會在空格處切開）。設定只對目前的終端機視窗有效，新開視窗要重設；未設定且沒有 `--python` 時，使用 PATH 上的 `python`。
+
 缺套件時第一個用到 numpy 或 shapely 的步驟會失敗，訊息含 `ModuleNotFoundError: No module named 'numpy'`，並印出該步驟的重跑指令；安裝套件或設定 `PYTHON` 後重跑即可。
 
 ### 步驟 1：查 OSM 的行政區名稱與層級
@@ -116,7 +118,7 @@ npm run setup -- --answers answers-city.json --dry-run
 npm run setup -- --answers answers-city.json
 ```
 
-預期輸出依序出現下列幾段（結束碼 0；Overpass 需要連網，請求之間至少間隔 2 秒，失敗會自動換備用端點）。耗時視端點狀況而定：順利時約 5 至 15 分鐘，端點壅塞時單條查詢會在 20 至 30 分鐘後以 giving up 整段失敗（見下方「等待多久、何時算失敗」），下面範例的耗時是順利時的樣子。`fetch_osm` 步驟每條查詢開始與結束各印一行進度（英文，耗時與嘗試次數都在行內），所以等待時看得到程式在做什麼：
+預期輸出依序出現下列幾段（結束碼 0；Overpass 需要連網，請求之間至少間隔 2 秒，失敗會自動換備用端點）。耗時視端點狀況而定：順利時約 5 至 15 分鐘；端點壅塞時，單條查詢最多嘗試 6 次，每次失敗後依 5、15、30、60、60 秒的順序等候再換端點。端點立刻回錯（502、連線被拒）時，約 3 分鐘就以 giving up 整段放棄；端點每次都等滿 300 秒才逾時，約 33 分鐘後放棄（見下方「等待多久、何時算失敗」），下面範例的耗時是順利時的樣子。`fetch_osm` 步驟每條查詢開始與結束各印一行進度（英文，耗時與嘗試次數都在行內），所以等待時看得到程式在做什麼：
 
 ```
 已建立城市包：
@@ -166,11 +168,17 @@ Overpass 是公用服務，速度不固定：連江縣實測縣界（`county`）
 | 項目 | 數值與處理 |
 |---|---|
 | 單次嘗試逾時 | 300 秒（環境變數 `OVERPASS_MAX_TIME` 可調，單位秒）。逾時算該次失敗，自動換下一個備用端點 |
-| 單條查詢上限 | 最多 6 次嘗試，最長約 30 分鐘；6 次都失敗時印 `giving up on <名稱>` 並以非 0 結束，這才是真正的失敗 |
-| 何時可以中斷 | 看到同一條查詢連續 3 次 `try N failed`，且原因是 502、Gateway Timeout 或逾時，就是端點壅塞，可以按 Ctrl+C 中斷，不必等滿 6 次（等滿約 20 至 30 分鐘）。另一種情形：同一條查詢的 `start` 之後超過 15 分鐘沒有 `done` 也沒有 `try N failed`，同樣中斷 |
+| 單次失敗後的等候 | 依序 5、15、30、60、60 秒（指數退避，第 6 次失敗後不再等；環境變數 `OVERPASS_BACKOFF` 可改，逗號分隔的秒數）。每次請求前另有 2 秒間隔 |
+| 單條查詢上限 | 最多 6 次嘗試；端點立刻回錯時約 3 分鐘用完，每次都等滿逾時則約 33 分鐘；6 次都失敗時印 `giving up on <名稱>` 並以非 0 結束，這才是真正的失敗 |
+| 何時可以中斷 | 看到同一條查詢連續 3 次 `try N failed`，且原因是 502、Gateway Timeout 或逾時，就是端點壅塞，可以按 Ctrl+C 中斷，不必等滿 6 次。另一種情形：同一條查詢的 `start` 之後超過 15 分鐘沒有 `done` 也沒有 `try N failed`，同樣中斷 |
 | 中斷或看到 `giving up` 之後 | 兩條路擇一，看到 `giving up` 時不必再重跑：（1）改用離線快取（下一段）；（2）換時段重跑第一段（建議避開台灣時間白天高峰，指令見上），已抓好的查詢會印 `skip`，只重抓缺的。換時段重跑仍失敗，再走（1）。失敗訊息印的重跑指令可直接照抄（`npm run setup -- --type city --city cities/<id> --pipeline-only`，Python 以環境變數 `PYTHON` 指定，見步驟 0） |
 
 想讓程式更快放棄卡住的端點、換下一個：縮短單次等待，例如（Git Bash）`OVERPASS_MAX_TIME=120 npm run setup -- --type city --city cities/<id> --pipeline-only`，PowerShell 先 `$env:OVERPASS_MAX_TIME = "120"`。要指定別的 Overpass 端點，設 `OVERPASS_ENDPOINTS`（逗號分隔的完整網址，依序輪換），例如 `https://overpass.kumi.systems/api/interpreter`。
+
+**端點壅塞時 setup 會在數分鐘內就放棄**：6 次嘗試的等候合計只有 170 秒，所以端點持續回 502 時，一條查詢約 3 分鐘就印 `giving up on <名稱>` 並結束，不是卡住。這時的補救順序：
+
+1. 記下訊息裡的查詢名稱（例如 `roads_main`），過幾分鐘後用 `fetch_osm.py --only <名稱>` 只補抓這一條（指令見下一段）。
+2. 缺的查詢都補齊後，用 `--pipeline-only` 續跑，已抓好的查詢會印 `skip`：`npm run setup -- --type city --city cities/<id> --pipeline-only`。
 
 只重抓單一條查詢（不用跑完整第一段）：
 

@@ -8,9 +8,11 @@ HTTP 一律透過 curl（本機 Python 的 urllib/hashlib 匯入會崩潰）。
 進度：每條查詢開始與結束各印一行到 stderr（純 ASCII，含耗時與嘗試次數），例：
           [fetch_osm] roads_main start (tries up to 6, per-try timeout 300s)
           [fetch_osm] roads_main done: ok, 2411 elements, 187.3s, tries=2
-單條查詢逾時與失敗：每次嘗試最多等 OVERPASS_MAX_TIME 秒（預設 300），失敗後輪換端點，最多 6 次；6 次都失敗即結束並印 giving up（單條最長約 30 分鐘）。
+單條查詢逾時與失敗：每次嘗試最多等 OVERPASS_MAX_TIME 秒（預設 300），失敗後等候一段時間（指數退避，預設 5、15、30、60、60 秒）再輪換端點重試，最多 6 次；6 次都失敗即結束並印 giving up。
+          端點立刻回錯（502、連線被拒）時，一條查詢約 3 分鐘就會放棄；端點每次都等滿逾時才失敗時，最長約 33 分鐘。
 環境變數：OVERPASS_ENDPOINTS（逗號分隔的端點網址，依序輪換；未設用內建順序）、
-          OVERPASS_MAX_TIME（單次 curl 逾時秒數，預設 300）、OVERPASS_GAP（請求間隔秒數，預設 2）。
+          OVERPASS_MAX_TIME（單次 curl 逾時秒數，預設 300）、OVERPASS_GAP（請求間隔秒數，預設 2）、
+          OVERPASS_BACKOFF（失敗後的等候秒數，逗號分隔，依序用於第 1、2、… 次失敗；用完後沿用最後一個值，預設 5,15,30,60,60）。
 """
 import json
 import os
@@ -35,6 +37,9 @@ if os.environ.get('OVERPASS_ENDPOINTS'):
     ENDPOINTS = [e.strip() for e in os.environ['OVERPASS_ENDPOINTS'].split(',') if e.strip()]
 MAX_TIME = os.environ.get('OVERPASS_MAX_TIME', '300')
 GAP = float(os.environ.get('OVERPASS_GAP', '2'))
+BACKOFF = [5.0, 15.0, 30.0, 60.0, 60.0]
+if os.environ.get('OVERPASS_BACKOFF'):
+    BACKOFF = [float(x) for x in os.environ['OVERPASS_BACKOFF'].split(',') if x.strip()] or BACKOFF
 HDR = '[out:json][timeout:240];'
 OSM = C.CFG['osm']
 DEFAULT_QUERIES = ['coastline', 'water', 'roads_main', 'roads_tertiary', 'roads_num', 'rail_routes', 'stations', 'districts']
@@ -97,6 +102,11 @@ def post(endpoint, query):
     return r.returncode, r.stdout
 
 
+def backoff_seconds(attempt):
+    """第 attempt 次嘗試（從 0 起算）失敗後要等候的秒數：依 BACKOFF 取值，超出清單長度沿用最後一個，且不低於 GAP。"""
+    return max(BACKOFF[min(attempt, len(BACKOFF) - 1)], GAP)
+
+
 def progress(msg):
     """進度行寫 stderr 並立刻送出（setup 以 stderr 直通終端機，長時間等待時使用者看得到進度）。純 ASCII。"""
     sys.stderr.write('[fetch_osm] ' + msg + '\n')
@@ -127,8 +137,12 @@ def fetch(name, query):
             print('bad response', name, ep, str(j.get('remark', ''))[:100])
         except Exception as ex:
             print('fail', name, ep, rc, str(ex)[:80], body[:100])
-        progress('%s try %d failed (%.1fs elapsed), switching endpoint' % (name, attempt + 1, time.time() - t0))
-        time.sleep(max(5, GAP))
+        if attempt < 5:
+            wait = backoff_seconds(attempt)
+            progress('%s try %d failed (%.1fs elapsed), waiting %ds then switching endpoint' % (name, attempt + 1, time.time() - t0, wait))
+            time.sleep(wait)
+        else:
+            progress('%s try %d failed (%.1fs elapsed)' % (name, attempt + 1, time.time() - t0))
     progress('%s done: FAILED, %.1fs, tries=6' % (name, time.time() - t0))
     sys.exit('giving up on ' + name)
 

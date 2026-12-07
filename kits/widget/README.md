@@ -41,12 +41,13 @@
 
 ## 本機示範與測試
 
+在專案根目錄執行（與 [docs/setup/type1-visit.md](../../docs/setup/type1-visit.md) 步驟 5 相同，不下載任何套件）：
+
 ```
-cd kits/widget
-npx --yes http-server -p 8000
+ROOT=kits/widget PORT=8974 node tools/dev-server.mjs
 ```
 
-開啟 `http://localhost:8000/demo.html`。示範資料在 `demo-status.json`，含一筆不合法網址、一筆 http 網址與一筆不合法顏色。
+PowerShell：`$env:ROOT = "kits/widget"; $env:PORT = "8974"; node tools/dev-server.mjs`。開啟 `http://127.0.0.1:8974/demo.html`。示範資料在 `demo-status.json`，共 5 筆，畫面顯示 3 張：一筆不合法網址（`javascript:`）與一筆 `http://` 網址依規則被過濾，另有一筆不合法顏色，該卡改用預設色仍會顯示。
 
 單元測試（Node 內建測試器）：
 

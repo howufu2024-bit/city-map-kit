@@ -1,6 +1,7 @@
 // 選型精靈（第 6 階段計畫 2.3 節，平台規格 7.1）：第一題四選一，之後依型別追問；答案檔與互動共用同一組驗證。
 // 本檔只處理問答與驗證，不寫檔、不啟動子行程。
 import { reservedConflict } from "./reserved.mjs";
+import { parseOrigin } from "../../worker/src/visit-shared.js";
 
 // 第一題的選項順序固定（docs/SETUP.md 與測試都依此順序）
 export const TYPES = [
@@ -46,6 +47,14 @@ export function validateAnswers(a, reserved = []) {
   else if (!httpsOrEmpty(s.url)) bad("site.url", "必須是空字串或 https:// 開頭的網址");
   if (a.type === "visit-static" || a.type === "visit-worker") {
     if (!s.url) bad("site.url", "串門子站必須填 https:// 網址（名冊只接受 https 網域）");
+    else if (httpsOrEmpty(s.url)) {
+      // 與名冊、kits/static/check.mjs 同一份規則（parseOrigin）：寫檔前先擋掉 .invalid、localhost、內網、帶路徑或埠號的網址，避免寫出半成品
+      try {
+        parseOrigin(s.url, "網址");
+      } catch (e) {
+        bad("site.url", e.message);
+      }
+    }
   }
   if (s.api !== undefined && !httpsOrEmpty(s.api)) bad("site.api", "必須是空字串或 https:// 開頭的網址");
   if (s.color !== undefined && !(typeof s.color === "string" && COLOR_RE.test(s.color))) bad("site.color", "必須是 #rrggbb");

@@ -91,7 +91,8 @@ test("四個禁用詞在 7 份文件出現 0 次", () => {
 
 test("文件不含本機絕對路徑、Emoji 與 secret 樣式字串", () => {
   for (const d of DOCS) {
-    const t = text(d);
+    // 唯一的例外：type2-islands.md 的 Windows 版 Chrome 預設安裝路徑範例（CHROME_PATH 的說明用，不是本機路徑）
+    const t = text(d).split("C:/Program Files/Google/Chrome/Application/chrome.exe").join("");
     assert.equal(/\b[A-Za-z]:[\x5c/]/.test(t), false, `${d} 含磁碟機路徑`);
     assert.equal(/\p{Emoji_Presentation}/u.test(t), false, `${d} 含 Emoji`);
     assert.equal(/github_pat_|sim-setup-code/.test(t), false, `${d} 含疑似 secret`);
@@ -139,4 +140,22 @@ test("type3-city.md：walknet 警示說明、占位英文名、road-en、截圖�
   const wn = read("tools/geo/build_walknet.py");
   for (const k of ["無法修補", "口袋節點", "沒有停靠點的景點"]) assert.ok(wn.includes(k), `build_walknet.py 沒有 ${k}`);
   assert.ok(read("tools/platform/accept_city.mjs").includes("matsu-desktop-overview.png"));
+});
+
+// ---------------------------------------------------------------- 第 7 階段試架修正：手冊與程式一致
+test("試架修正：手冊敘述的退避、保留網域、示範頁、探針範例與程式一致", () => {
+  const fo = read("tools/geo/fetch_osm.py");
+  assert.ok(fo.includes("BACKOFF = [5.0, 15.0, 30.0, 60.0, 60.0]") && fo.includes("OVERPASS_BACKOFF"), "fetch_osm.py 的退避與手冊不符");
+  const t3 = text("docs/setup/type3-city.md");
+  assert.ok(t3.includes("5、15、30、60、60 秒") && t3.includes("--only <名稱>") && t3.includes("--pipeline-only") && t3.includes("`OVERPASS_BACKOFF`"));
+  assert.ok(t3.includes("路徑含空格") && text("docs/SETUP.md").includes("路徑含空格") && text("docs/SETUP.md").includes("`PYTHON` 環境變數"));
+  const t1 = text("docs/setup/type1-visit.md");
+  for (const k of ["`.invalid`", "`localhost`", "../answers-visit.json", "5 筆", "顯示 3 張"]) assert.ok(t1.includes(k), `type1-visit.md 缺 ${k}`);
+  const wr = read("kits/widget/README.md");
+  assert.ok(wr.includes("tools/dev-server.mjs") && !wr.includes("http-server"), "kits/widget/README.md 仍寫 http-server");
+  assert.ok(!read("kits/widget/demo.html").includes("http-server") && read("kits/widget/demo.html").includes('<link rel="icon" href="data:,">'));
+  const t2 = text("docs/setup/type2-islands.md");
+  for (const k of ["--expect '{\"islands\":12", "C:/Program Files/Google/Chrome/Application/chrome.exe", "`PW_DIR`", "改寫 `layout.json`", "`preset`", "`seed`", "`scale`"]) assert.ok(t2.includes(k), `type2-islands.md 缺 ${k}`);
+  assert.equal(t2.includes("尚未把這個探針納入手冊試跑"), false);
+  assert.ok(read("tools/platform/probe_islands.mjs").includes("--expect '{\"islands\":12"));
 });

@@ -61,6 +61,8 @@ python -m venv .venv
 
 `npm run setup` 只是 `node tools/setup/setup.mjs` 的捷徑（見根目錄 `package.json`），沒有安裝 npm 時直接用 `node tools/setup/setup.mjs`，參數相同。`npm run setup -- <參數>` 的兩個 `--` 是 npm 的規則，不能省。
 
+`PYTHON` 環境變數指定第三型使用的 Python 直譯器（優先於預設的 `python`，`--python` 參數又優先於它）。路徑含空格時，整個值要用引號包住，例如 `export PYTHON="/my tools/venv/bin/python"`，PowerShell 為 `$env:PYTHON = "my tools\venv\Scripts\python.exe"`；沒有引號時 shell 會把空格後的部分當成別的參數。設定只對目前的終端機視窗有效，新開視窗要重設。
+
 預覽伺服器會一直執行，要在另一個終端機視窗啟動，停止用 Ctrl+C。每個新開的終端機視窗都要先 `cd` 到專案根目錄，再下指令；工作目錄被重置（例如 AI 助理的每次指令）時，用絕對路徑。
 
 AI 助理或腳本需要把伺服器放到背景、之後再停止時：
