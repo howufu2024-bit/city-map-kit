@@ -1,0 +1,34 @@
+# 資料代理 Worker 設定範本：登入、投稿、收藏、即時到站與天氣。
+# 本檔全部是佔位值，部署前必須改成你自己帳號的資源。金鑰一律用 wrangler secret put 設定，不寫在這裡。
+# 建議用 npm run setup 與 tools/setup/cloud.mjs 取得並填入各項值，流程見 docs/setup/type3-city.md 與 worker/README.md。
+name = "REPLACE_ME_api_name"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+workers_dev = true
+# 要綁自己的網域時，加上 routes，例如：
+# routes = [{ pattern = "api.your-domain.example", custom_domain = true }]
+
+[[kv_namespaces]]
+binding = "CACHE"
+id = "REPLACE_WITH_KV_ID"
+
+# 登入、投稿、收藏用資料庫
+[[d1_databases]]
+binding = "DB"
+database_name = "REPLACE_ME_db_name"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[vars]
+# 允許呼叫的前端網址（逗號分隔）
+ALLOW_ORIGIN = "REPLACE_SITE_URL"
+# 主站網址：驗證投稿景點代碼時抓 /data/poi/poi-scene.json
+SITE_ORIGIN = "REPLACE_SITE_URL"
+# 審核後台的前端路徑：須與 web/ 底下的資料夾名稱一致
+ADMIN_PATH = "/admcenter/"
+# 管理者名單 ADMIN_IDS：格式為 provider:provider_sub，多筆以逗號分隔（例如 line:U1234,google:5678）。
+# 填你自己的帳號識別碼後取消註解；沒有填時沒有人是管理者。
+# ADMIN_IDS = "..."
+# 自動上架觸發的 GitHub 倉庫 GITHUB_REPO：格式為 帳號/倉庫名。GITHUB_TOKEN 另用 wrangler secret put 設定。
+# 要使用自動上架時取消註解並填值。
+# GITHUB_REPO = "..."

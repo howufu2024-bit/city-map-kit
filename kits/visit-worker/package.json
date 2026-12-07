@@ -1,0 +1,10 @@
+{
+  "name": "khmap-visit-worker-kit",
+  "private": true,
+  "type": "module",
+  "description": "串門子 Worker 包（khmap-visit/1）。vendor 目錄由 build.mjs 自動產生，請勿手改。",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/"
+  }
+}

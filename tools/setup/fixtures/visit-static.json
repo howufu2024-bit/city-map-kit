@@ -1,0 +1,10 @@
+{
+  "type": "visit-static",
+  "site": {
+    "name": { "zh": "我的作品集", "en": "My Portfolio" },
+    "url": "https://my-portfolio.example.org",
+    "kind": "portfolio",
+    "color": "#4fb3d9",
+    "city": { "zh": "台北", "en": "Taipei" }
+  }
+}

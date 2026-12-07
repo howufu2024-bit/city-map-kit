@@ -1,0 +1,1123 @@
+[
+  {
+    "id": "mz-0001",
+    "slug": "mazu-tianhou-temple",
+    "name": "馬祖境天后宮",
+    "kind": "spot",
+    "category": "temple",
+    "district": "南竿鄉",
+    "address": "連江縣南竿鄉馬祖村4-1號",
+    "lat": 26.158251,
+    "lng": 119.91815,
+    "summary": "南竿香火最盛的媽祖廟，神像曾隨登山隊登上聖母峰。",
+    "highlights": [
+      "每日 6:00 至 20:30 開放",
+      "2009 年媽祖金身登上聖母峰後供奉於此",
+      "殿口有階梯，輪椅使用者僅能在殿外參拜"
+    ],
+    "best_time": [
+      "morning",
+      "afternoon"
+    ],
+    "hours": "6:00-20:30",
+    "indoor": true,
+    "featured": false,
+    "tags": [
+      "廟宇",
+      "媽祖"
+    ],
+    "sources": [
+      {
+        "url": "https://taiwan.net.tw/m1.aspx?id=A12-00339&sNo=0001127",
+        "title": "馬祖境天后宮 > 連江縣(馬祖) > 交通部觀光署",
+        "accessed": "2026-11-30"
+      }
+    ],
+    "confidence": "medium",
+    "x": -2323.7,
+    "z": -3333.9,
+    "geocode": {
+      "method": "research"
+    }
+  },
+  {
+    "id": "mz-0002",
+    "slug": "jinsha-settlement",
+    "name": "津沙聚落",
+    "kind": "spot",
+    "category": "historic",
+    "district": "南竿鄉",
+    "address": "連江縣南竿鄉津沙村",
+    "lat": 26.146118,
+    "lng": 119.91321,
+    "summary": "雲台山下的石屋漁村，舊屋轉作酒館民宿，適合傍晚散步。",
+    "highlights": [
+      "聚落分澳中、東邊山、西邊山、溪底 4 區",
+      "村裡有百年老榕樹",
+      "海邊防空洞改裝成公廁"
+    ],
+    "best_time": [
+      "afternoon",
+      "dinner"
+    ],
+    "hours": "全天開放",
+    "indoor": false,
+    "featured": false,
+    "tags": [
+      "聚落",
+      "夕陽"
+    ],
+    "sources": [
+      {
+        "url": "https://taiwan.net.tw/m1.aspx?id=A12-00337&sNo=0001127",
+        "title": "津沙聚落 > 連江縣(馬祖) > 交通部觀光署",
+        "accessed": "2026-11-30"
+      }
+    ],
+    "confidence": "medium",
+    "x": -2817.4,
+    "z": -1992.3,
+    "geocode": {
+      "method": "research"
+    }
+  },
+  {
+    "id": "mz-0003",
+    "slug": "tiebao-fort",
+    "name": "鐵堡",
+    "kind": "spot",
+    "category": "historic",
+    "district": "南竿鄉",
+    "address": "連江縣南竿鄉仁愛村西側，通往津沙的海濱車道下方",
+    "lat": 26.142005,
+    "lng": 119.92089,
+    "summary": "孤立海岸礁岩上的地下化戰地據點，需走棧道與石階下行。",
+    "highlights": [
+      "全天免費參觀",
+      "內有地下石室、坑道與砲座",
+      "公車站距入口直線約 37 公尺"
+    ],
+    "best_time": [
+      "morning",
+      "afternoon"
+    ],
+    "hours": "全天開放",
+    "indoor": false,
+    "featured": false,
+    "tags": [
+      "戰地",
+      "免費"
+    ],
+    "sources": [
+      {
+        "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0001127&id=C100_406",
+        "title": "鐵堡 > 連江縣(馬祖) > 交通部觀光署",
+        "accessed": "2026-11-30"
+      }
+    ],
+    "confidence": "medium",
+    "x": -2049.9,
+    "z": -1537.5,
+    "geocode": {
+      "method": "research"
+    }
+  },
+  {
+    "id": "mz-0004",
+    "slug": "yuntai-mountain",
+    "name": "雲台山",
+    "kind": "spot",
+    "category": "viewpoint",
+    "district": "南竿鄉",
+    "address": "連江縣南竿鄉雲台山",
+    "lat": 26.150492,
+    "lng": 119.92306,
+    "summary": "南竿制高點，山頂平台可遠望北竿，山上設有軍情館。",
+    "highlights": [
+      "海拔 248 公尺",
+      "軍情館開放 9:00-11:00、14:00-17:00",
+      "軍情館僅限本國國民入內"
+    ],
+    "best_time": [
+      "morning",
+      "afternoon"
+    ],
+    "hours": "雲台山軍情館 09:00-11:00、14:00-17:00",
+    "indoor": false,
+    "featured": false,
+    "tags": [
+      "制高點",
+      "戰地"
+    ],
+    "sources": [
+      {
+        "url": "https://taiwan.net.tw/m1.aspx?id=C100_399&sNo=0001016",
+        "title": "雲台山 > 觀光景點 > 交通部觀光署",
+        "accessed": "2026-11-30"
+      }
+    ],
+    "confidence": "medium",
+    "x": -1833.0,
+    "z": -2476.0,
+    "geocode": {
+      "method": "research"
+    }
+  },
+  {
+    "id": "mz-0005",
+    "slug": "dahan-stronghold",
+    "name": "大漢據點",
+    "kind": "spot",
+    "category": "historic",
+    "district": "南竿鄉",
+    "address": "連江縣南竿鄉鐵板海岸線（近北海坑道）",
+    "lat": 26.140628,
+    "lng": 119.92906,
+    "summary": "南竿南岸的三層砲陣地據點，保存戰備坑道與砲位。",
+    "highlights": [
+      "1976 年 3 月竣工",
+      "主、支坑道合計 230 公尺",
+      "最底層設有 4 座砲陣地"
+    ],
+    "best_time": [
+      "morning",
+      "afternoon"
+    ],
+    "hours": "08:00-17:00",
+    "indoor": false,
+    "featured": false,
+    "tags": [
+      "戰地",
+      "坑道"
+    ],
+    "sources": [
+      {
+        "url": "https://taiwan.net.tw/m1.aspx?id=A12-00335&sNo=0001016",
+        "title": "大漢據點 > 觀光景點 > 交通部觀光署",
+        "accessed": "2026-11-30"
+      }
+    ],
+    "confidence": "medium",
+    "x": -1233.3,
+    "z": -1385.3,
+    "geocode": {
+      "method": "research"
+    }
+  },
+  {
+    "id": "mz-0006",
+    "slug": "qinbi-village",
+    "name": "芹壁聚落",
+    "kind": "spot",
+    "category": "historic",
+    "district": "北竿鄉",
+    "address": "連江縣北竿鄉芹壁村",
+    "lat": 26.224782,
+    "lng": 119.98366,
+    "summary": "依山面海、層層堆疊的閩東石屋群，是北竿最具代表的聚落。",
+    "highlights": [
+      "2001 年整修後重新開放",
+      "屋頂排水口「鯽魚嘴」是閩北建築特色",
+      "全天開放，無障礙廁所 1 間"
+    ],
+    "best_time": [
+      "morning",
+      "afternoon"
+    ],
+    "hours": "全天開放",
+    "indoor": false,
+    "featured": false,
+    "tags": [
+      "聚落",
+      "拍照",
+      "石屋"
+    ],
+    "sources": [
+      {
+        "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0001127&id=C100_395",
+        "title": "芹壁村 > 連江縣(馬祖) > 交通部觀光署",
+        "accessed": "2026-11-30"
+      },
+      {
+        "url": "https://www.matsu-nsa.gov.tw/zh-TW/attractions/1447",
+        "title": "芹壁聚落 - 馬祖國家風景區管理處",
+        "accessed": "2026-11-30"
+      }
+    ],
+    "confidence": "high",
+    "x": 4223.7,
+    "z": -10690.5,
+    "geocode": {
+      "method": "research"
+    }
+  },
+  {
+    "id": "mz-0007",
+    "slug": "bishan-viewing-deck",
+    "name": "壁山觀景台",
+    "kind": "spot",
+    "category": "viewpoint",
+    "district": "北竿鄉",
+    "address": "連江縣北竿鄉壁山",
+    "lat": 26.225091,
+    "lng": 119.99251,
+    "summary": "馬祖最高山的山腰平台，可俯望塘岐、北竿機場與周邊島嶼。",
+    "highlights": [
+      "海拔 298 公尺",
+      "全天開放",
+      "霧季視野常被濃霧遮蔽"
+    ],
+    "best_time": [
+      "morning",
+      "afternoon"
+    ],
+    "hours": "全天開放",
+    "indoor": false,
+    "featured": false,
+    "tags": [
+      "高點",
+      "眺望"
+    ],
+    "sources": [
+      {
+        "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0001127&id=C100_405",
+        "title": "壁山 > 連江縣(馬祖) > 交通部觀光署",
+        "accessed": "2026-11-30"
+      }
+    ],
+    "confidence": "medium",
+    "x": 5108.2,
+    "z": -10724.7,
+    "geocode": {
+      "method": "research"
+    }
+  },
+  {
+    "id": "mz-0008",
+    "slug": "war-peace-memorial-hall",
+    "name": "戰爭和平紀念公園主題館",
+    "kind": "spot",
+    "category": "museum",
+    "district": "北竿鄉",
+    "address": "連江縣北竿鄉后澳村1-2號",
+    "lat": 26.220592,
+    "lng": 120.00854,
+    "summary": "介紹戰地政務時期民眾生活與軍事歷史的主題展館。",
+    "highlights": [
+      "2010 年落成，2023 年推動優化升級",
+      "每週三休館",
+      "服務台可借語音導覽筆"
+    ],
+    "best_time": [
+      "morning",
+      "afternoon"
+    ],
+    "hours": "08:30-12:30、13:30-17:00；每週三休館",
+    "indoor": true,
+    "featured": false,
+    "tags": [
+      "戰地",
+      "展館",
+      "雨天"
+    ],
+    "sources": [
+      {
+        "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0001127&id=A12-00340",
+        "title": "戰爭和平紀念公園主題館 > 連江縣(馬祖) > 交通部觀光署",
+        "accessed": "2026-11-30"
+      }
+    ],
+    "confidence": "medium",
+    "x": 6710.3,
+    "z": -10227.2,
+    "geocode": {
+      "method": "research"
+    }
+  },
+  {
+    "id": "mz-0009",
+    "slug": "tanghou-beach",
+    "name": "塘后道沙灘",
+    "kind": "spot",
+    "category": "beach",
+    "district": "北竿鄉",
+    "address": "連江縣北竿鄉塘后道沙灘",
+    "lat": 26.222827,
+    "lng": 120.00476,
+    "summary": "細白沙灘緊鄰北竿機場，可近看飛機升降。",
+    "highlights": [
+      "沙灘長數百公尺",
+      "漲潮時被海水淹沒，退潮後才露出",
+      "每年 3 至 9 月為藍眼淚觀賞期"
+    ],
+    "best_time": [
+      "morning",
+      "afternoon"
+    ],
+    "indoor": false,
+    "featured": false,
+    "tags": [
+      "沙灘",
+      "機場",
+      "藍眼淚"
+    ],
+    "sources": [
+      {
+        "url": "https://taiwan.net.tw/m1.aspx?id=A12-00589&sNo=0001016",
+        "title": "塘后道沙灘 > 觀光景點 > 交通部觀光署",
+        "accessed": "2026-11-30"
+      }
+    ],
+    "confidence": "medium",
+    "x": 6332.5,
+    "z": -10474.3,
+    "geocode": {
+      "method": "research"
+    }
+  },
+  {
+    "id": "mz-0010",
+    "slug": "dongju-lighthouse",
+    "name": "東莒島燈塔",
+    "kind": "spot",
+    "category": "landmark",
+    "district": "莒光鄉",
+    "address": "連江縣莒光鄉福正村56之1號",
+    "lat": 25.964048,
+    "lng": 119.99058,
+    "summary": "臺灣最早以花崗岩砌成的燈塔，立於東莒東北角高地。",
+    "highlights": [
+      "1875 年完工",
+      "旁有約 30 公尺長的防風矮牆",
+      "夏令 9 時至 18 時、冬令 9 時至 17 時，週一不開放"
+    ],
+    "best_time": [
+      "morning",
+      "afternoon"
+    ],
+    "hours": "夏令(4/1-10/31) 09:00-18:00；冬令(11/1-3/31) 09:00-17:00；每週一不開放",
+    "indoor": false,
+    "featured": false,
+    "tags": [
+      "燈塔",
+      "古蹟"
+    ],
+    "sources": [
+      {
+        "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0001016&id=A12-00212",
+        "title": "東莒島燈塔 > 觀光景點 > 交通部觀光署",
+        "accessed": "2026-11-30"
+      },
+      {
+        "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0042290",
+        "title": "東莒島 > 交通部觀光署",
+        "accessed": "2026-11-30"
+      }
+    ],
+    "confidence": "high",
+    "x": 4915.3,
+    "z": 18139.9,
+    "geocode": {
+      "method": "research"
+    }
+  },
+  {
+    "id": "mz-0011",
+    "slug": "dapu-stone-inscription",
+    "name": "大埔石刻",
+    "kind": "spot",
+    "category": "historic",
+    "district": "莒光鄉",
+    "address": "連江縣莒光鄉大坪村大埔聚落",
+    "lat": 25.946459,
+    "lng": 119.96714,
+    "summary": "明代紀錄擒倭戰果的摩崖刻字，上方建有亭子保護。",
+    "highlights": [
+      "石刻共 41 字",
+      "記載俘獲 69 名倭寇",
+      "1965 年加蓋懷古亭"
+    ],
+    "best_time": [
+      "morning",
+      "afternoon"
+    ],
+    "indoor": false,
+    "featured": false,
+    "tags": [
+      "古蹟",
+      "石刻"
+    ],
+    "sources": [
+      {
+        "url": "https://www.taiwan.net.tw/m1.aspx?id=c100_385&sno=0001127",
+        "title": "大埔石刻 > 連江縣(馬祖) > 交通部觀光署",
+        "accessed": "2026-11-30"
+      },
+      {
+        "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0042291&uid=105",
+        "title": "莒光鄉 > 小鎮漫遊 > 交通部觀光署",
+        "accessed": "2026-11-30"
+      }
+    ],
+    "confidence": "high",
+    "x": 2572.6,
+    "z": 20084.8,
+    "geocode": {
+      "method": "research"
+    }
+  },
+  {
+    "id": "mz-0012",
+    "slug": "fuzheng-settlement",
+    "name": "福正聚落",
+    "kind": "spot",
+    "category": "historic",
+    "district": "莒光鄉",
+    "address": "連江縣莒光鄉福正村福正聚落",
+    "lat": 25.966231,
+    "lng": 119.98215,
+    "summary": "保存閩東石屋的東莒漁村，目前僅約十戶居住。",
+    "highlights": [
+      "現約 10 戶居民",
+      "白馬尊王廟 2000 年重建",
+      "距東犬燈塔約 398 公尺"
+    ],
+    "best_time": [
+      "morning",
+      "afternoon"
+    ],
+    "indoor": false,
+    "featured": false,
+    "tags": [
+      "聚落",
+      "石屋"
+    ],
+    "sources": [
+      {
+        "url": "https://taiwan.net.tw/m1.aspx?id=A12-00600&sNo=0001127",
+        "title": "福正聚落 > 連江縣(馬祖) > 交通部觀光署",
+        "accessed": "2026-11-30"
+      },
+      {
+        "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0042291&uid=105",
+        "title": "莒光鄉 > 小鎮漫遊 > 交通部觀光署",
+        "accessed": "2026-11-30"
+      }
+    ],
+    "confidence": "high",
+    "x": 4072.7,
+    "z": 17898.5,
+    "geocode": {
+      "method": "research"
+    }
+  },
+  {
+    "id": "mz-0013",
+    "slug": "dongyangshan-trail",
+    "name": "東洋山步道",
+    "kind": "spot",
+    "category": "viewpoint",
+    "district": "莒光鄉",
+    "address": "連江縣莒光鄉東洋山步道",
+    "lat": 25.961305,
+    "lng": 119.98115,
+    "summary": "沿東莒東側海崖鋪設的步道，南北兩端各有觀景台。",
+    "highlights": [
+      "步道分南、北 2 段",
+      "北端觀景台可遠眺東莒島燈塔",
+      "南端觀景台視野較開闊，可環看東側海岸"
+    ],
+    "best_time": [
+      "morning",
+      "afternoon"
+    ],
+    "indoor": false,
+    "featured": false,
+    "tags": [
+      "步道",
+      "海景"
+    ],
+    "sources": [
+      {
+        "url": "https://taiwan.net.tw/m1.aspx?id=A12-00593&sNo=0001016",
+        "title": "東洋山步道 > 觀光景點 > 交通部觀光署",
+        "accessed": "2026-11-30"
+      },
+      {
+        "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0042290",
+        "title": "東莒島 > 交通部觀光署",
+        "accessed": "2026-11-30"
+      }
+    ],
+    "confidence": "high",
+    "x": 3972.8,
+    "z": 18443.2,
+    "geocode": {
+      "method": "research"
+    }
+  },
+  {
+    "id": "mz-0014",
+    "slug": "kunqiu-beach",
+    "name": "坤坵沙灘",
+    "kind": "spot",
+    "category": "beach",
+    "district": "莒光鄉",
+    "address": "連江縣莒光鄉坤坵沙灘",
+    "lat": 25.9789882,
+    "lng": 119.9245525,
+    "summary": "西莒西北的潮間帶沙灘，大退潮時可步行至外海蛇島。",
+    "highlights": [
+      "配合潮汐於退潮時開放",
+      "蛇島為燕鷗保護區，4 至 10 月最適合賞鷗",
+      "海浪交會處可見方塊海"
+    ],
+    "best_time": [
+      "morning",
+      "afternoon"
+    ],
+    "hours": "配合潮汐於退潮時開放",
+    "indoor": false,
+    "featured": false,
+    "tags": [
+      "沙灘",
+      "方塊海",
+      "賞鳥"
+    ],
+    "sources": [
+      {
+        "url": "https://taiwan.net.tw/m1.aspx?id=A12-00507&sNo=0001127",
+        "title": "莒光坤坵沙灘 > 連江縣(馬祖) > 交通部觀光署",
+        "accessed": "2026-11-30"
+      },
+      {
+        "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0042291&uid=105",
+        "title": "莒光鄉 > 小鎮漫遊 > 交通部觀光署",
+        "accessed": "2026-11-30"
+      }
+    ],
+    "confidence": "high",
+    "x": -1683.8,
+    "z": 16487.9,
+    "geocode": {
+      "method": "research"
+    }
+  },
+  {
+    "id": "mz-0015",
+    "slug": "caipu-ao",
+    "name": "菜埔澳",
+    "kind": "spot",
+    "category": "nature",
+    "district": "莒光鄉",
+    "address": "連江縣莒光鄉田沃村菜埔澳",
+    "lat": 25.9818647,
+    "lng": 119.9454245,
+    "summary": "西莒東北的花崗岩澳口，海蝕礁石地景多變，也是釣客常去處。",
+    "highlights": [
+      "隸屬田沃村",
+      "近岸礁石「菜埔印」的紫菜採集權每年公開標售",
+      "列入西莒 B 線 300 元行程停靠點"
+    ],
+    "best_time": [
+      "morning",
+      "afternoon"
+    ],
+    "indoor": false,
+    "featured": false,
+    "tags": [
+      "菜浦澳",
+      "海蝕地形",
+      "聚落"
+    ],
+    "sources": [
+      {
+        "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0042291&uid=105",
+        "title": "莒光鄉 > 小鎮漫遊 > 交通部觀光署",
+        "accessed": "2026-11-30"
+      },
+      {
+        "url": "https://www.matsu-nsa.gov.tw/zh-TW/trips/3037",
+        "title": "莒光－東莒島燈塔線 - 馬祖國家風景區管理處",
+        "accessed": "2026-11-30"
+      }
+    ],
+    "confidence": "high",
+    "x": 402.2,
+    "z": 16169.8,
+    "geocode": {
+      "method": "research"
+    }
+  },
+  {
+    "id": "mz-0016",
+    "slug": "dongyong-lighthouse",
+    "name": "東湧燈塔",
+    "kind": "spot",
+    "category": "landmark",
+    "district": "東引鄉",
+    "address": "連江縣東引鄉樂華村169號",
+    "lat": 26.365429,
+    "lng": 120.51049,
+    "summary": "1904 年完工的白色燈塔，立在東引東坡海崖旁。",
+    "highlights": [
+      "1904 年完工，1989 年恢復發光",
+      "夏令 9 時至 18 時、冬令 9 時至 17 時，週一內部整理不開放",
+      "距烈女義坑約 406 公尺"
+    ],
+    "best_time": [
+      "morning",
+      "afternoon"
+    ],
+    "hours": "夏令(4/1-10/31) 09:00-18:00；冬令(11/1-3/31) 09:00-17:00；每週一不開放",
+    "indoor": false,
+    "featured": false,
+    "tags": [
+      "燈塔",
+      "古蹟",
+      "日出"
+    ],
+    "sources": [
+      {
+        "url": "https://www.taiwan.net.tw/m1.aspx?id=a12-00213&sno=0001127",
+        "title": "東引島燈塔 > 連江縣(馬祖) > 交通部觀光署",
+        "accessed": "2026-11-30"
+      },
+      {
+        "url": "https://www.matsu-nsa.gov.tw/zh-TW/trips/3038",
+        "title": "東引－國之北疆線 - 馬祖國家風景區管理處",
+        "accessed": "2026-11-30"
+      }
+    ],
+    "confidence": "high",
+    "x": 56877.4,
+    "z": -26242.4,
+    "geocode": {
+      "method": "research"
+    }
+  },
+  {
+    "id": "mz-0017",
+    "slug": "lienu-yikeng",
+    "name": "烈女義坑",
+    "kind": "spot",
+    "category": "viewpoint",
+    "district": "東引鄉",
+    "address": "連江縣東引鄉烈女義坑",
+    "lat": 26.368305,
+    "lng": 120.5073,
+    "summary": "天王澳後方的近百公尺海蝕崖，有欄杆步道通往觀景台。",
+    "highlights": [
+      "崖高近 100 公尺",
+      "崖壁刻有 5 字題詞",
+      "距一線天約 303 公尺"
+    ],
+    "best_time": [
+      "morning",
+      "afternoon"
+    ],
+    "indoor": false,
+    "featured": false,
+    "tags": [
+      "海蝕崖",
+      "步道"
+    ],
+    "sources": [
+      {
+        "url": "https://taiwan.net.tw/m1.aspx?id=A12-00602&sNo=0001127",
+        "title": "烈女義坑 > 連江縣(馬祖) > 交通部觀光署",
+        "accessed": "2026-11-30"
+      },
+      {
+        "url": "https://www.matsu-nsa.gov.tw/zh-TW/trips/3038",
+        "title": "東引－國之北疆線 - 馬祖國家風景區管理處",
+        "accessed": "2026-11-30"
+      }
+    ],
+    "confidence": "high",
+    "x": 56558.5,
+    "z": -26560.4,
+    "geocode": {
+      "method": "research"
+    }
+  },
+  {
+    "id": "mz-0018",
+    "slug": "yixiantian",
+    "name": "一線天",
+    "kind": "spot",
+    "category": "nature",
+    "district": "東引鄉",
+    "address": "連江縣東引鄉樂華村燈塔路（天王澳左側岬角）",
+    "lat": 26.3658917,
+    "lng": 120.5051395,
+    "summary": "兩側岩壁垂直相接的海蝕溝，山崖間架有水泥橋。",
+    "highlights": [
+      "位於天王澳左側岬角",
+      "上窄下寬，橋面離海面僅數十公尺",
+      "兩山崖之間築有坑道，以水泥橋相連"
+    ],
+    "best_time": [
+      "morning",
+      "afternoon"
+    ],
+    "indoor": false,
+    "featured": false,
+    "tags": [
+      "海蝕溝",
+      "拍照"
+    ],
+    "sources": [
+      {
+        "url": "https://www.taiwan.net.tw/m1.aspx?sno=0042654",
+        "title": "馬祖觀光圈 > 交通部觀光署",
+        "accessed": "2026-11-30"
+      },
+      {
+        "url": "https://www.matsu-nsa.gov.tw/zh-TW/trips/3038",
+        "title": "東引－國之北疆線 - 馬祖國家風景區管理處",
+        "accessed": "2026-11-30"
+      }
+    ],
+    "confidence": "high",
+    "x": 56342.6,
+    "z": -26293.6,
+    "geocode": {
+      "method": "research"
+    }
+  },
+  {
+    "id": "mz-0019",
+    "slug": "northern-frontier",
+    "name": "國之北疆",
+    "kind": "spot",
+    "category": "landmark",
+    "district": "東引鄉",
+    "address": "連江縣東引鄉中柳村國之北疆（西引后澳岬角）",
+    "lat": 26.3830744,
+    "lng": 120.4760873,
+    "summary": "西引后澳岬角的觀景台與石牌，是標記臺灣最北端的打卡點。",
+    "highlights": [
+      "觀景台位於西引后澳岬角",
+      "北固礁位於后澳上方，被視為最北點",
+      "東引－國之北疆線台灣好行單趟 400 元"
+    ],
+    "best_time": [
+      "afternoon",
+      "dinner"
+    ],
+    "hours": "全天開放",
+    "indoor": false,
+    "featured": false,
+    "tags": [
+      "最北",
+      "拍照",
+      "夕陽"
+    ],
+    "sources": [
+      {
+        "url": "https://www.taiwan.net.tw/m1.aspx?sno=0042654",
+        "title": "馬祖觀光圈 > 交通部觀光署",
+        "accessed": "2026-11-30"
+      },
+      {
+        "url": "https://www.matsu.gov.tw/childhtml/list/35/212",
+        "title": "馬祖-連江縣政府(兒童版)-景點介紹",
+        "accessed": "2026-11-30"
+      }
+    ],
+    "confidence": "high",
+    "x": 53439.0,
+    "z": -28193.5,
+    "geocode": {
+      "method": "research"
+    }
+  },
+  {
+    "id": "mz-0020",
+    "slug": "jinsha-xiaoguan",
+    "name": "津沙小館",
+    "kind": "food",
+    "category": "restaurant",
+    "district": "南竿鄉",
+    "address": "連江縣南竿鄉津沙村61號",
+    "lat": 26.1456865,
+    "lng": 119.9128869,
+    "summary": "津沙村的家常熱炒小館，炒魚麵、老酒麵線與水煮魚受歡迎。",
+    "highlights": [
+      "紅糟蛋炒飯約 100 元",
+      "熱炒淡菜約 300 元",
+      "午晚兩段營業，每人約 100 至 700 元"
+    ],
+    "meal_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "hours": "11:00-14:00、17:00-21:00（週一公休，另一來源記週一僅晚餐）",
+    "price_level": 2,
+    "indoor": true,
+    "featured": false,
+    "tags": [
+      "在地",
+      "老酒"
+    ],
+    "sources": [
+      {
+        "url": "https://journey.tw/matsu-food/",
+        "title": "20家馬祖美食推薦（2026-03 發文、2026-05 更新）",
+        "accessed": "2026-11-30"
+      },
+      {
+        "url": "https://supertaste.tvbs.com.tw/hot/354420",
+        "title": "馬祖美食攻略！南北竿推薦美食＋伴手禮14家 - 食尚玩家",
+        "accessed": "2026-11-30"
+      }
+    ],
+    "operating_evidence": "2026-03 部落格食記（2026-05 更新）列有營業時間；食尚玩家頁面另載相同店家",
+    "confidence": "medium",
+    "x": -2849.7,
+    "z": -1944.6,
+    "geocode": {
+      "method": "research"
+    }
+  },
+  {
+    "id": "mz-0021",
+    "slug": "chaoqun-jiguangbing",
+    "name": "超群繼光餅",
+    "kind": "food",
+    "category": "bakery",
+    "district": "南竿鄉",
+    "address": "連江縣南竿鄉馬祖村93號",
+    "lat": 26.1603387,
+    "lng": 119.9190841,
+    "summary": "馬祖漢堡的代表店，炸繼光餅夾豬排蔥蛋，適合當早餐。",
+    "highlights": [
+      "馬祖漢堡約 60 元一個",
+      "繼光餅約 150 元一包",
+      "清晨即開賣，晚間約 19:00 至 20:00 打烊"
+    ],
+    "meal_slots": [
+      "breakfast",
+      "lunch",
+      "afternoon"
+    ],
+    "hours": "07:00-20:00（另一來源記 07:30-19:00）",
+    "price_level": 1,
+    "indoor": true,
+    "featured": false,
+    "tags": [
+      "繼光餅",
+      "馬祖漢堡",
+      "外帶"
+    ],
+    "sources": [
+      {
+        "url": "https://journey.tw/matsu-food/",
+        "title": "20家馬祖美食推薦（2026-03 發文、2026-05 更新）",
+        "accessed": "2026-11-30"
+      },
+      {
+        "url": "https://supertaste.tvbs.com.tw/hot/354420",
+        "title": "馬祖美食攻略！南北竿推薦美食＋伴手禮14家 - 食尚玩家",
+        "accessed": "2026-11-30"
+      }
+    ],
+    "operating_evidence": "2026-03 部落格食記（2026-05 更新）列有店名與營業時間；食尚玩家頁面另載相同店家與價位",
+    "confidence": "high",
+    "x": -2230.3,
+    "z": -3564.8,
+    "geocode": {
+      "method": "research"
+    }
+  },
+  {
+    "id": "mz-0022",
+    "slug": "jingwo-xiaochi",
+    "name": "鏡沃小吃",
+    "kind": "food",
+    "category": "noodle",
+    "district": "北竿鄉",
+    "address": "連江縣北竿鄉芹壁村75號",
+    "lat": 26.2242004,
+    "lng": 119.9818793,
+    "summary": "芹壁村的老酒麵線店，湯頭帶酒香，是北竿代表性在地小吃。",
+    "highlights": [
+      "老酒麵線約 150 元",
+      "黃金餃約 100 元",
+      "營業 10:00-13:30、16:00-18:30"
+    ],
+    "meal_slots": [
+      "lunch",
+      "afternoon",
+      "dinner"
+    ],
+    "hours": "10:00-13:30、16:00-18:30",
+    "price_level": 2,
+    "indoor": true,
+    "featured": false,
+    "tags": [
+      "老酒麵線",
+      "在地"
+    ],
+    "sources": [
+      {
+        "url": "https://journey.tw/matsu-food/",
+        "title": "20家馬祖美食推薦（2026-03 發文、2026-05 更新）",
+        "accessed": "2026-11-30"
+      },
+      {
+        "url": "https://supertaste.tvbs.com.tw/hot/354420",
+        "title": "馬祖美食攻略！南北竿推薦美食＋伴手禮14家 - 食尚玩家",
+        "accessed": "2026-11-30"
+      }
+    ],
+    "operating_evidence": "2026-03 部落格食記（2026-05 更新）與食尚玩家頁面載有相同營業時間",
+    "confidence": "high",
+    "x": 4045.7,
+    "z": -10626.2,
+    "geocode": {
+      "method": "research"
+    }
+  },
+  {
+    "id": "mz-0023",
+    "slug": "fengshulin-xiaochi",
+    "name": "楓樹林小吃",
+    "kind": "food",
+    "category": "snack",
+    "district": "莒光鄉",
+    "address": "連江縣莒光鄉大坪村大浦魚路古道",
+    "lat": 25.9602225,
+    "lng": 119.9730363,
+    "summary": "東莒大浦的小吃店，賣麻辣鴨血、臭豆腐、雞排與餛飩麵。",
+    "highlights": [
+      "營業 09:30-14:00、17:30-19:00",
+      "品項涵蓋鴨血、臭豆腐、雞排、餛飩麵 4 類",
+      "位於東莒大坪村"
+    ],
+    "meal_slots": [
+      "lunch",
+      "afternoon",
+      "dinner"
+    ],
+    "hours": "09:30-14:00、17:30-19:00",
+    "price_level": 1,
+    "indoor": true,
+    "featured": false,
+    "tags": [
+      "小吃",
+      "東莒"
+    ],
+    "sources": [
+      {
+        "url": "https://journey.tw/matsu-food/",
+        "title": "20家馬祖美食推薦（2026-03 發文、2026-05 更新）",
+        "accessed": "2026-11-30"
+      }
+    ],
+    "operating_evidence": "2026-03 部落格食記（2026-05 更新）列有營業時間；OpenStreetMap 有該店節點",
+    "confidence": "medium",
+    "x": 3161.9,
+    "z": 18562.9,
+    "geocode": {
+      "method": "research"
+    }
+  },
+  {
+    "id": "mz-0024",
+    "slug": "chaolu-noodle-dongyin",
+    "name": "朝露麵，邂麵囉",
+    "kind": "food",
+    "category": "noodle",
+    "district": "東引鄉",
+    "address": "連江縣東引鄉中柳村87號",
+    "lat": 26.3674916,
+    "lng": 120.4885398,
+    "summary": "東引的麵店，招牌是以東湧陳年高粱入味的牛肉麵。",
+    "highlights": [
+      "招牌為高粱牛肉麵",
+      "另有紅糟雞湯麵線",
+      "午晚兩段營業，另一來源記週三公休"
+    ],
+    "meal_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "hours": "11:00-14:00、17:00-20:00",
+    "price_level": 2,
+    "indoor": true,
+    "featured": false,
+    "tags": [
+      "牛肉麵",
+      "高粱"
+    ],
+    "sources": [
+      {
+        "url": "https://journey.tw/matsu-food/",
+        "title": "20家馬祖美食推薦（2026-03 發文、2026-05 更新）",
+        "accessed": "2026-11-30"
+      },
+      {
+        "url": "https://supertaste.tvbs.com.tw/esg/349094",
+        "title": "食尚玩家 2天1夜go 馬祖專題",
+        "accessed": "2026-11-30"
+      }
+    ],
+    "operating_evidence": "2026-03 部落格食記（2026-05 更新）與食尚玩家頁面載有相同營業時間；price_level 為假設，來源未標價",
+    "confidence": "high",
+    "x": 54683.6,
+    "z": -26470.5,
+    "geocode": {
+      "method": "research"
+    }
+  },
+  {
+    "id": "mz-0025",
+    "slug": "taili-shitang",
+    "name": "泰利食堂",
+    "kind": "food",
+    "category": "restaurant",
+    "district": "東引鄉",
+    "address": "連江縣東引鄉樂華村135-1號",
+    "lat": 26.3670344,
+    "lng": 120.4889931,
+    "summary": "東引的預約制無菜單料理，紅糟豬肉堡與家常海鮮是代表。",
+    "highlights": [
+      "採預約制，午、晚各一段",
+      "菜色含紅糟豬肉堡、薑絲魚湯、粉絲蝦煲",
+      "用餐空間仿戰地坑道、碉堡風格"
+    ],
+    "meal_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "hours": "12:00-14:00、17:30-21:00（預約制）",
+    "price_level": 3,
+    "indoor": true,
+    "featured": false,
+    "tags": [
+      "預約制",
+      "無菜單"
+    ],
+    "sources": [
+      {
+        "url": "https://www.epochtimes.com/b5/25/7/14/n14551109.htm",
+        "title": "大紀元 2025-07-14 東引報導",
+        "accessed": "2026-11-30"
+      },
+      {
+        "url": "https://journey.tw/matsu-food/",
+        "title": "20家馬祖美食推薦（2026-03 發文、2026-05 更新）",
+        "accessed": "2026-11-30"
+      }
+    ],
+    "operating_evidence": "2025-07-14 報導提及該店與菜色；2026-03 部落格食記（2026-05 更新）列有營業時間；price_level 為假設，來源未標價",
+    "confidence": "high",
+    "x": 54728.9,
+    "z": -26419.9,
+    "geocode": {
+      "method": "research"
+    }
+  }
+]

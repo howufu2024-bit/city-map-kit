@@ -1,0 +1,24 @@
+# doctor 測試用設定檔（值皆為假資料）
+name = "demo-api"          # 行尾註解
+main = "src/index.js"
+routes = [{ pattern = "demo.example.invalid", custom_domain = true }]
+list_multi = [
+  "a",   # 多行陣列
+  "b",
+]
+
+[[kv_namespaces]]
+binding = "CACHE"
+id = "SECRET-VALUE-XYZ"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "demo-db"
+database_id = "SECRET-VALUE-XYZ"
+
+[vars]
+ALLOW_ORIGIN = "https://demo.example.invalid"
+SITE_ORIGIN = "https://demo.example.invalid"   # 含 # 的值："a#b" 在引號內
+AUTH_PASSWORD = "1"
+ADMIN_IDS = "line:SECRET-VALUE-XYZ"
+GITHUB_REPO = "owner/SECRET-VALUE-XYZ"

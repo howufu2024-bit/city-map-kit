@@ -1,0 +1,1347 @@
+{
+ "generated_at": "2026-10-27",
+ "note": "一日行程（N3）。由 tools/routes/build_itineraries.py 產生，不要手改。schedule 每站：poi（seed id）、arrive（建議抵達 HH:MM）、stay（停留分鐘）、from（從上一站來的交通：mode 為 walk、metro、lrt、ferry、drive、bus、hsr，min 為估計分鐘；第一站的 from 是出發方式，label 為出發地）、meal（breakfast、lunch、dinner、snack）、hours（confirmed 表示 data/poi/hours.json 有結構化營業時間，unconfirmed 顯示「營業時間未確認」）。所有交通時間與停留時間皆為估計。weekdays 為建議出遊日（0 為週一）。檢查：node tools/routes/check_itineraries.mjs",
+ "itineraries": [
+  {
+   "id": "day-yancheng",
+   "name": "鹽埕老城與港灣文化一日",
+   "name_en": "Yancheng Old Town and Harbor Culture Day",
+   "audience": "適合第一次來高雄、想用一天走完鹽埕老城與駁二港灣的人",
+   "audience_en": "For first-time visitors who want to cover the Yancheng old town and the Pier-2 harbor in one day",
+   "intro": "從歷史博物館開始，鹽埕午餐後逛駁二、棧貳庫，下午看大港橋，傍晚到哈瑪星，晚餐收在港邊牛肉麵。",
+   "intro_en": "Start at the history museum, lunch in Yancheng, then Pier-2, KW2 and the Dagang Bridge, Hamasen in the late afternoon, and a beef noodle dinner by the harbor.",
+   "time": [
+    "breakfast",
+    "lunch",
+    "afternoon",
+    "dinner"
+   ],
+   "color": "#e8704a",
+   "weekdays": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "weekdays_note": "週四至週日（鐵道館週三休、歷史博物館週一休、鴨肉珍週二休）",
+   "weekdays_note_en": "Thursday to Sunday (the Railway Museum closes Wednesday, the History Museum Monday, Ya Rou Jhen Tuesday)",
+   "sources": [
+    {
+     "name": "bunnyann.tw 港灣文化一日遊",
+     "url": "https://bunnyann.tw/kaohsiung-attractions/",
+     "name_en": "bunnyann.tw: Harbor culture day trip"
+    },
+    {
+     "name": "funliday 高雄一日遊行程攻略",
+     "url": "https://www.funliday.com/posts/kaohsiung-onedaytrip/",
+     "name_en": "funliday: Kaohsiung one-day itinerary guide"
+    },
+    {
+     "name": "yoke918 高雄一日遊路線推薦",
+     "url": "https://yoke918.tw/kaohsiung01/",
+     "name_en": "yoke918: Kaohsiung day-trip route suggestions"
+    },
+    {
+     "name": "KKday 高雄美食 60 間",
+     "url": "https://www.kkday.com/zh-tw/blog/58705/asia-taiwan-kaohsiung-musteat",
+     "name_en": "KKday: 60 Kaohsiung eats"
+    }
+   ],
+   "unmatched": [
+    {
+     "zh": "哈瑪星溜滑梯",
+     "en": "Hamasen slide"
+    },
+    {
+     "zh": "時空之旅",
+     "en": "Time Travel (Hamasen)"
+    }
+   ],
+   "unmatched_note": "來源的哈瑪星溜滑梯與時空之旅不在地圖上，以同區的哈瑪星台灣鐵道館替代。午餐與晚餐店家為本專案從地圖資料選出。",
+   "unmatched_note_en": "The Hamasen slide and Time Travel in the sources are not on the map; the Hamasen Railway Museum in the same area stands in. Lunch and dinner places were chosen from the map data.",
+   "schedule": [
+    {
+     "poi": "kh-0204",
+     "arrive": "09:30",
+     "stay": 70,
+     "name_en": "Kaohsiung Museum of History",
+     "from": {
+      "mode": "metro",
+      "min": 15,
+      "label": "鹽埕埔站",
+      "label_en": "Yanchengpu Station"
+     },
+     "tip": "週一休館。",
+     "tip_en": "Closed on Mondays.",
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0196",
+     "arrive": "10:50",
+     "stay": 25,
+     "name_en": "Huada Milk Tea (flagship)",
+     "from": {
+      "mode": "walk",
+      "min": 8
+     },
+     "meal": "snack",
+     "tip": "上午點心，先喝一杯奶茶。",
+     "tip_en": "A morning treat: start with a milk tea.",
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0023",
+     "arrive": "11:30",
+     "stay": 45,
+     "name_en": "Ya Rou Jhen duck rice",
+     "from": {
+      "mode": "walk",
+      "min": 10
+     },
+     "meal": "lunch",
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0001",
+     "arrive": "12:35",
+     "stay": 80,
+     "name_en": "Pier-2 Art Center",
+     "from": {
+      "mode": "walk",
+      "min": 15
+     },
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0361",
+     "arrive": "14:00",
+     "stay": 25,
+     "name_en": "KW2 (Warehouse 2)",
+     "from": {
+      "mode": "walk",
+      "min": 5
+     },
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0003",
+     "arrive": "14:55",
+     "stay": 45,
+     "name_en": "Dagang Bridge",
+     "from": {
+      "mode": "walk",
+      "min": 8
+     },
+     "tip": "大港橋的旋轉橋面表演每天 15:00 開始（來源文章資訊，以現場公告為準）。",
+     "tip_en": "The swing-bridge show is reported to start at 15:00 daily; check on-site notices.",
+     "hours": "unconfirmed"
+    },
+    {
+     "poi": "kh-0017",
+     "arrive": "16:00",
+     "stay": 60,
+     "name_en": "Hamasen Railway Museum",
+     "from": {
+      "mode": "walk",
+      "min": 10
+     },
+     "tip": "週三休館。",
+     "tip_en": "Closed on Wednesdays.",
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0182",
+     "arrive": "17:20",
+     "stay": 50,
+     "name_en": "Gang Yuan beef noodles",
+     "from": {
+      "mode": "lrt",
+      "min": 10
+     },
+     "meal": "dinner",
+     "hours": "confirmed"
+    }
+   ],
+   "minutes": 520,
+   "start": "09:30",
+   "end": "18:10"
+  },
+  {
+   "id": "day-classic",
+   "name": "高鐵左營出發的高雄經典一日",
+   "name_en": "Classic Kaohsiung Day from HSR Zuoying",
+   "audience": "適合搭高鐵來、只有一天的外地旅客，要逛市區景點又想吃夜市",
+   "audience_en": "For day-trippers arriving by high-speed rail who want city sights and a night market",
+   "intro": "高鐵左營站轉捷運，光之穹頂、鹽埕午餐、駁二與大港橋，輕軌到美術館一帶，晚上收在瑞豐夜市。",
+   "intro_en": "From HSR Zuoying take the metro to the Dome of Light, lunch in Yancheng, Pier-2 and the Dagang Bridge, the light rail to the art museums, and the Ruifeng Night Market at night.",
+   "time": [
+    "breakfast",
+    "lunch",
+    "afternoon",
+    "dinner"
+   ],
+   "color": "#4cae7a",
+   "weekdays": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "weekdays_note": "週三至週日（美術館與內惟藝術中心週一休、尚芳土魠魚羹週二休）",
+   "weekdays_note_en": "Wednesday to Sunday (the museums close Monday, Shangfang fish soup closes Tuesday)",
+   "sources": [
+    {
+     "name": "funliday 高雄一日遊行程攻略",
+     "url": "https://www.funliday.com/posts/kaohsiung-onedaytrip/",
+     "name_en": "funliday: Kaohsiung one-day itinerary guide"
+    }
+   ],
+   "unmatched": [
+    {
+     "zh": "吳家金桔豆花",
+     "en": "Wu Jia kumquat tofu pudding"
+    },
+    {
+     "zh": "微熱山丘 ＆ 微笑蜜樂（駁二店）",
+     "en": "Sunnyhills and Smile Honey (Pier-2)"
+    },
+    {
+     "zh": "黑浮咖啡（高美店）",
+     "en": "Black Float Coffee (Kaomei)"
+    }
+   ],
+   "unmatched_note": "來源的吳家金桔豆花、微熱山丘與微笑蜜樂、黑浮咖啡不在地圖上，行程略過。",
+   "unmatched_note_en": "Three shops in the source are not on the map and are skipped.",
+   "schedule": [
+    {
+     "poi": "kh-0416",
+     "arrive": "09:00",
+     "stay": 10,
+     "name_en": "HSR Zuoying Station",
+     "from": {
+      "mode": "hsr",
+      "min": 0,
+      "label": "搭高鐵抵達",
+      "label_en": "Arrive by high-speed rail"
+     },
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0048",
+     "arrive": "09:30",
+     "stay": 30,
+     "name_en": "Formosa Boulevard Station (Dome of Light)",
+     "from": {
+      "mode": "metro",
+      "min": 15
+     },
+     "hours": "unconfirmed"
+    },
+    {
+     "poi": "kh-0196",
+     "arrive": "10:30",
+     "stay": 25,
+     "name_en": "Huada Milk Tea (flagship)",
+     "from": {
+      "mode": "metro",
+      "min": 15
+     },
+     "meal": "snack",
+     "tip": "來源文章：轉搭捷運到鹽埕埔站，步行約 2 至 8 分鐘。",
+     "tip_en": "Metro to Yanchengpu Station, then a short walk.",
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0463",
+     "arrive": "11:30",
+     "stay": 50,
+     "name_en": "Shangfang fish soup",
+     "from": {
+      "mode": "walk",
+      "min": 8
+     },
+     "meal": "lunch",
+     "tip": "來源文章註明週二公休。",
+     "tip_en": "The source notes it closes on Tuesdays.",
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0001",
+     "arrive": "12:45",
+     "stay": 80,
+     "name_en": "Pier-2 Art Center",
+     "from": {
+      "mode": "walk",
+      "min": 12
+     },
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0003",
+     "arrive": "14:45",
+     "stay": 30,
+     "name_en": "Dagang Bridge",
+     "from": {
+      "mode": "walk",
+      "min": 8
+     },
+     "tip": "旋轉橋面表演每天 15:00（來源文章資訊，以現場公告為準）。",
+     "tip_en": "Swing-bridge show reported at 15:00 daily; check on-site notices.",
+     "hours": "unconfirmed"
+    },
+    {
+     "poi": "kh-0008",
+     "arrive": "15:45",
+     "stay": 40,
+     "name_en": "Neiwei Art Center",
+     "from": {
+      "mode": "lrt",
+      "min": 22
+     },
+     "tip": "週一休館。",
+     "tip_en": "Closed on Mondays.",
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0006",
+     "arrive": "16:35",
+     "stay": 40,
+     "name_en": "Kaohsiung Museum of Fine Arts",
+     "from": {
+      "mode": "lrt",
+      "min": 8
+     },
+     "tip": "週一休館，17:30 閉館。",
+     "tip_en": "Closed Mondays; closes at 17:30.",
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0260",
+     "arrive": "18:00",
+     "stay": 90,
+     "name_en": "Ruifeng Night Market",
+     "from": {
+      "mode": "metro",
+      "min": 30
+     },
+     "meal": "dinner",
+     "hours": "unconfirmed"
+    }
+   ],
+   "minutes": 630,
+   "start": "09:00",
+   "end": "19:30"
+  },
+  {
+   "id": "day-qijin",
+   "name": "旗津海景與西子灣夕陽一日",
+   "name_en": "Cijin Seaside and Sizihwan Sunset Day",
+   "audience": "適合喜歡海邊、拍照與看夕陽的人",
+   "audience_en": "For seaside, photo and sunset lovers",
+   "intro": "鼓山搭渡輪到旗津，燈塔、星空隧道、彩虹教堂與風車公園一路走到老街，下午坐渡輪回來，西子灣看夕陽，夜晚到壽山情人觀景台。",
+   "intro_en": "Take the ferry from Gushan to Cijin, walk the lighthouse, Star Tunnel, Rainbow Church, windmill park and old street, ferry back, then watch the sunset at Sizihwan and end at the Lovers' Lookout.",
+   "time": [
+    "breakfast",
+    "lunch",
+    "afternoon",
+    "dinner"
+   ],
+   "color": "#2f9fb0",
+   "weekdays": [
+    1,
+    3,
+    4,
+    5,
+    6
+   ],
+   "weekdays_note": "週二、週四至週日（領事館週三休、湯生潮州餛飩麵週一休）",
+   "weekdays_note_en": "Tuesday, and Thursday to Sunday (the British Consulate closes Wednesday, the wonton noodle shop Monday)",
+   "sources": [
+    {
+     "name": "bobbytravel 旗津、西子灣一日遊",
+     "url": "https://bobbytravel.tw/kaohsiung-travel/",
+     "name_en": "bobbytravel: Cijin and Sizihwan day trip"
+    },
+    {
+     "name": "bunnyann.tw 旗津海景一日遊",
+     "url": "https://bunnyann.tw/kaohsiung-attractions/",
+     "name_en": "bunnyann.tw: Cijin seaside day trip"
+    }
+   ],
+   "unmatched": [],
+   "unmatched_note": "來源站點都在地圖上。午餐店家為本專案從地圖資料選出。",
+   "unmatched_note_en": "Every source stop is on the map. The lunch place was chosen from the map data.",
+   "schedule": [
+    {
+     "poi": "kh-0005",
+     "arrive": "10:00",
+     "stay": 35,
+     "name_en": "Cijin Lighthouse",
+     "from": {
+      "mode": "ferry",
+      "min": 25,
+      "label": "鼓山輪渡站搭渡輪，登岸後步行",
+      "label_en": "Ferry from Gushan Pier, then walk"
+     },
+     "tip": "10:00 開放。",
+     "tip_en": "Opens at 10:00.",
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0012",
+     "arrive": "10:45",
+     "stay": 20,
+     "name_en": "Cijin Star Tunnel",
+     "from": {
+      "mode": "walk",
+      "min": 6
+     },
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0013",
+     "arrive": "11:25",
+     "stay": 30,
+     "name_en": "Cijin Rainbow Church",
+     "from": {
+      "mode": "walk",
+      "min": 18
+     },
+     "tip": "16:00 至 18:30 為管制時段，行程在此之前到。",
+     "tip_en": "Access is controlled from 16:00 to 18:30; this plan arrives earlier.",
+     "hours": "unconfirmed"
+    },
+    {
+     "poi": "kh-0405",
+     "arrive": "12:10",
+     "stay": 30,
+     "name_en": "Cijin Windmill Park",
+     "from": {
+      "mode": "bus",
+      "min": 10
+     },
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0237",
+     "arrive": "12:55",
+     "stay": 40,
+     "name_en": "Tangsheng Chaozhou wonton noodles",
+     "from": {
+      "mode": "bus",
+      "min": 12
+     },
+     "meal": "lunch",
+     "tip": "營業到 14:00。",
+     "tip_en": "Open until 14:00.",
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0014",
+     "arrive": "13:45",
+     "stay": 60,
+     "name_en": "Cijin Old Street",
+     "from": {
+      "mode": "walk",
+      "min": 3
+     },
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0004",
+     "arrive": "15:30",
+     "stay": 60,
+     "name_en": "British Consulate at Takao",
+     "from": {
+      "mode": "ferry",
+      "min": 35,
+      "label": "旗津輪渡站搭渡輪回鼓山，再步行",
+      "label_en": "Ferry back to Gushan, then walk"
+     },
+     "tip": "週三公休。",
+     "tip_en": "Closed on Wednesdays.",
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0009",
+     "arrive": "16:45",
+     "stay": 55,
+     "name_en": "Sizihwan",
+     "from": {
+      "mode": "walk",
+      "min": 10
+     },
+     "tip": "十月底日落約 17:30，這一段安排在日落前。",
+     "tip_en": "Sunset is around 17:30 in late October; this stop is timed for it.",
+     "hours": "unconfirmed"
+    },
+    {
+     "poi": "kh-0362",
+     "arrive": "18:10",
+     "stay": 40,
+     "name_en": "Shoushan Lovers' Lookout",
+     "from": {
+      "mode": "drive",
+      "min": 20
+     },
+     "tip": "夜景點，全天開放。",
+     "tip_en": "A night-view spot, open around the clock.",
+     "hours": "confirmed"
+    }
+   ],
+   "minutes": 530,
+   "start": "10:00",
+   "end": "18:50"
+  },
+  {
+   "id": "day-zuoying",
+   "name": "左營蓮池潭與橋頭糖廠一日",
+   "name_en": "Zuoying Lotus Pond and Ciaotou Sugar Refinery Day",
+   "audience": "適合喜歡廟宇、眷村與糖廠文化的人",
+   "audience_en": "For temple, military-village and sugar-heritage fans",
+   "intro": "高鐵左營站走到蓮池潭，龍虎塔、春秋閣、北極亭到孔子廟，果貿社區之後搭捷運到橋頭糖廠，晚上回瑞豐夜市。",
+   "intro_en": "Walk from HSR Zuoying to Lotus Pond: Dragon and Tiger Pagodas, Spring and Autumn Pavilions, Beiji Pavilion and the Confucius Temple; then the metro to the Ciaotou Sugar Refinery and back to Ruifeng Night Market.",
+   "time": [
+    "breakfast",
+    "lunch",
+    "afternoon",
+    "dinner"
+   ],
+   "color": "#b06ac0",
+   "weekdays": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "weekdays_note": "週二至週日（孔子廟與黃家肉燥飯週一休）",
+   "weekdays_note_en": "Tuesday to Sunday (the Confucius Temple and Huang Jia minced pork rice close Monday)",
+   "sources": [
+    {
+     "name": "bobbytravel 左營、橋頭糖廠、瑞豐夜市一日遊",
+     "url": "https://bobbytravel.tw/kaohsiung-travel/",
+     "name_en": "bobbytravel: Zuoying, Ciaotou Sugar Refinery and Ruifeng day trip"
+    },
+    {
+     "name": "bunnyann.tw 左營文化半日遊、橋頭親子半日遊",
+     "url": "https://bunnyann.tw/kaohsiung-attractions/",
+     "name_en": "bunnyann.tw: Zuoying culture and Ciaotou family half-day trips"
+    },
+    {
+     "name": "funliday 番外路線：龍虎塔",
+     "url": "https://www.funliday.com/posts/kaohsiung-onedaytrip/",
+     "name_en": "funliday: Bonus route, Dragon and Tiger Pagodas"
+    }
+   ],
+   "unmatched": [],
+   "unmatched_note": "來源站點都在地圖上。午餐店家為本專案從地圖資料選出。",
+   "unmatched_note_en": "Every source stop is on the map. The lunch place was chosen from the map data.",
+   "schedule": [
+    {
+     "poi": "kh-0102",
+     "arrive": "09:00",
+     "stay": 40,
+     "name_en": "Dragon and Tiger Pagodas",
+     "from": {
+      "mode": "walk",
+      "min": 10,
+      "label": "高鐵左營站",
+      "label_en": "HSR Zuoying Station"
+     },
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0103",
+     "arrive": "09:50",
+     "stay": 25,
+     "name_en": "Spring and Autumn Pavilions",
+     "from": {
+      "mode": "walk",
+      "min": 8
+     },
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0407",
+     "arrive": "10:25",
+     "stay": 25,
+     "name_en": "Beiji Pavilion Xuantian Shangdi statue",
+     "from": {
+      "mode": "walk",
+      "min": 8
+     },
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0261",
+     "arrive": "11:00",
+     "stay": 40,
+     "name_en": "Zuoying Confucius Temple",
+     "from": {
+      "mode": "walk",
+      "min": 10
+     },
+     "tip": "週一休。",
+     "tip_en": "Closed on Mondays.",
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0365",
+     "arrive": "12:05",
+     "stay": 40,
+     "name_en": "Guomao Community",
+     "from": {
+      "mode": "walk",
+      "min": 25
+     },
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0321",
+     "arrive": "13:20",
+     "stay": 40,
+     "name_en": "Huang Jia minced pork rice (Ciaotou)",
+     "from": {
+      "mode": "metro",
+      "min": 35
+     },
+     "meal": "lunch",
+     "tip": "週一公休。",
+     "tip_en": "Closed on Mondays.",
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0115",
+     "arrive": "14:05",
+     "stay": 135,
+     "name_en": "Ciaotou Sugar Refinery",
+     "from": {
+      "mode": "walk",
+      "min": 5
+     },
+     "tip": "16:30 閉園。",
+     "tip_en": "Closes at 16:30.",
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0260",
+     "arrive": "17:30",
+     "stay": 90,
+     "name_en": "Ruifeng Night Market",
+     "from": {
+      "mode": "metro",
+      "min": 25
+     },
+     "meal": "dinner",
+     "hours": "unconfirmed"
+    }
+   ],
+   "minutes": 600,
+   "start": "09:00",
+   "end": "19:00"
+  },
+  {
+   "id": "day-gangshan",
+   "name": "岡山眷村與老街美食一日",
+   "name_en": "Gangshan Military Villages and Old Street Day",
+   "audience": "適合喜歡眷村、飛行主題與在地小吃的人，建議自駕或搭計程車",
+   "audience_en": "For fans of military-village heritage, aviation and local food; a car or taxi helps",
+   "intro": "岡山車站旁早點，逛老街、樂群村與醒村，午餐吃羊肉，下午看航空教育展示館與小崗山，晚餐在公園旁的板前餐廳。",
+   "intro_en": "Breakfast near Gangshan Station, then the old street, Lequn and Awake villages, mutton for lunch, the aviation museum and Xiaogangshan in the afternoon, and dinner at a chef's-counter restaurant by the park.",
+   "time": [
+    "breakfast",
+    "lunch",
+    "afternoon",
+    "dinner"
+   ],
+   "color": "#7a8f2f",
+   "weekdays": [
+    2,
+    4,
+    5,
+    6
+   ],
+   "weekdays_note": "週三、週五至週日（德昌羊肉週四休、溫度劑週一二休）",
+   "weekdays_note_en": "Wednesday, and Friday to Sunday (Dechang mutton closes Thursday, Temperature Studio Monday and Tuesday)",
+   "sources": [
+    {
+     "name": "smiletaiwan 高雄岡山一日遊",
+     "url": "https://smiletaiwan.cw.com.tw/article/9519",
+     "name_en": "smiletaiwan: Gangshan day trip"
+    },
+    {
+     "name": "bobbytravel 岡山、茄萣一日遊",
+     "url": "https://bobbytravel.tw/kaohsiung-travel/",
+     "name_en": "bobbytravel: Gangshan and Cieding day trip"
+    },
+    {
+     "name": "threeshots 高雄山海線一日遊",
+     "url": "https://www.threeshots.net/%E8%A1%8C%E7%A8%8B%E6%8E%A8%E8%96%A6/kaohsiung-suburban-attractions/",
+     "name_en": "threeshots: Kaohsiung mountain and coast day trip"
+    }
+   ],
+   "unmatched": [
+    {
+     "zh": "皇佳羊牧場（需預約，不收）",
+     "en": "Huangjia sheep ranch (reservation only)"
+    },
+    {
+     "zh": "岡山之眼（整修中）",
+     "en": "Gangshan Eye (under renovation)"
+    }
+   ],
+   "unmatched_note": "皇佳羊牧場不對外開放、岡山之眼整修中，行程略過；早餐、午餐與晚餐沿用來源文章的店家。smiletaiwan 的行程寫「醒村或樂群村」二選一，本行程兩處都排；岡山公園不在 smiletaiwan 的行程裡，是從 bobbytravel 的岡山行程補進來的。",
+   "unmatched_note_en": "The sheep ranch is by reservation only and Gangshan Eye is under renovation, so both are skipped. The smiletaiwan itinerary lists Awake Village or Lequn Village as an either-or choice; this plan visits both. Gangshan Park is not in the smiletaiwan itinerary; it was added from the bobbytravel Gangshan itinerary.",
+   "schedule": [
+    {
+     "poi": "kh-0466",
+     "arrive": "09:00",
+     "stay": 40,
+     "name_en": "Doux Xiang Man Wu soy shop",
+     "from": {
+      "mode": "walk",
+      "min": 8,
+      "label": "岡山車站",
+      "label_en": "Gangshan Station"
+     },
+     "meal": "breakfast",
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0451",
+     "arrive": "09:50",
+     "stay": 50,
+     "name_en": "Gangshan Old Street",
+     "from": {
+      "mode": "walk",
+      "min": 10
+     },
+     "hours": "unconfirmed"
+    },
+    {
+     "poi": "kh-0450",
+     "arrive": "10:55",
+     "stay": 40,
+     "name_en": "Gangshan Lequn Village",
+     "from": {
+      "mode": "walk",
+      "min": 15
+     },
+     "hours": "unconfirmed"
+    },
+    {
+     "poi": "kh-0449",
+     "arrive": "11:50",
+     "stay": 40,
+     "name_en": "AWAKE Village",
+     "from": {
+      "mode": "drive",
+      "min": 8
+     },
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0395",
+     "arrive": "12:50",
+     "stay": 60,
+     "name_en": "Dechang mutton",
+     "from": {
+      "mode": "drive",
+      "min": 10
+     },
+     "meal": "lunch",
+     "tip": "週四公休。",
+     "tip_en": "Closed on Thursdays.",
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0318",
+     "arrive": "14:15",
+     "stay": 75,
+     "name_en": "ROCAF Aviation Education Exhibition Hall",
+     "from": {
+      "mode": "drive",
+      "min": 15
+     },
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0452",
+     "arrive": "15:50",
+     "stay": 50,
+     "name_en": "Xiaogangshan hiking trail",
+     "from": {
+      "mode": "drive",
+      "min": 15
+     },
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0373",
+     "arrive": "17:00",
+     "stay": 40,
+     "name_en": "Gangshan Park",
+     "from": {
+      "mode": "drive",
+      "min": 15
+     },
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0467",
+     "arrive": "18:00",
+     "stay": 90,
+     "name_en": "Temperature Studio",
+     "from": {
+      "mode": "walk",
+      "min": 5
+     },
+     "meal": "dinner",
+     "tip": "板前座位只有 6 席，建議事先訂位。",
+     "tip_en": "The counter has only 6 seats; booking ahead is advisable.",
+     "hours": "confirmed"
+    }
+   ],
+   "minutes": 630,
+   "start": "09:00",
+   "end": "19:30"
+  },
+  {
+   "id": "day-qishan-meinong",
+   "name": "旗山美濃小鎮一日",
+   "name_en": "Cishan and Meinong Small-Town Day",
+   "audience": "適合喜歡糖業歷史、客家文化與慢步調小鎮的人，建議自駕",
+   "audience_en": "For sugar-heritage, Hakka culture and slow small-town fans; a car helps",
+   "intro": "上午在旗山看糖廠、糖鐵故事館與老街，午餐到美濃吃客家粄條，下午逛民俗村、客家文物館、永安老街與菸仕物所。",
+   "intro_en": "Morning in Cishan at the sugar mill, the sugar railway story house and the old street; Hakka noodles for lunch in Meinong; folk village, Hakka museum, Yongan Old Street and a tobacco-themed shop in the afternoon.",
+   "time": [
+    "breakfast",
+    "lunch",
+    "afternoon"
+   ],
+   "color": "#c75a7c",
+   "weekdays": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "weekdays_note": "週四至週日（永安老街夥房限週四至週日，糖鐵故事館週二休、菸仕物所週二三休）",
+   "weekdays_note_en": "Thursday to Sunday (the Yongan Old Street house opens only then; the sugar railway house closes Tuesday, the tobacco shop Tuesday and Wednesday)",
+   "sources": [
+    {
+     "name": "threeshots 旗山美濃小鎮一日遊",
+     "url": "https://www.threeshots.net/%E8%A1%8C%E7%A8%8B%E6%8E%A8%E8%96%A6/kaohsiung-suburban-attractions/",
+     "name_en": "threeshots: Cishan and Meinong small-town day trip"
+    },
+    {
+     "name": "bobbytravel 旗山、美濃、六龜一日遊",
+     "url": "https://bobbytravel.tw/kaohsiung-travel/",
+     "name_en": "bobbytravel: Cishan, Meinong and Liouguei day trip"
+    }
+   ],
+   "unmatched": [],
+   "unmatched_note": "來源站點都在地圖上。午餐店家為本專案從地圖資料選出。",
+   "unmatched_note_en": "Every source stop is on the map. The lunch place was chosen from the map data.",
+   "schedule": [
+    {
+     "poi": "kh-0311",
+     "arrive": "09:30",
+     "stay": 45,
+     "name_en": "Cishan Sugar Factory Creative Park",
+     "from": {
+      "mode": "bus",
+      "min": 0,
+      "label": "旗山轉運站（高雄車站或左營站轉公車）",
+      "label_en": "Cishan Bus Terminal (bus from Kaohsiung Station or Zuoying)"
+     },
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0409",
+     "arrive": "10:30",
+     "stay": 35,
+     "name_en": "Cishan Station (Sugar Railway Story House)",
+     "from": {
+      "mode": "walk",
+      "min": 15
+     },
+     "tip": "週二休館。",
+     "tip_en": "Closed on Tuesdays.",
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0110",
+     "arrive": "11:10",
+     "stay": 40,
+     "name_en": "Cishan Old Street",
+     "from": {
+      "mode": "walk",
+      "min": 5
+     },
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0149",
+     "arrive": "12:45",
+     "stay": 50,
+     "name_en": "Lin Jia Meinong rice noodles",
+     "from": {
+      "mode": "drive",
+      "min": 40
+     },
+     "meal": "lunch",
+     "tip": "週二公休。",
+     "tip_en": "Closed on Tuesdays.",
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0303",
+     "arrive": "13:50",
+     "stay": 60,
+     "name_en": "Meinong Folk Village",
+     "from": {
+      "mode": "drive",
+      "min": 8
+     },
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0112",
+     "arrive": "15:00",
+     "stay": 40,
+     "name_en": "Meinong Hakka Museum",
+     "from": {
+      "mode": "drive",
+      "min": 8
+     },
+     "tip": "週一休館。",
+     "tip_en": "Closed on Mondays.",
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0388",
+     "arrive": "15:55",
+     "stay": 40,
+     "name_en": "Yongan Old Street",
+     "from": {
+      "mode": "drive",
+      "min": 10
+     },
+     "tip": "夥房 17:00 關門。",
+     "tip_en": "The historic house closes at 17:00.",
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0387",
+     "arrive": "16:50",
+     "stay": 40,
+     "name_en": "Meinong tobacco-themed shop",
+     "from": {
+      "mode": "drive",
+      "min": 8
+     },
+     "tip": "週二、週三公休。",
+     "tip_en": "Closed Tuesdays and Wednesdays.",
+     "hours": "confirmed"
+    }
+   ],
+   "minutes": 480,
+   "start": "09:30",
+   "end": "17:30"
+  },
+  {
+   "id": "day-fgs",
+   "name": "佛光山與大樹親子一日",
+   "name_en": "Fo Guang Shan and Dashu Family Day",
+   "audience": "適合帶小孩的家庭，週末出遊，建議自駕",
+   "audience_en": "For families with children on a weekend; a car helps",
+   "intro": "上午參觀佛陀紀念館，午餐吃牛肉麵，下午鳳梨工場、華一休閒農場，傍晚在三和瓦窯與舊鐵橋收尾。",
+   "intro_en": "Visit the Buddha Memorial Center in the morning, beef noodles for lunch, the pineapple factory and Huayi farm in the afternoon, and the tile kiln and old iron bridge before dusk.",
+   "time": [
+    "breakfast",
+    "lunch",
+    "afternoon"
+   ],
+   "color": "#d4a017",
+   "weekdays": [
+    5,
+    6
+   ],
+   "weekdays_note": "限週六、週日（華一休閒農場只在週五至週日開放，三和瓦窯平日採團體預約制）",
+   "weekdays_note_en": "Saturday and Sunday only (Huayi Farm opens Friday to Sunday; the tile kiln takes group bookings on weekdays)",
+   "sources": [
+    {
+     "name": "bunnyann.tw 大樹親子一日遊",
+     "url": "https://bunnyann.tw/kaohsiung-attractions/",
+     "name_en": "bunnyann.tw: Dashu family day trip"
+    },
+    {
+     "name": "bobbytravel 大樹、烏松一日遊",
+     "url": "https://bobbytravel.tw/kaohsiung-travel/",
+     "name_en": "bobbytravel: Dashu and Niaosong day trip"
+    },
+    {
+     "name": "threeshots 高雄屏東親子一日遊（高雄大樹段）",
+     "url": "https://www.threeshots.net/%E8%A1%8C%E7%A8%8B%E6%8E%A8%E8%96%A6/kaohsiung-suburban-attractions/",
+     "name_en": "threeshots: Kaohsiung-Pingtung family day trip (Dashu part)"
+    }
+   ],
+   "unmatched": [
+    {
+     "zh": "屏東市區景點（屏菸1936等，在高雄市外）",
+     "en": "Pingtung city sights (outside Kaohsiung)"
+    }
+   ],
+   "unmatched_note": "來源的屏東段在高雄市外，不收；午餐店家為本專案從地圖資料選出。",
+   "unmatched_note_en": "The Pingtung part of the source is outside Kaohsiung and is left out; the lunch place was chosen from the map data.",
+   "schedule": [
+    {
+     "poi": "kh-0108",
+     "arrive": "09:30",
+     "stay": 150,
+     "name_en": "Fo Guang Shan Buddha Memorial Center",
+     "from": {
+      "mode": "drive",
+      "min": 60,
+      "label": "高雄市區",
+      "label_en": "Downtown Kaohsiung"
+     },
+     "tip": "來源文章建議預留半天。",
+     "tip_en": "The source suggests allowing half a day.",
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0331",
+     "arrive": "12:25",
+     "stay": 50,
+     "name_en": "Dashu Laoxiang beef noodles",
+     "from": {
+      "mode": "drive",
+      "min": 10
+     },
+     "meal": "lunch",
+     "tip": "營業到 14:30。",
+     "tip_en": "Open until 14:30.",
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0390",
+     "arrive": "13:30",
+     "stay": 50,
+     "name_en": "Taiwan Pineapple Factory",
+     "from": {
+      "mode": "drive",
+      "min": 10
+     },
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0372",
+     "arrive": "14:40",
+     "stay": 80,
+     "name_en": "Huayi Leisure Farm",
+     "from": {
+      "mode": "drive",
+      "min": 10
+     },
+     "tip": "只在週五至週日開放。",
+     "tip_en": "Open Friday to Sunday only.",
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0391",
+     "arrive": "16:20",
+     "stay": 40,
+     "name_en": "Sanhe Tile Kiln",
+     "from": {
+      "mode": "drive",
+      "min": 10
+     },
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0109",
+     "arrive": "17:10",
+     "stay": 45,
+     "name_en": "Old Iron Bridge Wetland Park",
+     "from": {
+      "mode": "drive",
+      "min": 8
+     },
+     "tip": "日落前的最後一站。",
+     "tip_en": "The last stop before sunset.",
+     "hours": "confirmed"
+    }
+   ],
+   "minutes": 505,
+   "start": "09:30",
+   "end": "17:55"
+  },
+  {
+   "id": "day-moon-world",
+   "name": "阿公店水庫到田寮月世界一日",
+   "name_en": "Agongdian Reservoir to Tianliao Moon World Day",
+   "audience": "適合愛看地景與日落的人，建議自駕",
+   "audience_en": "For landscape and sunset lovers; a car helps",
+   "intro": "水庫與石頭廟開場，午餐在山上的人文空間，下午走大崗山一線天，傍晚停留田寮月世界看日落。",
+   "intro_en": "Open at the reservoir and the Stone Temple, lunch at a hillside cultural space, walk Dagangshan's one-line sky in the afternoon, and end at Moon World for sunset.",
+   "time": [
+    "breakfast",
+    "lunch",
+    "afternoon"
+   ],
+   "color": "#5b7fd1",
+   "weekdays": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "weekdays_note": "每天皆可",
+   "weekdays_note_en": "Any day",
+   "sources": [
+    {
+     "name": "threeshots 高雄郊區奇景一日遊（岡山＋田寮）",
+     "url": "https://www.threeshots.net/%E8%A1%8C%E7%A8%8B%E6%8E%A8%E8%96%A6/kaohsiung-suburban-attractions/",
+     "name_en": "threeshots: Suburban wonders day trip (Gangshan and Tianliao)"
+    },
+    {
+     "name": "bobbytravel 田寮、燕巢一日遊",
+     "url": "https://bobbytravel.tw/kaohsiung-travel/",
+     "name_en": "bobbytravel: Tianliao and Yanchao day trip"
+    },
+    {
+     "name": "yoke918 田寮月世界約 2 小時",
+     "url": "https://yoke918.tw/kaohsiung01/",
+     "name_en": "yoke918: Tianliao Moon World, about 2 hours"
+    }
+   ],
+   "unmatched": [
+    {
+     "zh": "岡山之眼（暫時關閉）",
+     "en": "Gangshan Eye (temporarily closed)"
+    }
+   ],
+   "unmatched_note": "岡山之眼暫時關閉，行程略過。",
+   "unmatched_note_en": "Gangshan Eye is temporarily closed and is skipped.",
+   "schedule": [
+    {
+     "poi": "kh-0118",
+     "arrive": "09:00",
+     "stay": 60,
+     "name_en": "Agongdian Reservoir",
+     "from": {
+      "mode": "drive",
+      "min": 20,
+      "label": "岡山車站",
+      "label_en": "Gangshan Station"
+     },
+     "hours": "unconfirmed"
+    },
+    {
+     "poi": "kh-0316",
+     "arrive": "10:25",
+     "stay": 50,
+     "name_en": "Tianliao Stone Temple",
+     "from": {
+      "mode": "drive",
+      "min": 15
+     },
+     "tip": "廟方可用素齋（來源文章資訊）。",
+     "tip_en": "Vegetarian meals are reported to be available.",
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0277",
+     "arrive": "11:45",
+     "stay": 75,
+     "name_en": "Zuo Kan Yun Qi Shi cultural space",
+     "from": {
+      "mode": "drive",
+      "min": 15
+     },
+     "meal": "lunch",
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0276",
+     "arrive": "13:30",
+     "stay": 60,
+     "name_en": "Dagangshan Nature Park",
+     "from": {
+      "mode": "drive",
+      "min": 15
+     },
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0317",
+     "arrive": "14:50",
+     "stay": 50,
+     "name_en": "Dagangshan Panlong Canyon and One-Line Sky",
+     "from": {
+      "mode": "drive",
+      "min": 10
+     },
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0117",
+     "arrive": "16:10",
+     "stay": 120,
+     "name_en": "Tianliao Moon World",
+     "from": {
+      "mode": "drive",
+      "min": 25
+     },
+     "tip": "來源文章建議停留約 2 小時。",
+     "tip_en": "The source suggests about 2 hours.",
+     "hours": "confirmed"
+    }
+   ],
+   "minutes": 550,
+   "start": "09:00",
+   "end": "18:10"
+  },
+  {
+   "id": "day-mountain",
+   "name": "六龜茂林山林溫泉一日",
+   "name_en": "Liouguei and Maolin Mountain and Hot Spring Day",
+   "audience": "適合愛走步道、想泡足湯的人，車程長，建議自駕",
+   "audience_en": "For trail walkers who want a foot bath; a long drive, so a car is advised",
+   "intro": "新威森林公園起步，茂林小長城與多納高吊橋，午餐在寶來，下午花賞溫泉公園泡足湯，最後看六龜大佛。",
+   "intro_en": "Start at Xinwei Forest Park, walk the Maolin Little Great Wall and the Duona suspension bridge, lunch in Baolai, soak your feet at the hot spring park, and end at the Liouguei Buddha.",
+   "time": [
+    "breakfast",
+    "lunch",
+    "afternoon"
+   ],
+   "color": "#a0724a",
+   "weekdays": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "weekdays_note": "每天皆可",
+   "weekdays_note_en": "Any day",
+   "sources": [
+    {
+     "name": "threeshots 六龜溫泉茂林小長城一日遊",
+     "url": "https://www.threeshots.net/%E8%A1%8C%E7%A8%8B%E6%8E%A8%E8%96%A6/kaohsiung-suburban-attractions/",
+     "name_en": "threeshots: Liouguei hot spring and Maolin Little Great Wall day trip"
+    },
+    {
+     "name": "bobbytravel 茂林一日遊、旗山美濃六龜一日遊",
+     "url": "https://bobbytravel.tw/kaohsiung-travel/",
+     "name_en": "bobbytravel: Maolin day trip and Cishan-Meinong-Liouguei day trip"
+    },
+    {
+     "name": "bunnyann.tw 茂林山區一日遊",
+     "url": "https://bunnyann.tw/kaohsiung-attractions/",
+     "name_en": "bunnyann.tw: Maolin mountain day trip"
+    }
+   ],
+   "unmatched": [
+    {
+     "zh": "多納村",
+     "en": "Duona Village"
+    }
+   ],
+   "unmatched_note": "多納村不在地圖上，以多納高吊橋代表；高雄市區到六龜單程約 1.5 小時（來源文章資訊）。",
+   "unmatched_note_en": "Duona Village is not on the map; the suspension bridge stands in. The drive from downtown to Liouguei is about 1.5 hours one way (from the source).",
+   "schedule": [
+    {
+     "poi": "kh-0385",
+     "arrive": "09:00",
+     "stay": 40,
+     "name_en": "Xinwei Forest Park",
+     "from": {
+      "mode": "drive",
+      "min": 90,
+      "label": "高雄市區（自駕，車程另計）",
+      "label_en": "Downtown Kaohsiung (drive; time not counted in the day)"
+     },
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0386",
+     "arrive": "10:10",
+     "stay": 70,
+     "name_en": "Maolin Little Great Wall trail",
+     "from": {
+      "mode": "drive",
+      "min": 30
+     },
+     "tip": "吊橋兩端車輛無法進入，先走小長城再延伸到吊橋（來源文章資訊）。",
+     "tip_en": "Vehicles cannot reach either end of the bridge; walk the trail first (from the source).",
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0323",
+     "arrive": "11:40",
+     "stay": 40,
+     "name_en": "Duona Suspension Bridge",
+     "from": {
+      "mode": "walk",
+      "min": 20
+     },
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0306",
+     "arrive": "13:15",
+     "stay": 60,
+     "name_en": "Baolai Fengwei restaurant",
+     "from": {
+      "mode": "drive",
+      "min": 55
+     },
+     "meal": "lunch",
+     "tip": "午休 14:30 至 17:00。",
+     "tip_en": "Closed 14:30 to 17:00.",
+     "hours": "confirmed"
+    },
+    {
+     "poi": "kh-0123",
+     "arrive": "14:30",
+     "stay": 60,
+     "name_en": "Baolai Flower Hot Spring Park",
+     "from": {
+      "mode": "walk",
+      "min": 6
+     },
+     "tip": "可泡足湯。",
+     "tip_en": "Foot baths available.",
+     "hours": "unconfirmed"
+    },
+    {
+     "poi": "kh-0305",
+     "arrive": "16:00",
+     "stay": 45,
+     "name_en": "Liouguei Buddha (Rainbow Mountain)",
+     "from": {
+      "mode": "drive",
+      "min": 20
+     },
+     "tip": "17:00 關門。",
+     "tip_en": "Closes at 17:00.",
+     "hours": "confirmed"
+    }
+   ],
+   "minutes": 465,
+   "start": "09:00",
+   "end": "16:45"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "type": "islands",
+  "id": "lifehacker-demo",
+  "url": "http://127.0.0.1:8960/",
+  "api": "",
+  "endpoints": {},
+  "name": { "zh": "生活黑客群島（示範）", "zhShort": "生活黑客群島", "en": "Life Hacker Isles (Demo)", "enHeading": "Life Hacker Isles", "enCert": "Life Hacker Isles", "sub": "LIFE HACKER ISLES · DEMO" },
+  "city": { "zh": "群島", "en": "the isles" },
+  "brand": { "color": "#ff8fab", "logo": "", "ogImage": "" },
+  "card": { "center": { "lat": 0, "lng": 0 } },
+  "footer": [ { "zh": "示範內容皆為虛構", "en": "All demo content is fictional" } ],
+  "data": { "scene": "./data/scene.json", "items": "./data/items.json", "decor": "./data/decor.json", "links": "./data/links.json", "schema": "./data/content-schema.json" },
+  "modules": ["abstract-islands", "content-card", "policy-links", "islands-ui"]
+}

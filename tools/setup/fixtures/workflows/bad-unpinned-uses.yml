@@ -1,0 +1,147 @@
+# 反例（由 create-city.yml 替換一處而成，供 check_workflow CLI 手動驗證；測試以記憶體內替換為準）
+# 建立城市：站長在 GitHub 網頁上手動觸發（只允許 workflow_dispatch，不得改成 push 或排程觸發）。
+# 預設 dry_run 為 true：只產生地理資料與組站、印出雲端指令計畫，不建立任何雲端資源；改為 false 才會真的建立資源並部署。
+# 規則（由 tools/setup/check_workflow.mjs 靜態檢查）：run 內不得出現表達式插值（輸入一律經 env 傳入）；雲端指令只出現在 tools/setup/cloud.mjs；
+# secret 只有 CLOUDFLARE_API_TOKEN、CLOUDFLARE_ACCOUNT_ID、SETUP_CODE，其中 SETUP_CODE 由站長自行在 repo 的 Actions secrets 建立，本檔不產生、不顯示。
+# 手冊見 docs/setup/type3-city.md。
+name: create-city
+
+on:
+  workflow_dispatch:
+    inputs:
+      city:
+        description: "城市代號（小寫英文字母開頭，只含小寫英文字母、數字與連字號，2 至 31 字元；cities/<代號>/ 須已存在）"
+        required: true
+        type: string
+      dry_run:
+        description: "只規劃不建立雲端資源（預設 true；改為 false 才會建立資源並部署）"
+        required: true
+        default: "true"
+        type: choice
+        options:
+          - "true"
+          - "false"
+      commit_data:
+        description: "建立後把城市資料與資源記錄回存到觸發分支（dry_run 為 true 時不回存）"
+        required: false
+        default: true
+        type: boolean
+
+concurrency:
+  group: create-city
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  create:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: 取得程式碼
+        uses: actions/checkout@v4
+
+      - name: 安裝 Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: 安裝 Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "24"
+
+      - name: 安裝 Python 相依套件
+        run: pip install -r requirements.txt
+
+      - name: 預檢
+        env:
+          CITY: ${{ inputs.city }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SETUP_CODE: ${{ secrets.SETUP_CODE }}
+        run: |
+          re='^[a-z][a-z0-9-]{1,30}$'
+          if ! [[ "$CITY" =~ $re ]]; then
+            echo "城市代號格式不合：必須符合 ^[a-z][a-z0-9-]{1,30}$" >&2
+            exit 1
+          fi
+          mode=""
+          if [ "$DRY_RUN" = "true" ]; then mode="--dry-run"; fi
+          node tools/setup/cloud.mjs preflight --city "cities/$CITY" $mode
+
+      - name: 城市地理資料
+        id: geo
+        env:
+          CITY: ${{ inputs.city }}
+        run: |
+          node tools/setup/setup.mjs --type city --city "cities/$CITY" --pipeline-only --python python --status-out "$GITHUB_OUTPUT"
+          if grep -q '^research=false$' "$GITHUB_OUTPUT"; then
+            grep '^message=' "$GITHUB_OUTPUT" | cut -d= -f2- >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: 景點與組站
+        if: steps.geo.outputs.research == 'true'
+        env:
+          CITY: ${{ inputs.city }}
+        run: |
+          node tools/setup/setup.mjs --type city --city "cities/$CITY" --resume --python python
+          node tools/platform/build_city.mjs --city "cities/$CITY" --out "dist-city/$CITY"
+
+      - name: 雲端規劃
+        if: inputs.dry_run == 'true'
+        env:
+          CITY: ${{ inputs.city }}
+          RESEARCH: ${{ steps.geo.outputs.research }}
+        run: |
+          {
+            echo "### 建立城市 ${CITY}：dry-run 規劃（未建立任何雲端資源）"
+            if [ "$RESEARCH" = "true" ]; then
+              echo '```'
+              node tools/setup/cloud.mjs plan --city "cities/$CITY"
+              echo '```'
+            else
+              echo "尚無景點，略過組站與部署。請依 docs/CITY-PLAYBOOK.md 第二段產出研究檔 cities/${CITY}/data/poi/research/<檔>.json 並 commit，再重新執行。"
+            fi
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: 雲端執行
+        if: inputs.dry_run != 'true' && steps.geo.outputs.research == 'true'
+        env:
+          CITY: ${{ inputs.city }}
+          CLOUD_APPLY: "1"
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SETUP_CODE: ${{ secrets.SETUP_CODE }}
+        run: |
+          node tools/setup/cloud.mjs apply --apply --city "cities/$CITY" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: 回存城市資料
+        if: inputs.dry_run != 'true' && inputs.commit_data
+        env:
+          CITY: ${{ inputs.city }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          git config user.name "khmap-setup-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "cities/$CITY" ":(exclude)cities/$CITY/data/raw"
+          if git diff --cached --quiet; then
+            echo "沒有需要回存的城市資料"
+            exit 0
+          fi
+          git commit -m "建立城市 ${CITY}：地理資料、設定與資源記錄"
+          for i in 1 2 3; do
+            git pull --rebase origin "$BRANCH" && git push origin "HEAD:$BRANCH" && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          echo "回存失敗" >&2
+          exit 1

@@ -1,0 +1,17 @@
+{
+  "note": "核心區依生活圈合併成 6 座浮島（docs/GROUP-SPEC.md）。同一座島內區界不切水道，以各區底色與拼縫線區分；members 依序為島上各區；label_south 為 true 時島名牌放在島的南半部（旗津島細長，島名牌放北端會壓到市中心島的島名牌）；label_centroid 為 true 時島名牌放在島的面積重心（鳳山島南北狹長，預設位置偏到南端的大寮，上半部的仁武、大社、鳥松看起來像沒有名牌的空地）。kind 為 region 的是外圍區域島（docs/REGION-ISLANDS-SPEC.md）：成員區以真實相對位置、同一 scale 聯集成一座島；scale_mult 是 scale 起始值（島面積等於成員區原外圍島面積總和）的倍數，某區有店變小時每次 x1.1、上限 2.0；exited 列出退出區域島、維持獨立外圍小島的區。",
+  "groups": [
+    {"name": "港灣老城島", "en": "Harbor Old Town Isle", "members": ["鼓山區", "鹽埕區", "前金區"]},
+    {"name": "市中心島", "en": "Downtown Isle", "members": ["新興區", "苓雅區", "三民區"]},
+    {"name": "南港島", "en": "South Harbor Isle", "members": ["前鎮區", "小港區"]},
+    {"name": "北高島", "en": "North Kaohsiung Isle", "members": ["左營區", "楠梓區", "橋頭區", "梓官區"]},
+    {"name": "鳳山島", "en": "Fongshan Isle", "members": ["鳳山區", "大寮區", "鳥松區", "仁武區", "大社區"], "label_centroid": true},
+    {"name": "旗津島", "en": "Cijin Isle", "members": ["旗津區"], "label_south": true},
+    {"name": "海線島", "en": "Coastal Isle", "kind": "region", "scale_mult": 1.0, "members": ["茄萣區", "湖內區", "路竹區", "永安區", "彌陀區"]},
+    {"name": "大岡山島", "en": "Greater Gangshan Isle", "kind": "region", "scale_mult": 1.1, "members": ["岡山區", "阿蓮區", "田寮區", "燕巢區"]},
+    {"name": "旗美島", "en": "Cishan-Meinong Isle", "kind": "region", "scale_mult": 1.331, "members": ["旗山區", "美濃區", "杉林區", "內門區"]},
+    {"name": "山林原鄉島", "en": "Indigenous Highlands Isle", "kind": "region", "scale_mult": 1.0, "members": ["甲仙區", "六龜區", "茂林區", "桃源區", "那瑪夏區"]},
+    {"name": "高屏溪島", "en": "Gaoping River Isle", "kind": "region", "scale_mult": 1.0, "members": ["大樹區", "林園區"]}
+  ],
+  "exited": []
+}

@@ -1,0 +1,721 @@
+{
+  "kh-0048": {
+    "lat": 22.631394,
+    "lng": 120.30186,
+    "source": "data/geo/stations-core.geojson：name=美麗島（O5、R10，OSM node/4580663526）",
+    "note": "seed 原為中山一路路段級座標；改用捷運站點位（局部公尺座標反算經緯度）"
+  },
+  "kh-0102": {
+    "lat": 22.680507,
+    "lng": 120.292376,
+    "source": "OSM Overpass（overpass.kumi.systems，2026-10-25）：node/3168108564 龍虎塔",
+    "note": "以 OSM node 3168108564 確認，與 seed 座標一致"
+  },
+  "kh-0025": {
+    "lat": 22.622783,
+    "lng": 120.271456,
+    "source": "OSM node/11082235247 高雄市鼓山區惠安里3鄰鼓波街27巷16號（Overpass overpass.openstreetmap.fr，抓取 2026-10-25）",
+    "method": "osm_addr_node",
+    "note": "研究檔門牌「鼓波街27-16號」，OSM 無「27之16」，判讀為鼓波街27巷16號（假設），取該 OSM 門牌點（代天宮旁小吃巷）"
+  },
+  "kh-0026": {
+    "lat": 22.622764,
+    "lng": 120.271295,
+    "source": "OSM node/11082283262 高雄市鼓山區惠安里3鄰鼓波街27巷7號（Overpass overpass.openstreetmap.fr，抓取 2026-10-25）",
+    "method": "osm_addr_node",
+    "note": "研究檔門牌「鼓波街27-7號」，判讀為鼓波街27巷7號（假設），取該 OSM 門牌點（代天宮旁小吃巷）"
+  },
+  "kh-0027": {
+    "lat": 22.622324,
+    "lng": 120.271283,
+    "source": "OSM way/203577800 哈瑪星代天宮廟埕（Overpass overpass.openstreetmap.fr，抓取 2026-10-25）",
+    "method": "osm_poi",
+    "note": "代天宮前廣場即 OSM「哈瑪星代天宮廟埕」步行區"
+  },
+  "kh-0039": {
+    "lat": 22.591275,
+    "lng": 120.288922,
+    "source": "OSM node/11083028689 高雄市旗津區南汕里6鄰北汕巷50之61號（Overpass overpass.openstreetmap.fr，抓取 2026-10-25）",
+    "method": "osm_addr_neighbor",
+    "note": "研究檔門牌「北汕巷50至60號」，OSM 查無該號；取數字最接近的相鄰門牌北汕巷50之61號（假設門牌依序排列，精度約百公尺級）"
+  },
+  "kh-0042": {
+    "lat": 22.621393,
+    "lng": 120.28067,
+    "source": "OSM node/11082670538 高雄市鹽埕區新化里12鄰必信街101號；OSM node/11082667322 高雄市鹽埕區港都里19鄰必信街106號（Overpass overpass.openstreetmap.fr，抓取 2026-10-25）",
+    "method": "osm_addr_interp",
+    "note": "必信街105號 OSM 無門牌點；取同街相鄰的101號與106號平均（內插，誤差約 30 m）"
+  },
+  "kh-0091": {
+    "lat": 22.612579,
+    "lng": 120.321697,
+    "source": "OSM node/11082996795 高雄市前鎮區竹中里1鄰二聖一路200號（Overpass overpass.openstreetmap.fr，抓取 2026-10-25）",
+    "method": "osm_addr_node",
+    "note": "OSM 門牌點 二聖一路200號"
+  },
+  "kh-0092": {
+    "lat": 22.605111,
+    "lng": 120.324217,
+    "source": "OSM node/11082990626 高雄市前鎮區瑞竹里1鄰一心一路7之1號（Overpass overpass.openstreetmap.fr，抓取 2026-10-25）",
+    "method": "osm_addr_node",
+    "note": "OSM 門牌點 一心一路7之1號"
+  },
+  "kh-0093": {
+    "lat": 22.611624,
+    "lng": 120.309357,
+    "source": "OSM node/11082951915 高雄市前鎮區西山里13鄰一心二路83號；OSM node/11082942521 高雄市前鎮區西甲里24鄰一心二路87號（Overpass overpass.openstreetmap.fr，抓取 2026-10-25）",
+    "method": "osm_addr_interp",
+    "note": "一心二路85號 OSM 無門牌點；取同側相鄰的83號與87號平均（內插，誤差約 20 m）"
+  },
+  "kh-0122": {
+    "lat": 22.887649,
+    "lng": 120.663209,
+    "source": "OSM node/8971601248 紫蝶幽谷（Overpass overpass.openstreetmap.fr，抓取 2026-10-25）",
+    "method": "osm_poi_related",
+    "note": "OSM 查無「茂林紫斑蝶生態公園」；取茂林里 attraction「紫蝶幽谷」（茂林紫斑蝶越冬谷，假設與該公園同址）"
+  },
+  "kh-0166": {
+    "lat": 22.634412,
+    "lng": 120.339917,
+    "source": "OSM node/11082778064 高雄市苓雅區文昌里21鄰鐵道街583號（Overpass overpass.openstreetmap.fr，抓取 2026-10-25）",
+    "method": "osm_addr_node",
+    "note": "OSM 門牌點 鐵道街583號"
+  },
+  "kh-0175": {
+    "lat": 22.6361,
+    "lng": 120.292976,
+    "source": "OSM node/11082579267 高雄市三民區鳳南里9鄰三民街122號（Overpass overpass.openstreetmap.fr，抓取 2026-10-25）",
+    "method": "osm_addr_node",
+    "note": "OSM 門牌點 三民街122號"
+  },
+  "kh-0212": {
+    "lat": 22.615533,
+    "lng": 120.306579,
+    "source": "OSM way/923781586 興中觀光夜市（Overpass overpass.openstreetmap.fr，抓取 2026-10-25）",
+    "method": "osm_poi",
+    "note": "OSM「興中觀光夜市」attraction 區域中心"
+  },
+  "kh-0262": {
+    "lat": 22.676932,
+    "lng": 120.291366,
+    "source": "OSM way/264915842 見城館（Overpass overpass.openstreetmap.fr，抓取 2026-10-25）",
+    "method": "osm_poi_related",
+    "note": "龜山巷69號 OSM 無門牌點；取「見城館」（見城之道步道旁的展館，假設為該景點的代表點）"
+  },
+  "kh-0279": {
+    "lat": 22.863433,
+    "lng": 120.228957,
+    "source": "OSM node/11080270737 高雄市路竹區竹滬里1鄰華山路7號（Overpass overpass.openstreetmap.fr，抓取 2026-10-25）",
+    "method": "osm_addr_node",
+    "note": "OSM 門牌點 華山路7號"
+  },
+  "kh-0300": {
+    "lat": 23.25039,
+    "lng": 120.703228,
+    "source": "OSM node/11079791031 高雄市那瑪夏區瑪雅里6鄰平和巷236號（Overpass overpass.openstreetmap.fr，抓取 2026-10-25）",
+    "method": "osm_addr_node",
+    "note": "OSM 門牌點 平和巷236號"
+  },
+  "kh-0305": {
+    "lat": 23.054811,
+    "lng": 120.678267,
+    "source": "OSM way/837695835 國寶六龜大佛（Overpass overpass.openstreetmap.fr，抓取 2026-10-25）",
+    "method": "osm_poi",
+    "note": "OSM「國寶六龜大佛」place_of_worship"
+  },
+  "kh-0311": {
+    "lat": 22.878223,
+    "lng": 120.494125,
+    "source": "OSM node/11079814421 高雄市旗山區東昌里11鄰忠孝街33之9號（Overpass overpass.openstreetmap.fr，抓取 2026-10-25）",
+    "method": "osm_addr_node",
+    "note": "OSM 門牌點 忠孝街33之9號（旗山糖廠園區內）"
+  },
+  "kh-0324": {
+    "lat": 22.909527,
+    "lng": 120.714415,
+    "source": "OSM node/11079736650 高雄市茂林區多納里1鄰多納巷6之6號（Overpass overpass.openstreetmap.fr，抓取 2026-10-25）",
+    "method": "osm_addr_node",
+    "note": "OSM 門牌點 多納巷6之6號（OSM 另有「一山沐咖啡」cafe 同位置）"
+  },
+  "kh-0009": {
+    "lat": 22.623501,
+    "lng": 120.262381,
+    "source": "OSM node/5255095321 西子灣海灘入口（Overpass overpass.private.coffee，抓取 2026-10-25）",
+    "method": "osm_poi",
+    "note": "稽核修正：seed 座標落在西子灣捷運站（哈瑪星）旁；改用 OSM「西子灣海灘入口」attraction（西子灣海灘／中山大學海岸一帶；OSM「西子灣」way 與海水浴場 relation 的中心點在海面，落在鼓山區陸地多邊形外，故取海灘入口）（與 seed 原座標相距 1298 m）"
+  },
+  "kh-0055": {
+    "lat": 22.61704,
+    "lng": 120.298405,
+    "source": "OSM way/405798881 苓雅市場（Overpass overpass.openstreetmap.fr，抓取 2026-10-25）",
+    "method": "osm_poi",
+    "note": "稽核修正：seed 為路段級座標；改用 OSM「苓雅市場」way 中心（與 seed 原座標相距 357 m）"
+  },
+  "kh-0057": {
+    "lat": 22.626457,
+    "lng": 120.317806,
+    "source": "OSM relation/1536838 高雄市文化中心（Overpass overpass.openstreetmap.fr，抓取 2026-10-25）",
+    "method": "osm_poi",
+    "note": "稽核修正：seed 為路段級座標；改用 OSM「高雄市文化中心」relation 中心（與 seed 原座標相距 393 m）"
+  },
+  "kh-0058": {
+    "lat": 22.582976,
+    "lng": 120.32953,
+    "source": "OSM relation/6818386 SKM Park（Overpass overpass.openstreetmap.fr，抓取 2026-10-25）",
+    "method": "osm_poi",
+    "note": "稽核修正：seed 為路段級座標；改用 OSM「SKM Park」relation 中心（與 seed 原座標相距 382 m）"
+  },
+  "kh-0109": {
+    "lat": 22.662031,
+    "lng": 120.426919,
+    "source": "OSM way/367192778 舊鐵橋濕地公園遊客服務中心（Overpass overpass.openstreetmap.fr，抓取 2026-10-25）",
+    "method": "osm_poi",
+    "note": "稽核修正：seed 路段級座標偏離約 5 km；改用 OSM「舊鐵橋濕地公園遊客服務中心」（竹寮路，大樹舊鐵橋）（與 seed 原座標相距 4694 m）"
+  },
+  "kh-0265": {
+    "lat": 22.702825,
+    "lng": 120.294969,
+    "source": "OSM way/199139767 高雄國家體育場（Overpass overpass.openstreetmap.fr，抓取 2026-10-25）",
+    "method": "osm_poi",
+    "note": "稽核修正：seed 為路段級座標；改用 OSM「高雄國家體育場」way 中心（與 seed 原座標相距 336 m）"
+  },
+  "kh-0273": {
+    "lat": 22.579533,
+    "lng": 120.345059,
+    "source": "OSM way/333228134 淨園機場咖啡休閒農場（Overpass overpass.openstreetmap.fr，抓取 2026-10-25）",
+    "method": "osm_poi_related",
+    "note": "稽核修正：seed 為路段級座標；OSM 僅有「淨園機場咖啡休閒農場」，名稱含「淨園」（假設即同一農場）（與 seed 原座標相距 356 m）"
+  },
+  "kh-0274": {
+    "lat": 22.622349,
+    "lng": 120.389137,
+    "source": "OSM node/5336229430 舊振南文化館（Overpass overpass.openstreetmap.fr，抓取 2026-10-25）",
+    "method": "osm_poi",
+    "note": "稽核修正：seed 為路段級座標；改用 OSM「舊振南文化館」museum（與 seed 原座標相距 746 m）"
+  },
+  "kh-0276": {
+    "lat": 22.866531,
+    "lng": 120.346258,
+    "source": "OSM node/11802065573 大崗山生態觀景園區（Overpass overpass.openstreetmap.fr，抓取 2026-10-25）",
+    "method": "osm_poi_related",
+    "note": "稽核修正：seed 為路段級座標；改用 OSM「大崗山生態觀景園區」information 點（原地址無門牌）（與 seed 原座標相距 1167 m）"
+  },
+  "kh-0316": {
+    "lat": 22.835739,
+    "lng": 120.386677,
+    "source": "OSM node/11843263608 田寮石頭廟（Overpass overpass.openstreetmap.fr，抓取 2026-10-25）",
+    "method": "osm_poi",
+    "note": "稽核修正：seed 為路段級座標、偏離約 1.7 km；改用 OSM「田寮石頭廟」place_of_worship（與 seed 原座標相距 1694 m）"
+  },
+  "kh-0318": {
+    "lat": 22.793814,
+    "lng": 120.269463,
+    "source": "OSM way/848397672 航空教育展示館（Overpass overpass.openstreetmap.fr，抓取 2026-10-25）",
+    "method": "osm_poi",
+    "note": "稽核修正：seed 為路段級座標；改用 OSM「航空教育展示館」museum（與 seed 原座標相距 484 m）"
+  },
+  "kh-0317": {
+    "lat": 22.869136,
+    "lng": 120.353877,
+    "source": "OSM node/7040144885 盤龍峽谷 一線天（Overpass overpass.openstreetmap.fr，抓取 2026-10-25）",
+    "method": "osm_poi",
+    "note": "稽核修正：改用 OSM「盤龍峽谷 一線天」attraction。User 2026-10-25 確認盤龍峽谷位於阿蓮區與田寮區交界、在大崗山自然生態園區內，行政區改為阿蓮區（地址崗安路15號為田寮側入口，維持原樣）"
+  },
+  "kh-0240": {
+    "lat": 22.57349,
+    "lng": 120.299394,
+    "source": "OSM node/11083031270 高雄市旗津區中洲里8鄰永興巷93之1號（Overpass overpass.openstreetmap.fr，抓取 2026-10-25）",
+    "method": "osm_addr_node",
+    "note": "User 提供地址：中洲里永興巷93之1號（中洲漁港旁）；OSM 門牌點 永興巷93之1號"
+  },
+  "kh-0277": {
+    "lat": 22.852575,
+    "lng": 120.340371,
+    "source": "OSM node/11080200646 高雄市阿蓮區崗山里1鄰菩提二路501號（Overpass overpass.openstreetmap.fr，抓取 2026-10-25）",
+    "method": "osm_addr_node",
+    "note": "User 提供地址：崗山里菩提二路501號（大崗山風景區、超峰寺旁）；OSM 門牌點 菩提二路501號（與 seed 原座標相距 97 m）"
+  },
+  "kh-0287": {
+    "lat": 22.811034,
+    "lng": 120.223735,
+    "source": "OSM node/11080376259 高雄市永安區永華里11鄰新華路666號（Overpass overpass.openstreetmap.fr，抓取 2026-10-25）",
+    "method": "osm_addr_node",
+    "note": "User 提供地址：新華路666號（即液化天然氣接收站連絡道路666號）；OSM 門牌點 新華路666號（與 seed 原座標相距 592 m）"
+  },
+  "kh-0301": {
+    "lat": 23.288231,
+    "lng": 120.723592,
+    "source": "OSM node/11079790661 高雄市那瑪夏區達卡努瓦里7鄰大光巷209號（Overpass overpass.openstreetmap.fr，抓取 2026-10-25）",
+    "method": "osm_addr_node",
+    "note": "User 提供地址：大光巷209號（部分賞螢區位於大光巷156號或秀嶺巷213之5號）；OSM 門牌點 大光巷209號"
+  },
+  "kh-0332": {
+    "lat": 22.614223,
+    "lng": 120.303593,
+    "source": "OSM node/11082759133 高雄市苓雅區城東里9鄰仁義街2之3號（Overpass overpass.openstreetmap.fr，抓取 2026-10-26）",
+    "method": "osm_addr_node",
+    "note": "稽核修正：seed 為路段級；取 OSM 門牌點 苓雅區仁義街2之3號（同址多樓層節點座標相同），偏離約 470 m（與 seed 原座標相距 473 m）"
+  },
+  "kh-0336": {
+    "lat": 22.617149,
+    "lng": 120.28386,
+    "source": "OSM node/11082272050 高雄市鼓山區麗興里4鄰蓬萊路6之6號（Overpass overpass.openstreetmap.fr，抓取 2026-10-26）",
+    "method": "osm_addr_node",
+    "note": "稽核修正：seed 為路段級（落在高雄港港史館）；取 OSM 門牌點 鼓山區蓬萊路6之6號（大港倉七庫），偏離約 480 m（與 seed 原座標相距 476 m）"
+  },
+  "kh-0339": {
+    "lat": 22.63064,
+    "lng": 120.298848,
+    "source": "OSM node/11082708128 高雄市前金區長興里8鄰中正四路80號（Overpass overpass.openstreetmap.fr，抓取 2026-10-26）",
+    "method": "osm_addr_node",
+    "note": "稽核修正：seed 為路段級；取 OSM 門牌點 前金區中正四路80號，偏離約 860 m（與 seed 原座標相距 857 m）"
+  },
+  "kh-0340": {
+    "lat": 22.619282,
+    "lng": 120.295976,
+    "source": "OSM node/11082707493 高雄市前金區榮復里7鄰成功一路266之1號（Overpass overpass.openstreetmap.fr，抓取 2026-10-26）",
+    "method": "osm_addr_node",
+    "note": "稽核修正：seed 為路段級；取 OSM 門牌點 前金區成功一路266之1號（漢神百貨本館），偏離約 1.4 km（與 seed 原座標相距 1379 m）"
+  },
+  "kh-0345": {
+    "lat": 22.631573,
+    "lng": 120.284249,
+    "source": "OSM node/11082667517 高雄市鹽埕區壽星里14鄰新興街289號（Overpass overpass.openstreetmap.fr，抓取 2026-10-26）",
+    "method": "osm_addr_node",
+    "note": "稽核修正：seed 為路段級；取 OSM 門牌點 鹽埕區新興街289號，偏離約 580 m（與 seed 原座標相距 578 m）"
+  },
+  "kh-0351": {
+    "lat": 22.625701,
+    "lng": 120.282516,
+    "source": "OSM node/11082669377 高雄市鹽埕區中原里12鄰新樂街198之8號（Overpass overpass.openstreetmap.fr，抓取 2026-10-26）",
+    "method": "osm_addr_node",
+    "note": "稽核修正：seed 命中鹽埕國中（新樂街46號）；取 OSM 門牌點 鹽埕區新樂街198之8號，偏離約 650 m（與 seed 原座標相距 653 m）"
+  },
+  "kh-0352": {
+    "lat": 22.623208,
+    "lng": 120.281549,
+    "source": "OSM node/11082662612 高雄市鹽埕區港都里18鄰必忠街223號（Overpass overpass.openstreetmap.fr，抓取 2026-10-26）",
+    "method": "osm_addr_node",
+    "note": "稽核修正：seed 為路段級；取 OSM 門牌點 鹽埕區必忠街223號，偏離約 650 m（與 seed 原座標相距 655 m）"
+  },
+  "kh-0355": {
+    "lat": 22.624464,
+    "lng": 120.283833,
+    "source": "OSM node/11082667924 高雄市鹽埕區新樂里4鄰新樂街163巷1號（Overpass overpass.openstreetmap.fr，抓取 2026-10-26）",
+    "method": "osm_addr_node",
+    "note": "稽核修正：seed 命中鹽埕國中；取 OSM 門牌點 鹽埕區新樂街163巷1號，偏離約 480 m（與 seed 原座標相距 483 m）"
+  },
+  "kh-0397": {
+    "lat": 22.687177,
+    "lng": 120.311711,
+    "source": "OSM node/11081580293 高雄市左營區菜公里31鄰文學路181號六樓（Overpass overpass.openstreetmap.fr，抓取 2026-10-26）",
+    "method": "osm_addr_node",
+    "note": "稽核修正：seed 為路段級；取 OSM 門牌點 左營區文學路181號（大樓各樓層節點座標相同），偏離約 370 m（與 seed 原座標相距 371 m）"
+  },
+  "kh-0399": {
+    "lat": 22.637023,
+    "lng": 120.364368,
+    "source": "OSM node/11081074144 高雄市鳳山區武松里17鄰經武路212號（Overpass overpass.openstreetmap.fr，抓取 2026-10-26）",
+    "method": "osm_addr_node",
+    "note": "稽核修正：seed 為路段級（命中鳳山醫院）；取 OSM 門牌點 鳳山區經武路212號，偏離約 950 m（與 seed 原座標相距 954 m）"
+  },
+  "kh-0400": {
+    "lat": 22.886524,
+    "lng": 120.481908,
+    "source": "OSM node/11079815515 高雄市旗山區湄洲里9鄰中山路49號（Overpass overpass.openstreetmap.fr，抓取 2026-10-26）",
+    "method": "osm_addr_node",
+    "note": "稽核修正：seed 命中旗山國中；取 OSM 門牌點 旗山區中山路49號，偏離約 680 m（與 seed 原座標相距 678 m）"
+  },
+  "kh-0401": {
+    "lat": 22.680857,
+    "lng": 120.344588,
+    "source": "OSM node/11079898676 高雄市仁武區赤山里5鄰澄仁路236號（Overpass overpass.openstreetmap.fr，抓取 2026-10-26）",
+    "method": "osm_addr_node",
+    "note": "稽核修正：seed 命中特教學校；取 OSM 門牌點 仁武區澄仁路236號，偏離約 370 m（與 seed 原座標相距 369 m）"
+  },
+  "kh-0403": {
+    "lat": 22.657056,
+    "lng": 120.306437,
+    "source": "OSM node/11081672719 高雄市左營區新上里56鄰富國路3號（Overpass overpass.openstreetmap.fr，抓取 2026-10-26）",
+    "method": "osm_addr_node",
+    "note": "稽核修正：seed 為路段級；取 OSM 門牌點 左營區富國路3號，偏離約 1.1 km（與 seed 原座標相距 1135 m）"
+  },
+  "kh-0349": {
+    "lat": 22.627518,
+    "lng": 120.283198,
+    "source": "OSM node/3092600604 大胖碳烤三明治（Overpass overpass.openstreetmap.fr，抓取 2026-10-26）",
+    "method": "osm_poi",
+    "note": "缺座標補位：OSM「大胖碳烤三明治」restaurant，門牌大公路78號與研究檔地址相符（OSM 名稱少「ㄎㄡ」字）"
+  },
+  "kh-0367": {
+    "lat": 22.609124,
+    "lng": 120.297206,
+    "source": "OSM way/205898514 星光水岸公園；OSM way/205898515 新光碼頭（Overpass overpass.openstreetmap.fr，抓取 2026-10-26）",
+    "method": "osm_poi",
+    "note": "稽核修正：seed 為路段級；取 OSM「星光水岸公園」與「新光碼頭」兩 way 中心平均，偏離約 600 m（與 seed 原座標相距 608 m）"
+  },
+  "kh-0370": {
+    "lat": 22.888403,
+    "lng": 120.615263,
+    "source": "OSM way/300800208 一貫道神威天台山道場（Overpass overpass.openstreetmap.fr，抓取 2026-10-26）",
+    "method": "osm_poi",
+    "note": "缺座標補位：OSM「一貫道神威天台山道場」，addr:full 六龜區新寮里三民路81號與研究檔地址相符"
+  },
+  "kh-0371": {
+    "lat": 22.583333,
+    "lng": 120.328641,
+    "source": "OSM way/583124526 迷你鈴鹿賽道（Overpass overpass.openstreetmap.fr，抓取 2026-10-26）",
+    "method": "osm_poi_related",
+    "note": "稽核修正：seed 為路段級；OSM 僅有「迷你鈴鹿賽道」sports_centre，與研究檔門牌中安路1-1號同一園區（OSM 中安路1-1號門牌點相距約 130 m），假設即鈴鹿賽道樂園，偏離約 480 m（與 seed 原座標相距 476 m）"
+  },
+  "kh-0372": {
+    "lat": 22.697308,
+    "lng": 120.413913,
+    "source": "OSM node/11079834937 高雄市大樹區和山里10鄰和山路198之1號（Overpass overpass.openstreetmap.fr，抓取 2026-10-26）",
+    "method": "osm_addr_node",
+    "note": "稽核修正：seed 命中大樹國小和山分校；取 OSM 門牌點 大樹區和山路198之1號（保留的 a9 紀錄地址為 198-1號），偏離約 810 m（與 seed 原座標相距 808 m）"
+  },
+  "kh-0386": {
+    "lat": 22.911265,
+    "lng": 120.686168,
+    "source": "OSM node/3750474730 龍頭山（Overpass overpass.openstreetmap.fr，抓取 2026-10-26）",
+    "method": "osm_poi_related",
+    "note": "缺座標補位：OSM 查無「小長城步道」；取同名「龍頭山」peak（茂林區龍頭山遊憩區，假設步道位於其周邊，精度為公里級）"
+  },
+  "kh-0387": {
+    "lat": 22.901178,
+    "lng": 120.540522,
+    "source": "OSM node/11079803775 高雄市美濃區泰安里14鄰中山路一段25號（Overpass overpass.openstreetmap.fr，抓取 2026-10-26）",
+    "method": "osm_addr_node",
+    "note": "稽核修正：seed 命中龍肚國中；取 OSM 門牌點 美濃區中山路一段25號，偏離約 4.0 km（與 seed 原座標相距 4041 m）"
+  },
+  "kh-0390": {
+    "lat": 22.657556,
+    "lng": 120.420767,
+    "source": "OSM node/11079826140 高雄市大樹區久堂里9鄰復興街42號（Overpass overpass.openstreetmap.fr，抓取 2026-10-26）",
+    "method": "osm_addr_node",
+    "note": "稽核修正：seed 為路段級；取 OSM 門牌點 大樹區復興街42號，偏離約 760 m（與 seed 原座標相距 759 m）"
+  },
+  "kh-0410": {
+    "lat": 22.890013,
+    "lng": 120.275454,
+    "source": "OSM node/11080274848 高雄市路竹區甲北里21鄰永華路302之96號（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_addr_node",
+    "note": "2026-10-27 新增資料稽核：地理編碼為路段級或查不到；取 OSM 門牌點（addr:full 與研究檔地址相符）"
+  },
+  "kh-0414": {
+    "lat": 22.624845,
+    "lng": 120.290226,
+    "source": "OSM node/11082690239 高雄市前金區國民里7鄰河東路176號二十七樓之1（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_addr_node",
+    "note": "2026-10-27 新增資料稽核：地理編碼為路段級或查不到；取 OSM 門牌點（addr:full 與研究檔地址相符）（與 seed 原座標相距 171 m）"
+  },
+  "kh-0421": {
+    "lat": 22.625372,
+    "lng": 120.289677,
+    "source": "OSM node/11082724811 高雄市前金區林投里5鄰河東路189號（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_addr_node",
+    "note": "2026-10-27 新增資料稽核：地理編碼為路段級或查不到；取 OSM 門牌點（addr:full 與研究檔地址相符）（與 seed 原座標相距 132 m）"
+  },
+  "kh-0422": {
+    "lat": 22.754308,
+    "lng": 120.312305,
+    "source": "OSM node/11080454699 高雄市橋頭區橋南里15鄰橋南路119號（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_addr_node",
+    "note": "2026-10-27 新增資料稽核：地理編碼為路段級或查不到；取 OSM 門牌點（addr:full 與研究檔地址相符）（與 seed 原座標相距 697 m）"
+  },
+  "kh-0424": {
+    "lat": 22.627418,
+    "lng": 120.284074,
+    "source": "OSM node/11082670562 高雄市鹽埕區瀨南里8鄰瀨南街206號（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_addr_node",
+    "note": "2026-10-27 新增資料稽核：地理編碼為路段級或查不到；取 OSM 門牌點（addr:full 與研究檔地址相符）（與 seed 原座標相距 376 m）"
+  },
+  "kh-0425": {
+    "lat": 22.634494,
+    "lng": 120.3506,
+    "source": "OSM node/11081230891 高雄市鳳山區文華里45鄰文化路149號（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_addr_node",
+    "note": "2026-10-27 新增資料稽核：地理編碼為路段級或查不到；取 OSM 門牌點（addr:full 與研究檔地址相符）（與 seed 原座標相距 208 m）"
+  },
+  "kh-0426": {
+    "lat": 22.62612,
+    "lng": 120.296756,
+    "source": "OSM node/11082690288 高雄市前金區復元里7鄰民生二路76號九樓之3（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_addr_node",
+    "note": "2026-10-27 新增資料稽核：地理編碼為路段級或查不到；取 OSM 門牌點（addr:full 與研究檔地址相符）（與 seed 原座標相距 188 m）"
+  },
+  "kh-0429": {
+    "lat": 22.601167,
+    "lng": 120.322312,
+    "source": "OSM node/11083006272 高雄市前鎮區瑞竹里16鄰凱旋四路788號（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_addr_node",
+    "note": "2026-10-27 新增資料稽核：地理編碼為路段級或查不到；取 OSM 門牌點（addr:full 與研究檔地址相符）（與 seed 原座標相距 1778 m）"
+  },
+  "kh-0430": {
+    "lat": 22.597098,
+    "lng": 120.311904,
+    "source": "OSM node/6341044387 碳佐麻里精品燒肉 時代店（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_addr_node",
+    "note": "2026-10-27 新增資料稽核：地理編碼為路段級或查不到；取 OSM 門牌點（addr:full 與研究檔地址相符）（與 seed 原座標相距 150 m）"
+  },
+  "kh-0431": {
+    "lat": 22.635427,
+    "lng": 120.302647,
+    "source": "OSM node/11082640199 高雄市新興區新江里13鄰中山一路280號（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_addr_node",
+    "note": "2026-10-27 新增資料稽核：地理編碼為路段級或查不到；取 OSM 門牌點（addr:full 與研究檔地址相符）（與 seed 原座標相距 271 m）"
+  },
+  "kh-0432": {
+    "lat": 22.626955,
+    "lng": 120.28544,
+    "source": "OSM node/11082674869 高雄市鹽埕區瀨南里1鄰大勇路157號（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_addr_node",
+    "note": "2026-10-27 新增資料稽核：地理編碼為路段級或查不到；取 OSM 門牌點（addr:full 與研究檔地址相符）（與 seed 原座標相距 300 m）"
+  },
+  "kh-0433": {
+    "lat": 22.627466,
+    "lng": 120.350239,
+    "source": "OSM node/11081152877 高雄市鳳山區忠義里35鄰中山西路179號（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_addr_node",
+    "note": "2026-10-27 新增資料稽核：地理編碼為路段級或查不到；取 OSM 門牌點（addr:full 與研究檔地址相符）（與 seed 原座標相距 471 m）"
+  },
+  "kh-0434": {
+    "lat": 22.564517,
+    "lng": 120.336611,
+    "source": "OSM node/11083094266 高雄市小港區港南里3鄰小港路196號（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_addr_node",
+    "note": "2026-10-27 新增資料稽核：地理編碼為路段級或查不到；取 OSM 門牌點（addr:full 與研究檔地址相符）（與 seed 原座標相距 1011 m）"
+  },
+  "kh-0435": {
+    "lat": 22.567038,
+    "lng": 120.361037,
+    "source": "OSM node/11083056217 高雄市小港區六苓里7鄰漢民路672號（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_addr_node",
+    "note": "2026-10-27 新增資料稽核：地理編碼為路段級或查不到；取 OSM 門牌點（addr:full 與研究檔地址相符）（與 seed 原座標相距 546 m）"
+  },
+  "kh-0437": {
+    "lat": 22.567057,
+    "lng": 120.355059,
+    "source": "OSM node/11083077477 高雄市小港區順苓里5鄰漢民路331號（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_addr_node",
+    "note": "2026-10-27 新增資料稽核：地理編碼為路段級或查不到；取 OSM 門牌點（addr:full 與研究檔地址相符）（與 seed 原座標相距 133 m）"
+  },
+  "kh-0438": {
+    "lat": 22.566145,
+    "lng": 120.366115,
+    "source": "OSM node/11083117162 高雄市小港區山明里20鄰宏偉街81巷20號（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_addr_node",
+    "note": "2026-10-27 新增資料稽核：地理編碼為路段級或查不到；取 OSM 門牌點（addr:full 與研究檔地址相符）（與 seed 原座標相距 214 m）"
+  },
+  "kh-0439": {
+    "lat": 22.582983,
+    "lng": 120.360651,
+    "source": "OSM node/11083079309 高雄市小港區廈莊里10鄰桂華街17號（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_addr_node",
+    "note": "2026-10-27 新增資料稽核：地理編碼為路段級或查不到；取 OSM 門牌點（addr:full 與研究檔地址相符）（與 seed 原座標相距 669 m）"
+  },
+  "kh-0440": {
+    "lat": 22.56855,
+    "lng": 120.353524,
+    "source": "OSM node/11083073126 高雄市小港區正苓里15鄰康莊路139號（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_addr_node",
+    "note": "2026-10-27 新增資料稽核：地理編碼為路段級或查不到；取 OSM 門牌點（addr:full 與研究檔地址相符）（與 seed 原座標相距 1609 m）"
+  },
+  "kh-0441": {
+    "lat": 22.56518,
+    "lng": 120.350917,
+    "source": "OSM node/11083062492 高雄市小港區二苓里4鄰二苓路117之1號（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_addr_node",
+    "note": "2026-10-27 新增資料稽核：地理編碼為路段級或查不到；取 OSM 門牌點（addr:full 與研究檔地址相符）"
+  },
+  "kh-0443": {
+    "lat": 22.569204,
+    "lng": 120.357224,
+    "source": "OSM node/11083118467 高雄市小港區順苓里14鄰樂利路76號（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_addr_node",
+    "note": "2026-10-27 新增資料稽核：地理編碼為路段級或查不到；取 OSM 門牌點（addr:full 與研究檔地址相符）（與 seed 原座標相距 92 m）"
+  },
+  "kh-0444": {
+    "lat": 22.57301,
+    "lng": 120.364461,
+    "source": "OSM node/11083122091 高雄市小港區泰山里11鄰飛機路29號（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_addr_node",
+    "note": "2026-10-27 新增資料稽核：地理編碼為路段級或查不到；取 OSM 門牌點（addr:full 與研究檔地址相符）（與 seed 原座標相距 414 m）"
+  },
+  "kh-0445": {
+    "lat": 22.572302,
+    "lng": 120.373891,
+    "source": "OSM node/11083128377 高雄市小港區高松里17鄰高松路12之25號（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_addr_node",
+    "note": "2026-10-27 新增資料稽核：地理編碼為路段級或查不到；取 OSM 門牌點（addr:full 與研究檔地址相符）（與 seed 原座標相距 239 m）"
+  },
+  "kh-0446": {
+    "lat": 22.567479,
+    "lng": 120.356515,
+    "source": "OSM node/11083056067 高雄市小港區順苓里13鄰平治街48號（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_addr_node",
+    "note": "2026-10-27 新增資料稽核：地理編碼為路段級或查不到；取 OSM 門牌點（addr:full 與研究檔地址相符）（與 seed 原座標相距 101 m）"
+  },
+  "kh-0448": {
+    "lat": 22.56701,
+    "lng": 120.357586,
+    "source": "OSM node/11083062418 高雄市小港區順苓里22鄰漢民路405號（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_addr_node",
+    "note": "2026-10-27 新增資料稽核：地理編碼為路段級或查不到；取 OSM 門牌點（addr:full 與研究檔地址相符）（與 seed 原座標相距 208 m）"
+  },
+  "kh-0449": {
+    "lat": 22.783986,
+    "lng": 120.285027,
+    "source": "OSM node/11080155423 高雄市岡山區信義里17鄰醒路88號（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_addr_node",
+    "note": "2026-10-27 新增資料稽核：地理編碼為路段級或查不到；取 OSM 門牌點（addr:full 與研究檔地址相符）（與 seed 原座標相距 4633 m）"
+  },
+  "kh-0454": {
+    "lat": 22.624887,
+    "lng": 120.282188,
+    "source": "OSM node/13375209503 The Borage（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_addr_node",
+    "note": "2026-10-27 新增資料稽核：地理編碼為路段級或查不到；取 OSM 門牌點（addr:full 與研究檔地址相符）（與 seed 原座標相距 52 m）"
+  },
+  "kh-0456": {
+    "lat": 22.9032,
+    "lng": 120.231494,
+    "source": "OSM node/11080311674 高雄市湖內區太爺里1鄰中山路二段42號（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_addr_node",
+    "note": "2026-10-27 新增資料稽核：地理編碼為路段級或查不到；取 OSM 門牌點（addr:full 與研究檔地址相符）（與 seed 原座標相距 3954 m）"
+  },
+  "kh-0457": {
+    "lat": 22.626867,
+    "lng": 120.294164,
+    "source": "OSM node/11082726626 高雄市前金區林投里5鄰大同二路54之2號（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_addr_node",
+    "note": "2026-10-27 新增資料稽核：地理編碼為路段級或查不到；取 OSM 門牌點（addr:full 與研究檔地址相符）（與 seed 原座標相距 100 m）"
+  },
+  "kh-0461": {
+    "lat": 22.629858,
+    "lng": 120.284411,
+    "source": "OSM node/11082662369 高雄市鹽埕區府北里1鄰七賢三路240號（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_addr_node",
+    "note": "2026-10-27 新增資料稽核：地理編碼為路段級或查不到；取 OSM 門牌點（addr:full 與研究檔地址相符）（與 seed 原座標相距 395 m）"
+  },
+  "kh-0462": {
+    "lat": 22.644988,
+    "lng": 120.303548,
+    "source": "OSM node/11082502659 高雄市三民區達明里3鄰熱河一街450巷41號（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_addr_node",
+    "note": "2026-10-27 新增資料稽核：地理編碼為路段級或查不到；取 OSM 門牌點（addr:full 與研究檔地址相符）（與 seed 原座標相距 558 m）"
+  },
+  "kh-0463": {
+    "lat": 22.628277,
+    "lng": 120.284251,
+    "source": "OSM node/11082670855 高雄市鹽埕區府北里5鄰富野路72號（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_addr_node",
+    "note": "2026-10-27 新增資料稽核：地理編碼為路段級或查不到；取 OSM 門牌點（addr:full 與研究檔地址相符）（與 seed 原座標相距 51 m）"
+  },
+  "kh-0464": {
+    "lat": 22.631139,
+    "lng": 120.300223,
+    "source": "OSM node/11082626581 高雄市新興區明莊里13鄰南台路51號（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_addr_node",
+    "note": "2026-10-27 新增資料稽核：地理編碼為路段級或查不到；取 OSM 門牌點（addr:full 與研究檔地址相符）（與 seed 原座標相距 301 m）"
+  },
+  "kh-0465": {
+    "lat": 22.630715,
+    "lng": 120.300617,
+    "source": "OSM node/11082647456 高雄市新興區大明里4鄰中正四路31號（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_addr_node",
+    "note": "2026-10-27 新增資料稽核：地理編碼為路段級或查不到；取 OSM 門牌點（addr:full 與研究檔地址相符）（與 seed 原座標相距 18 m）"
+  },
+  "kh-0466": {
+    "lat": 22.792341,
+    "lng": 120.294742,
+    "source": "OSM node/11080154121 高雄市岡山區平安里11鄰文賢路28號（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_addr_node",
+    "note": "2026-10-27 新增資料稽核：地理編碼為路段級或查不到；取 OSM 門牌點（addr:full 與研究檔地址相符）（與 seed 原座標相距 25 m）"
+  },
+  "kh-0467": {
+    "lat": 22.799623,
+    "lng": 120.292336,
+    "source": "OSM node/11080169820 高雄市岡山區壽天里16鄰公園東路50號（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_addr_node",
+    "note": "2026-10-27 新增資料稽核：地理編碼為路段級或查不到；取 OSM 門牌點（addr:full 與研究檔地址相符）（與 seed 原座標相距 90 m）"
+  },
+  "kh-0407": {
+    "lat": 22.684338,
+    "lng": 120.29631,
+    "source": "OSM way/616242073 北極亭（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_poi",
+    "note": "2026-10-27 新增資料稽核：地理編碼只命中蓮潭路上的國小；改用 OSM「北極亭」place_of_worship way 中心（蓮池潭北極亭玄天上帝神像所在）（與 seed 原座標相距 397 m）"
+  },
+  "kh-0412": {
+    "lat": 22.877826,
+    "lng": 120.474524,
+    "source": "OSM node/11079816352 高雄市旗山區三協里5鄰三桃巷9號（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_addr_node",
+    "note": "2026-10-27 新增資料稽核：地理編碼查不到；取 OSM 門牌點 旗山區三桃巷9號"
+  },
+  "kh-0418": {
+    "lat": 22.765717,
+    "lng": 120.259539,
+    "source": "OSM node/11080423631 高雄市梓官區梓信里12鄰信義路247號（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_addr_neighbor",
+    "note": "2026-10-27 新增資料稽核：信義路256號 OSM 無此門牌；取同路最接近的247號（假設門牌依序，誤差約數十公尺）（與 seed 原座標相距 468 m）"
+  },
+  "kh-0419": {
+    "lat": 23.107065,
+    "lng": 120.702957,
+    "source": "OSM node/6108962787 寶來溫泉（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_poi",
+    "note": "2026-10-27 新增資料稽核：地理編碼查不到；新開路為溫泉區主路，取 OSM「寶來溫泉」點（精度為景區級）"
+  },
+  "kh-0420": {
+    "lat": 22.666245,
+    "lng": 120.299365,
+    "source": "OSM way/23552289 瑞豐夜市（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_poi",
+    "note": "2026-10-27 新增資料稽核：地理編碼只命中裕誠路上的學校；改用 OSM「瑞豐夜市」marketplace way 中心（第 2 排第 2 攤無精確位置）（與 seed 原座標相距 244 m）"
+  },
+  "kh-0427": {
+    "lat": 22.683989,
+    "lng": 120.308526,
+    "source": "OSM node/4241485511 多那之華夏門市（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_addr_neighbor",
+    "note": "2026-10-27 新增資料稽核：華夏路1123之1號 OSM 無此門牌；取同址 1123號（多那之華夏門市）（與 seed 原座標相距 601 m）"
+  },
+  "kh-0436": {
+    "lat": 22.567427,
+    "lng": 120.354819,
+    "source": "OSM node/11083059431 高雄市小港區順苓里4鄰金府路76號（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_addr_neighbor",
+    "note": "2026-10-27 新增資料稽核：金府路78號 OSM 無此門牌；取同側相鄰的76號（誤差約 15 公尺）（與 seed 原座標相距 106 m）"
+  },
+  "kh-0442": {
+    "lat": 22.557149,
+    "lng": 120.381282,
+    "source": "OSM node/11083056437 高雄市小港區坪頂里12鄰高坪七路899號；OSM node/11083075424 高雄市小港區大坪里13鄰高坪七路1001號（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_addr_interp",
+    "note": "2026-10-27 新增資料稽核：高坪七路969號 OSM 無此門牌；取同路相鄰的899號與1001號平均（內插，誤差約 40 公尺）（與 seed 原座標相距 96 m）"
+  },
+  "kh-0453": {
+    "lat": 22.625156,
+    "lng": 120.286806,
+    "source": "OSM relation/2790309 二二八和平紀念公園（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_poi",
+    "note": "2026-10-27 新增資料稽核：地理編碼只命中中正四路上的歷史博物館；改用 OSM「二二八和平紀念公園」relation 中心（與 seed 原座標相距 126 m）"
+  },
+  "kh-0459": {
+    "lat": 22.63039,
+    "lng": 120.284187,
+    "source": "OSM node/11082663259 高雄市鹽埕區壽星里1鄰七賢三路253號（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_addr_neighbor",
+    "note": "2026-10-27 新增資料稽核：七賢三路255號 OSM 無此門牌；取同側相鄰的253號（誤差約 10 公尺）（與 seed 原座標相距 437 m）"
+  },
+  "kh-0451": {
+    "lat": 22.79498,
+    "lng": 120.294327,
+    "source": "OSM way/150730932 平和路（Overpass overpass.openstreetmap.fr，抓取 2026-10-27）",
+    "method": "osm_poi_related",
+    "note": "2026-10-27 新增資料稽核：地理編碼把「平和路」誤配到「和平路」的和平國小（偏離約 1 km）；改用 OSM「平和路」way 中心（岡山老街所在道路，精度為路段級）（與 seed 原座標相距 1724 m）"
+  }
+}

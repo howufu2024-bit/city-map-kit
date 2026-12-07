@@ -1,0 +1,74 @@
+[
+  {
+    "piece": "南竿",
+    "en": "Nangan",
+    "official": true,
+    "url": "https://www.matsu-nsa.gov.tw/en-US/trips/3017",
+    "title": "Classic Route II (Nangan, Beigan, and Dongyin)",
+    "publisher": "Matsu National Scenic Area Administration",
+    "accessed": "2026-12-03"
+  },
+  {
+    "piece": "北竿",
+    "en": "Beigan",
+    "official": true,
+    "url": "https://www.matsu-nsa.gov.tw/en-US/trips/3017",
+    "title": "Classic Route II (Nangan, Beigan, and Dongyin)",
+    "publisher": "Matsu National Scenic Area Administration",
+    "accessed": "2026-12-03"
+  },
+  {
+    "piece": "高登",
+    "en": "Gaodeng",
+    "official": false,
+    "url": "https://en.wikipedia.org/wiki/Gaodeng_Island",
+    "title": "Gaodeng Island",
+    "publisher": "Wikipedia（非政府，僅供保留現值）",
+    "accessed": "2026-12-03"
+  },
+  {
+    "piece": "大坵",
+    "en": "Daqiu",
+    "official": true,
+    "url": "https://www.matsu-nsa.gov.tw/en-US/topics/10",
+    "title": "Taiwan’s Version of Nara: Sika Deer Watching on Daqiu Island",
+    "publisher": "Matsu National Scenic Area Administration",
+    "accessed": "2026-12-03"
+  },
+  {
+    "piece": "亮島",
+    "en": "Liangdao",
+    "official": true,
+    "url": "https://admin.taiwan.net.tw/matsunsa-en/AboutUsMatsuEn/Articles?a=1112",
+    "title": "Introduction-Matsu National Scenic Area (Move to Main Content)",
+    "publisher": "Matsu National Scenic Area Administration（交通部觀光署行政網站英文版）",
+    "accessed": "2026-12-03"
+  },
+  {
+    "piece": "東莒",
+    "en": "Dongju",
+    "official": true,
+    "url": "https://www.matsu-nsa.gov.tw/en-US/trips/3037",
+    "title": "Juguang－Dongju Island Lighthouse Line",
+    "publisher": "Matsu National Scenic Area Administration",
+    "accessed": "2026-12-03"
+  },
+  {
+    "piece": "西莒",
+    "en": "Xiju",
+    "official": true,
+    "url": "https://www.matsu-nsa.gov.tw/en-US/trips/3037",
+    "title": "Juguang－Dongju Island Lighthouse Line",
+    "publisher": "Matsu National Scenic Area Administration",
+    "accessed": "2026-12-03"
+  },
+  {
+    "piece": "東引",
+    "en": "Dongyin",
+    "official": true,
+    "url": "https://www.matsu-nsa.gov.tw/en-US/trips/3038",
+    "title": "Dongyin－Northernmost Border Line",
+    "publisher": "Matsu National Scenic Area Administration",
+    "accessed": "2026-12-03"
+  }
+]

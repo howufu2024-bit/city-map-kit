@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "ear-01",
+      "island": "early",
+      "title": "示範項目 ear1",
+      "type": "policy",
+      "model": "tower",
+      "content": {
+        "summary": "示範：ear 第 1 項。",
+        "timeline": "y1",
+        "featured": true
+      }
+    },
+    {
+      "id": "ear-02",
+      "island": "early",
+      "title": "示範項目 ear2",
+      "type": "policy",
+      "model": "shop",
+      "content": {
+        "summary": "示範：ear 第 2 項。",
+        "timeline": "y1"
+      }
+    },
+    {
+      "id": "ear-03",
+      "island": "early",
+      "title": "示範項目 ear3",
+      "type": "policy",
+      "model": "cafe",
+      "content": {
+        "summary": "示範：ear 第 3 項。",
+        "timeline": "y1"
+      }
+    },
+    {
+      "id": "ear-04",
+      "island": "early",
+      "title": "示範項目 ear4",
+      "type": "policy",
+      "model": "stall",
+      "content": {
+        "summary": "示範：ear 第 4 項。",
+        "timeline": "y1"
+      }
+    },
+    {
+      "id": "foc-01",
+      "island": "focus",
+      "title": "示範項目 foc1",
+      "type": "policy",
+      "model": "museum",
+      "content": {
+        "summary": "示範：foc 第 1 項。",
+        "timeline": "y1",
+        "featured": true
+      }
+    },
+    {
+      "id": "foc-02",
+      "island": "focus",
+      "title": "示範項目 foc2",
+      "type": "policy",
+      "model": "market",
+      "content": {
+        "summary": "示範：foc 第 2 項。",
+        "timeline": "y1"
+      }
+    },
+    {
+      "id": "foc-03",
+      "island": "focus",
+      "title": "示範項目 foc3",
+      "type": "policy",
+      "model": "park",
+      "content": {
+        "summary": "示範：foc 第 3 項。",
+        "timeline": "y1"
+      }
+    },
+    {
+      "id": "slp-01",
+      "island": "sleep",
+      "title": "示範項目 slp1",
+      "type": "policy",
+      "model": "temple",
+      "content": {
+        "summary": "示範：slp 第 1 項。",
+        "timeline": "y1",
+        "featured": true
+      }
+    },
+    {
+      "id": "slp-02",
+      "island": "sleep",
+      "title": "示範項目 slp2",
+      "type": "policy",
+      "model": "icecart",
+      "content": {
+        "summary": "示範：slp 第 2 項。",
+        "timeline": "y1"
+      }
+    },
+    {
+      "id": "slp-03",
+      "island": "sleep",
+      "title": "示範項目 slp3",
+      "type": "policy",
+      "model": "beach",
+      "content": {
+        "summary": "示範：slp 第 3 項。",
+        "timeline": "y1"
+      }
+    },
+    {
+      "id": "slp-04",
+      "island": "sleep",
+      "title": "示範項目 slp4",
+      "type": "policy",
+      "model": "mountain",
+      "content": {
+        "summary": "示範：slp 第 4 項。",
+        "timeline": "y1"
+      }
+    }
+  ],
+  "links": []
+}

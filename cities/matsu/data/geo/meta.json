@@ -1,0 +1,80 @@
+{
+  "generated_at": "2026-11-30T17:59:16+0800",
+  "osm_fetched_at": {
+    "coastline": "2026-11-30T17:52:40+0800",
+    "county": "2026-11-30T17:49:50+0800",
+    "districts": "2026-11-30T17:50:47+0800",
+    "islands": "2026-11-30T17:55:10+0800",
+    "roads_main": "2026-11-30T17:54:32+0800",
+    "water": "2026-11-30T17:53:50+0800"
+  },
+  "overpass_endpoints": {
+    "coastline": "https://overpass-api.de/api/interpreter",
+    "county": "https://overpass-api.de/api/interpreter",
+    "districts": "https://overpass-api.de/api/interpreter",
+    "islands": "https://overpass-api.de/api/interpreter",
+    "roads_main": "https://overpass-api.de/api/interpreter",
+    "water": "https://overpass-api.de/api/interpreter"
+  },
+  "bbox_core": {
+    "south": 25.88,
+    "west": 119.84,
+    "north": 26.44,
+    "east": 120.58
+  },
+  "coordinate_system": {
+    "type": "local-meters",
+    "origin": {
+      "lat0": 26.1281,
+      "lng0": 119.9414
+    },
+    "x": "x = (lng - lng0) * cos(radians(lat0)) * 111320  (east +)",
+    "z": "z = -(lat - lat0) * 110574  (north is -z)",
+    "rounding_m": 0.1,
+    "note": "輸出檔只含局部公尺座標，不含 WGS84 原始座標；Feature 座標為 [x, z]。"
+  },
+  "notes": [
+    "districts 的 area_km2 為 OSM 行政區界多邊形面積（含海域部分），非純陸地面積。",
+    "water-core 排除養殖魚塭（water=aquaculture）；港口、漁港（water=sea/harbour）同時從 land-core 扣除。"
+  ],
+  "layers": {
+    "roads-core": {
+      "features": 148,
+      "vertices": 2492,
+      "bytes": 63965,
+      "tolerance_m": 5.0
+    },
+    "land-core": {
+      "features": 44,
+      "vertices": 3548,
+      "bytes": 69119,
+      "tolerance_m": 5.0
+    },
+    "water-core": {
+      "features": 18,
+      "vertices": 204,
+      "bytes": 6581,
+      "tolerance_m": 5.0,
+      "min_area_m2": 2000.0
+    },
+    "rail-core": {
+      "features": 0,
+      "vertices": 0,
+      "bytes": 225,
+      "tolerance_m": 5.0
+    },
+    "stations-core": {
+      "features": 0,
+      "vertices": 0,
+      "bytes": 225
+    },
+    "districts": {
+      "features": 4,
+      "vertices": 1259,
+      "bytes": 23738,
+      "tolerance_m": 30.0
+    }
+  },
+  "total_bytes": 163853,
+  "license": "© OpenStreetMap contributors, ODbL"
+}

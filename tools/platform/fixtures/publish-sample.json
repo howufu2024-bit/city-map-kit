@@ -1,0 +1,28 @@
+{
+  "submissions": [
+    {
+      "id": "sample-001",
+      "name": "回歸測試小吃店",
+      "address": "高雄市前金區大同二路 30 號",
+      "category": "noodle",
+      "source_url": "https://example.com/regen-sample",
+      "publish": {
+        "name": "回歸測試小吃店",
+        "name_en": "Regression Sample Noodles",
+        "name_src": "translit",
+        "district": "前金區",
+        "address": "高雄市前金區大同二路 30 號",
+        "summary": "固定用於資料流程回歸比對的投稿樣本",
+        "summary_en": "A fixed sample used to compare the data pipeline.",
+        "highlights": ["乾麵", "小菜"],
+        "highlights_en": ["Dry noodles", "Side dishes"],
+        "indoor": true,
+        "meal_slots": ["lunch", "dinner"],
+        "price_level": 1,
+        "hours": "週一至週日 11:00 至 20:00",
+        "lat": 22.6275,
+        "lng": 120.2958
+      }
+    }
+  ]
+}

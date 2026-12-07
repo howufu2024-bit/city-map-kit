@@ -1,0 +1,64 @@
+# 串門子 Worker 包（khmap-visit/1）的 wrangler 範本。本檔所有 REPLACE_ 開頭的值都是佔位字串，部署前必須換成你自己的。
+# 本檔不含任何真實帳號、使用者編號或 email。完整步驟見 README.md。
+#
+# 部署前要做的事（在 kits/visit-worker/ 目錄執行）：
+#   1. 建 D1：npx wrangler d1 create khmap-visit-db
+#      把輸出的 database_id 填到下面 [[d1_databases]] 的 database_id。
+#   2. 套用遷移（建表）：npx wrangler d1 migrations apply khmap-visit-db --remote
+#      會依序套用 migrations/ 的 0001_audit_log.sql、0004_visit.sql、0005_visit_reconfirm.sql。
+#   3. 本包不需要 KV。
+#   4. 填 [vars]：SITE_URL、站名、ALLOW_ORIGIN，以及 ACCESS_TEAM_DOMAIN、ACCESS_AUD（見各項說明）。
+#   5. 把 routes 的網域換成你的資料代理網域（這個網域必須在你的 Cloudflare 帳號底下）。
+#   6. 在 Cloudflare Zero Trust 建立 Access 應用程式，保護 /admcenter、/admcenter/*、/api/admin/*，
+#      再把團隊網域與應用程式的 AUD Tag 填進 ACCESS_TEAM_DOMAIN、ACCESS_AUD。
+#   7. 部署：npx wrangler deploy
+# 沒填 ACCESS_TEAM_DOMAIN 或 ACCESS_AUD（或仍是佔位字串）時，後台一律回 503（fail closed）；名片與 status 不受影響。
+# SITE_URL 或站名仍是佔位字串時，名片回 503，名冊登記與驗證都會失敗。
+name = "khmap-visit-site"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+
+# 關閉 *.workers.dev 與版本預覽網址：這兩種網址不經過你網域上的 Access 規則，不關閉的話後台只剩 Worker 端驗證這一道防線。
+workers_dev = false
+preview_urls = false
+
+# 資料代理的網域（custom domain，Cloudflare 會自動建立 DNS 紀錄）。換成你自己的，例如 visit-api.你的網域。
+routes = [{ pattern = "REPLACE_API_DOMAIN", custom_domain = true }]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "khmap-visit-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[vars]
+# ---- 名片（GET /.well-known/khmap-card.json）----
+# 你的網站網址（origin：https 加網域，不可帶路徑、埠號或結尾斜線）。名冊只認這種網址。
+SITE_URL = "REPLACE_SITE_URL"
+# 這個 Worker 的網址（名冊與其他站會讀 API_URL/api/visit/status）。不設定時使用收到請求的網址（即 routes 的網域），一般不需要設定。
+# API_URL = "https://REPLACE_API_DOMAIN"
+# 站名：中文必填，英文選填。
+SITE_NAME_ZH = "REPLACE_SITE_NAME_ZH"
+# SITE_NAME_EN = "My Site"
+# 以下選填，需要時把行首的 # 拿掉。
+# CITY_ZH = "高雄"
+# CITY_EN = "Kaohsiung"
+# LAT = "22.62"          # LAT 與 LNG 必須成對
+# LNG = "120.30"
+# COLOR = "#2457a6"      # 主題色，只接受 #rrggbb；鄰居元件用它畫卡片
+# KIND = "community"     # travel-map、policy、community、portfolio、other 其中之一
+# ITEM_COUNT = "42"      # 站上的項目數，例如 42 個政策
+# ITEM_LABEL_ZH = "個政策"
+# ITEM_LABEL_EN = "policies"
+
+# ---- 串門子 ----
+# CORS 允許來源（逗號分隔，不接受 *）：填你的網站網址，讓 visit-widget.js 能從你的網頁讀取 status。
+ALLOW_ORIGIN = "REPLACE_SITE_URL"
+# 名冊網址。不設定時使用預設名冊 https://directory.08009527.xyz；要用自己的名冊才需要打開下一行。
+# VISIT_DIRECTORY = "https://REPLACE_DIRECTORY_DOMAIN"
+
+# ---- 後台保護（Cloudflare Access）----
+# 團隊網域：只填主機名稱，不含 https://，例如 <團隊名>.cloudflareaccess.com（Zero Trust 設定頁可看到）。
+ACCESS_TEAM_DOMAIN = "REPLACE_ACCESS_TEAM_DOMAIN"
+# Access 應用程式的 Application Audience (AUD) Tag。
+ACCESS_AUD = "REPLACE_ACCESS_AUD"

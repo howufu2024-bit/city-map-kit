@@ -1,0 +1,8 @@
+{
+  "note": "遠端指令判定規則（tools/setup/runner.mjs 的 isRemoteArgv 讀本檔）。任一條成立即視為遠端：real 模式需通過 cloud.mjs apply 的三項閘門才會 spawn，record 模式只記錄不 spawn。shell_wrappers 例外：real 模式一律拒絕，只有呼叫端明列在本機白名單（目前為空）的 argv 才放行。",
+  "commands": ["npx", "wrangler", "gh", "pnpx", "bunx"],
+  "subcommand_remote": { "yarn": ["dlx"], "pnpm": ["dlx"] },
+  "url_commands": { "curl": ["cloudflare", "github"], "wget": ["cloudflare", "github"] },
+  "shell_wrappers": ["bash", "sh", "zsh", "dash", "ksh", "fish", "cmd", "powershell", "pwsh", "wsl"],
+  "argv_contains": ["wrangler", "npx-cli"]
+}

@@ -1,0 +1,129 @@
+{
+  "mode": "archipelago",
+  "note": "propose_groups.py 自動產生；可手改 groups[].members 與 pieces[].name",
+  "groups": [
+    {
+      "name": "南竿鄉",
+      "en": "Nangan Township",
+      "members": [
+        "南竿"
+      ]
+    },
+    {
+      "name": "北竿鄉",
+      "en": "Beigan Township",
+      "members": [
+        "北竿",
+        "高登",
+        "大坵",
+        "亮島"
+      ]
+    },
+    {
+      "name": "莒光鄉",
+      "en": "Juguang Township",
+      "members": [
+        "東莒",
+        "西莒"
+      ]
+    },
+    {
+      "name": "東引鄉",
+      "en": "Dongyin Township",
+      "members": [
+        "東引"
+      ]
+    }
+  ],
+  "pieces": [
+    {
+      "name": "南竿",
+      "en": "Nangan",
+      "township": "南竿鄉",
+      "seed": [
+        119.94922,
+        26.15678
+      ],
+      "area_km2": 10.19,
+      "osm": "r13019123"
+    },
+    {
+      "name": "北竿",
+      "en": "Beigan",
+      "township": "北竿鄉",
+      "seed": [
+        119.97242,
+        26.21521
+      ],
+      "area_km2": 6.87,
+      "osm": "r19309093"
+    },
+    {
+      "name": "高登",
+      "en": "Gaodeng",
+      "township": "北竿鄉",
+      "seed": [
+        119.98829,
+        26.27541
+      ],
+      "area_km2": 1.35,
+      "osm": "w587063527"
+    },
+    {
+      "name": "大坵",
+      "en": "Daqiu",
+      "township": "北竿鄉",
+      "seed": [
+        120.00011,
+        26.24671
+      ],
+      "area_km2": 0.5,
+      "osm": "w9209101"
+    },
+    {
+      "name": "亮島",
+      "en": "Liangdao",
+      "township": "北竿鄉",
+      "seed": [
+        120.22386,
+        26.34141
+      ],
+      "area_km2": 0.35,
+      "osm": "w9408711"
+    },
+    {
+      "name": "東莒",
+      "en": "Dongju",
+      "township": "莒光鄉",
+      "seed": [
+        119.97304,
+        25.95967
+      ],
+      "area_km2": 2.27,
+      "osm": "r15937162"
+    },
+    {
+      "name": "西莒",
+      "en": "Xiju",
+      "township": "莒光鄉",
+      "seed": [
+        119.93533,
+        25.97503
+      ],
+      "area_km2": 2.1,
+      "osm": "r15937163"
+    },
+    {
+      "name": "東引",
+      "en": "Dongyin",
+      "township": "東引鄉",
+      "seed": [
+        120.497,
+        26.36983
+      ],
+      "area_km2": 4.3,
+      "osm": "r19309096"
+    }
+  ],
+  "exited": []
+}

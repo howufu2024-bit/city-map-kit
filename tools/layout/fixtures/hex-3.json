@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "preset": "hex",
+  "seed": 20261129,
+  "scale": 10,
+  "islands": [
+    { "id": "early", "name": "晨型島", "en": "Early Bird Isle", "color": 0, "hex": [0, 0] },
+    { "id": "focus", "name": "專注島", "en": "Focus Isle", "color": 1, "hex": [1, 0] },
+    { "id": "sleep", "name": "睡眠島", "en": "Sleep Isle", "color": 2, "hex": [0, 1] }
+  ],
+  "bridges": "auto"
+}

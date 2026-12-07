@@ -1,0 +1,12 @@
+[[kv_namespaces]]
+binding = "CACHE"
+id = "x"
+
+[[d1_databases]]
+binding = "DB"
+database_id = "x"
+
+[vars]
+ALLOW_ORIGIN = "https://demo.example.invalid"
+SITE_ORIGIN = "https://demo.example.invalid"
+AUTH_PASSWORD = "0"

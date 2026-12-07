@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "id": "matsu",
+  "url": "https://matsu.08009527.xyz/",
+  "api": "https://matsu-api.08009527.xyz",
+  "endpoints": {
+    "visitStatus": "/api/visit/status"
+  },
+  "visit": {
+    "directory": "https://directory.08009527.xyz"
+  },
+  "name": {
+    "zh": "馬祖旅遊美食地圖",
+    "zhShort": "馬祖美食地圖",
+    "en": "Matsu Food & Travel Map",
+    "enHeading": "Matsu Food Map",
+    "enCert": "Matsu Travel & Food Map",
+    "sub": "MATSU FOOD & TRAVEL MAP"
+  },
+  "city": {
+    "zh": "馬祖",
+    "en": "Matsu"
+  },
+  "brand": {
+    "color": "#4fb3d9",
+    "logo": "/img/logo.png",
+    "ogImage": "/og-image.png"
+  },
+  "card": {
+    "center": {
+      "lat": 26.1281,
+      "lng": 119.9414
+    }
+  },
+  "footer": [
+    {
+      "zh": "地圖資料 © OpenStreetMap 貢獻者",
+      "en": "Map data © OpenStreetMap contributors",
+      "href": "https://www.openstreetmap.org/copyright",
+      "external": true
+    }
+  ],
+  "modules": [
+    "real-terrain",
+    "travel",
+    "visit"
+  ]
+}

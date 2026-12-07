@@ -1,0 +1,86 @@
+{
+  "generated_at": "2026-10-24T22:57:13+0800",
+  "osm_fetched_at": {
+    "coastline": "2026-10-24T20:17:26+0800",
+    "districts": "2026-10-24T21:14:31+0800",
+    "rail_routes": "2026-10-24T20:43:24+0800",
+    "roads_main": "2026-10-24T20:32:25+0800",
+    "roads_num": "2026-10-24T20:35:41+0800",
+    "roads_tertiary": "2026-10-24T22:44:19+0800",
+    "stations": "2026-10-24T21:28:45+0800",
+    "water": "2026-10-24T20:21:23+0800"
+  },
+  "overpass_endpoints": {
+    "coastline": "https://overpass.kumi.systems/api/interpreter",
+    "districts": "https://overpass.private.coffee/api/interpreter",
+    "rail_routes": "https://overpass.private.coffee/api/interpreter",
+    "roads_main": "https://overpass.private.coffee/api/interpreter",
+    "roads_num": "https://overpass.private.coffee/api/interpreter",
+    "roads_tertiary": "https://overpass.private.coffee/api/interpreter",
+    "stations": "https://overpass.kumi.systems/api/interpreter",
+    "water": "https://overpass.kumi.systems/api/interpreter"
+  },
+  "bbox_core": {
+    "south": 22.53,
+    "west": 120.24,
+    "north": 22.76,
+    "east": 120.42
+  },
+  "coordinate_system": {
+    "type": "local-meters",
+    "origin": {
+      "lat0": 22.6313,
+      "lng0": 120.3019
+    },
+    "x": "x = (lng - lng0) * cos(radians(lat0)) * 111320  (east +)",
+    "z": "z = -(lat - lat0) * 110574  (north is -z)",
+    "rounding_m": 0.1,
+    "note": "輸出檔只含局部公尺座標，不含 WGS84 原始座標；Feature 座標為 [x, z]。"
+  },
+  "notes": [
+    "rail-core 不裁切 bbox，紅線延伸到北端岡山車站；stations-core 的 Overpass 查詢北界放寬到 22.82 以涵蓋 R23、R24、RK1。",
+    "districts 的 area_km2 為 OSM 行政區界多邊形面積（含海域部分），非純陸地面積；38 區面積加總高於高雄市陸域面積。",
+    "water-core 排除養殖魚塭（water=aquaculture）；高雄港、漁港（water=sea/harbour）同時從 land-core 扣除。",
+    "roads-core 的 num_road 屬性標示十條數字路，這些路不受道路等級限制，但僅收「X路」「X一路至九路」形式的名稱，排除巷弄。"
+  ],
+  "layers": {
+    "roads-core": {
+      "features": 1418,
+      "vertices": 6159,
+      "bytes": 322102,
+      "tolerance_m": 5.0
+    },
+    "land-core": {
+      "features": 2,
+      "vertices": 1039,
+      "bytes": 18205,
+      "tolerance_m": 5.0
+    },
+    "water-core": {
+      "features": 196,
+      "vertices": 3889,
+      "bytes": 92000,
+      "tolerance_m": 5.0,
+      "min_area_m2": 2000.0
+    },
+    "rail-core": {
+      "features": 7,
+      "vertices": 463,
+      "bytes": 8744,
+      "tolerance_m": 5.0
+    },
+    "stations-core": {
+      "features": 77,
+      "vertices": 77,
+      "bytes": 14798
+    },
+    "districts": {
+      "features": 38,
+      "vertices": 6535,
+      "bytes": 128909,
+      "tolerance_m": 30.0
+    }
+  },
+  "total_bytes": 584758,
+  "license": "© OpenStreetMap contributors, ODbL"
+}

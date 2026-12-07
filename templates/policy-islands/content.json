@@ -1,0 +1,997 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "ear-01",
+      "island": "early",
+      "title": "五點起床挑戰",
+      "title_en": "5 a.m. Wake-up Challenge",
+      "type": "policy",
+      "model": "tower",
+      "content": {
+        "summary": "示範：連續 21 天提早起床的小挑戰。",
+        "summary_en": "Demo: a 21-day early wake-up challenge.",
+        "facts": [
+          "示範數字：參加 60 人",
+          "示範數字：完成率 52%"
+        ],
+        "timeline": "y1",
+        "owner": "示範晨型小組",
+        "featured": true,
+        "sources": [
+          "https://example.com/demo/early"
+        ]
+      }
+    },
+    {
+      "id": "ear-02",
+      "island": "early",
+      "title": "晨光伸展",
+      "title_en": "Morning Stretch",
+      "type": "policy",
+      "model": "park",
+      "content": {
+        "summary": "示範：起床後在窗邊做五分鐘伸展。",
+        "summary_en": "Demo: five minutes of stretching by the window after waking.",
+        "facts": [
+          "示範數字：每週 3 場",
+          "示範數字：滿意度 74%",
+          "示範數字：累計 33 次"
+        ],
+        "timeline": "y1",
+        "owner": "示範晨型小組"
+      }
+    },
+    {
+      "id": "ear-03",
+      "island": "early",
+      "title": "早餐備料",
+      "title_en": "Breakfast Prep",
+      "type": "policy",
+      "model": "cafe",
+      "content": {
+        "summary": "示範：前一晚備好早餐食材，早上只需加熱。",
+        "summary_en": "Demo: prepping breakfast the night before.",
+        "facts": [
+          "示範數字：每月 3 次",
+          "示範數字：參與率 55%"
+        ],
+        "timeline": "y1",
+        "owner": "示範晨型小組"
+      }
+    },
+    {
+      "id": "ear-04",
+      "island": "early",
+      "title": "晨間日記",
+      "title_en": "Morning Journal",
+      "type": "policy",
+      "model": "shop",
+      "content": {
+        "summary": "示範：每天早上寫三行當日目標。",
+        "summary_en": "Demo: writing three lines of goals each morning.",
+        "facts": [
+          "示範數字：參加 81 人",
+          "示範數字：完成率 64%"
+        ],
+        "timeline": "y2-3",
+        "owner": "示範晨型小組"
+      }
+    },
+    {
+      "id": "ear-05",
+      "island": "early",
+      "title": "早起打卡牆",
+      "title_en": "Early Check-in Wall",
+      "type": "policy",
+      "model": "market",
+      "content": {
+        "summary": "示範：以貼紙牆記錄連續早起的天數。",
+        "summary_en": "Demo: a sticker wall that tracks wake-up streaks.",
+        "facts": [
+          "示範數字：每週 2 場",
+          "示範數字：滿意度 86%",
+          "示範數字：累計 42 次"
+        ],
+        "timeline": "y4",
+        "owner": "示範晨型小組"
+      }
+    },
+    {
+      "id": "foc-01",
+      "island": "focus",
+      "title": "二十五分鐘專注法",
+      "title_en": "25-minute Focus Sprints",
+      "type": "policy",
+      "model": "museum",
+      "content": {
+        "summary": "示範：以番茄鐘切分工作的練習。",
+        "summary_en": "Demo: practising work in timed sprints.",
+        "facts": [
+          "示範數字：每月 1 次",
+          "示範數字：參與率 70%"
+        ],
+        "timeline": "y1",
+        "owner": "示範專注小組",
+        "featured": true,
+        "sources": [
+          "https://example.org/demo/focus"
+        ]
+      }
+    },
+    {
+      "id": "foc-02",
+      "island": "focus",
+      "title": "勿擾時段",
+      "title_en": "Do-not-disturb Hours",
+      "type": "policy",
+      "model": "shop",
+      "content": {
+        "summary": "示範：每天固定兩段時間關閉通知。",
+        "summary_en": "Demo: two fixed daily windows with notifications off.",
+        "facts": [
+          "示範數字：參加 102 人",
+          "示範數字：完成率 76%"
+        ],
+        "timeline": "y2-3",
+        "owner": "示範專注小組"
+      }
+    },
+    {
+      "id": "foc-03",
+      "island": "focus",
+      "title": "單一任務清單",
+      "title_en": "One-task List",
+      "type": "policy",
+      "model": "stall",
+      "content": {
+        "summary": "示範：一次只列一件最重要的事。",
+        "summary_en": "Demo: listing only one top task at a time.",
+        "facts": [
+          "示範數字：每週 5 場",
+          "示範數字：滿意度 70%",
+          "示範數字：累計 51 次"
+        ],
+        "timeline": "y2-3",
+        "owner": "示範專注小組"
+      }
+    },
+    {
+      "id": "foc-04",
+      "island": "focus",
+      "title": "專注音景",
+      "title_en": "Focus Soundscape",
+      "type": "policy",
+      "model": "cafe",
+      "content": {
+        "summary": "示範：挑選固定的背景音幫助進入狀態。",
+        "summary_en": "Demo: choosing a steady background sound to get into flow.",
+        "facts": [
+          "示範數字：每月 4 次",
+          "示範數字：參與率 45%"
+        ],
+        "timeline": "y4",
+        "owner": "示範專注小組"
+      }
+    },
+    {
+      "id": "slp-01",
+      "island": "sleep",
+      "title": "睡前一小時離線",
+      "title_en": "Offline Before Bed",
+      "type": "policy",
+      "model": "temple",
+      "content": {
+        "summary": "示範：睡前一小時不看螢幕的約定。",
+        "summary_en": "Demo: a pledge to skip screens before bed.",
+        "facts": [
+          "示範數字：參加 123 人",
+          "示範數字：完成率 52%"
+        ],
+        "timeline": "y1",
+        "owner": "示範睡眠小組",
+        "featured": true
+      }
+    },
+    {
+      "id": "slp-02",
+      "island": "sleep",
+      "title": "固定就寢時間",
+      "title_en": "Fixed Bedtime",
+      "type": "policy",
+      "model": "shop",
+      "content": {
+        "summary": "示範：平日與假日的就寢時間差不超過一小時。",
+        "summary_en": "Demo: keeping bedtime within an hour all week.",
+        "facts": [
+          "示範數字：每週 4 場",
+          "示範數字：滿意度 82%",
+          "示範數字：累計 60 次"
+        ],
+        "timeline": "y1",
+        "owner": "示範睡眠小組"
+      }
+    },
+    {
+      "id": "slp-03",
+      "island": "sleep",
+      "title": "臥室降溫",
+      "title_en": "Cool Bedroom",
+      "type": "policy",
+      "model": "mountain",
+      "content": {
+        "summary": "示範：把臥室溫度調到舒適偏涼。",
+        "summary_en": "Demo: setting the bedroom to a comfortably cool temperature.",
+        "facts": [
+          "示範數字：每月 2 次",
+          "示範數字：參與率 60%"
+        ],
+        "timeline": "y2-3",
+        "owner": "示範睡眠小組"
+      }
+    },
+    {
+      "id": "slp-04",
+      "island": "sleep",
+      "title": "午間小睡",
+      "title_en": "Power Nap",
+      "type": "policy",
+      "model": "beach",
+      "content": {
+        "summary": "示範：午後 20 分鐘的小睡練習。",
+        "summary_en": "Demo: a 20-minute afternoon nap routine.",
+        "facts": [
+          "示範數字：參加 144 人",
+          "示範數字：完成率 64%"
+        ],
+        "timeline": "y4",
+        "owner": "示範睡眠小組"
+      }
+    },
+    {
+      "id": "mov-01",
+      "island": "move",
+      "title": "三分鐘微運動",
+      "title_en": "Three-minute Micro-workouts",
+      "type": "policy",
+      "model": "museum",
+      "content": {
+        "summary": "示範：每小時起身做三分鐘動作。",
+        "summary_en": "Demo: three minutes of movement every hour.",
+        "facts": [
+          "示範數字：每週 3 場",
+          "示範數字：滿意度 94%",
+          "示範數字：累計 69 次"
+        ],
+        "timeline": "y1",
+        "owner": "示範運動小組",
+        "featured": true
+      }
+    },
+    {
+      "id": "mov-02",
+      "island": "move",
+      "title": "帶便當散步",
+      "title_en": "Lunch-box Walk",
+      "type": "policy",
+      "model": "oldstreet",
+      "content": {
+        "summary": "示範：午餐帶著便當走到公園吃。",
+        "summary_en": "Demo: walking to the park with a packed lunch.",
+        "facts": [
+          "示範數字：每月 5 次",
+          "示範數字：參與率 75%"
+        ],
+        "timeline": "y2-3",
+        "owner": "示範運動小組"
+      }
+    },
+    {
+      "id": "mov-03",
+      "island": "move",
+      "title": "辦公桌伸展",
+      "title_en": "Desk Stretch",
+      "type": "policy",
+      "model": "park",
+      "content": {
+        "summary": "示範：在座位上完成的肩頸伸展。",
+        "summary_en": "Demo: shoulder and neck stretches at the desk.",
+        "facts": [
+          "示範數字：參加 165 人",
+          "示範數字：完成率 76%"
+        ],
+        "timeline": "y2-3",
+        "owner": "示範運動小組"
+      }
+    },
+    {
+      "id": "kit-01",
+      "island": "kitchen",
+      "title": "週日備餐",
+      "title_en": "Sunday Meal Prep",
+      "type": "policy",
+      "model": "temple",
+      "content": {
+        "summary": "示範：週日一次備好三天的便當。",
+        "summary_en": "Demo: preparing three days of lunch boxes on Sunday.",
+        "facts": [
+          "示範數字：每週 2 場",
+          "示範數字：滿意度 78%",
+          "示範數字：累計 78 次"
+        ],
+        "timeline": "y1",
+        "owner": "示範廚房小組",
+        "featured": true,
+        "sources": [
+          "https://example.com/demo/kitchen"
+        ]
+      }
+    },
+    {
+      "id": "kit-02",
+      "island": "kitchen",
+      "title": "一鍋到底食譜",
+      "title_en": "One-pot Recipes",
+      "type": "policy",
+      "model": "cafe",
+      "content": {
+        "summary": "示範：只用一個鍋子完成的晚餐。",
+        "summary_en": "Demo: dinners made with a single pot.",
+        "facts": [
+          "示範數字：每月 3 次",
+          "示範數字：參與率 50%"
+        ],
+        "timeline": "y1",
+        "owner": "示範廚房小組"
+      }
+    },
+    {
+      "id": "kit-03",
+      "island": "kitchen",
+      "title": "冷凍分裝",
+      "title_en": "Freezer Portions",
+      "type": "policy",
+      "model": "stall",
+      "content": {
+        "summary": "示範：把食材分成單餐份量冷凍。",
+        "summary_en": "Demo: freezing ingredients in single-meal portions.",
+        "facts": [
+          "示範數字：參加 186 人",
+          "示範數字：完成率 52%"
+        ],
+        "timeline": "y2-3",
+        "owner": "示範廚房小組"
+      }
+    },
+    {
+      "id": "kit-04",
+      "island": "kitchen",
+      "title": "食材清點",
+      "title_en": "Pantry Check",
+      "type": "policy",
+      "model": "market",
+      "content": {
+        "summary": "示範：每週清點一次冰箱與櫃子。",
+        "summary_en": "Demo: checking the fridge and shelves once a week.",
+        "facts": [
+          "示範數字：每週 5 場",
+          "示範數字：滿意度 90%",
+          "示範數字：累計 87 次"
+        ],
+        "timeline": "y2-3",
+        "owner": "示範廚房小組"
+      }
+    },
+    {
+      "id": "kit-05",
+      "island": "kitchen",
+      "title": "低油炒鍋法",
+      "title_en": "Low-oil Stir-fry",
+      "type": "policy",
+      "model": "shop",
+      "content": {
+        "summary": "示範：用少量油完成的快炒。",
+        "summary_en": "Demo: quick stir-fries with little oil.",
+        "facts": [
+          "示範數字：每月 1 次",
+          "示範數字：參與率 65%"
+        ],
+        "timeline": "y4",
+        "owner": "示範廚房小組"
+      }
+    },
+    {
+      "id": "mon-01",
+      "island": "money",
+      "title": "自動儲蓄",
+      "title_en": "Auto-savings",
+      "type": "policy",
+      "model": "tower",
+      "content": {
+        "summary": "示範：發薪日自動轉出固定比例。",
+        "summary_en": "Demo: moving a fixed share aside automatically on payday.",
+        "facts": [
+          "示範數字：參加 207 人",
+          "示範數字：完成率 64%"
+        ],
+        "timeline": "y1",
+        "owner": "示範理財小組",
+        "featured": true,
+        "sources": [
+          "https://example.org/demo/money"
+        ]
+      }
+    },
+    {
+      "id": "mon-02",
+      "island": "money",
+      "title": "每月零用帳本",
+      "title_en": "Monthly Pocket Ledger",
+      "type": "policy",
+      "model": "shop",
+      "content": {
+        "summary": "示範：只記每月的零用支出。",
+        "summary_en": "Demo: tracking only monthly pocket spending.",
+        "facts": [
+          "示範數字：每週 4 場",
+          "示範數字：滿意度 74%",
+          "示範數字：累計 96 次"
+        ],
+        "timeline": "y1",
+        "owner": "示範理財小組"
+      }
+    },
+    {
+      "id": "mon-03",
+      "island": "money",
+      "title": "訂閱清理",
+      "title_en": "Subscription Cleanup",
+      "type": "policy",
+      "model": "stall",
+      "content": {
+        "summary": "示範：每季檢查一次訂閱服務。",
+        "summary_en": "Demo: reviewing subscriptions once a quarter.",
+        "facts": [
+          "示範數字：每月 4 次",
+          "示範數字：參與率 80%"
+        ],
+        "timeline": "y2-3",
+        "owner": "示範理財小組"
+      }
+    },
+    {
+      "id": "mon-04",
+      "island": "money",
+      "title": "二手交換",
+      "title_en": "Second-hand Swap",
+      "type": "policy",
+      "model": "market",
+      "content": {
+        "summary": "示範：與鄰居交換不再使用的物品。",
+        "summary_en": "Demo: swapping unused things with neighbours.",
+        "facts": [
+          "示範數字：參加 228 人",
+          "示範數字：完成率 76%"
+        ],
+        "timeline": "y4",
+        "owner": "示範理財小組"
+      }
+    },
+    {
+      "id": "lrn-01",
+      "island": "learning",
+      "title": "每日十頁閱讀",
+      "title_en": "Ten Pages a Day",
+      "type": "policy",
+      "model": "museum",
+      "content": {
+        "summary": "示範：每天固定讀十頁。",
+        "summary_en": "Demo: reading ten pages every day.",
+        "facts": [
+          "示範數字：每週 3 場",
+          "示範數字：滿意度 86%",
+          "示範數字：累計 105 次"
+        ],
+        "timeline": "y1",
+        "owner": "示範學習小組",
+        "featured": true
+      }
+    },
+    {
+      "id": "lrn-02",
+      "island": "learning",
+      "title": "學習筆記卡",
+      "title_en": "Study Note Cards",
+      "type": "policy",
+      "model": "cafe",
+      "content": {
+        "summary": "示範：把重點寫成一張張小卡。",
+        "summary_en": "Demo: turning key points into small cards.",
+        "facts": [
+          "示範數字：每月 2 次",
+          "示範數字：參與率 55%"
+        ],
+        "timeline": "y2-3",
+        "owner": "示範學習小組"
+      }
+    },
+    {
+      "id": "lrn-03",
+      "island": "learning",
+      "title": "同儕讀書會",
+      "title_en": "Peer Reading Circle",
+      "type": "policy",
+      "model": "oldstreet",
+      "content": {
+        "summary": "示範：每月一次的小型讀書會。",
+        "summary_en": "Demo: a small monthly reading circle.",
+        "facts": [
+          "示範數字：參加 249 人",
+          "示範數字：完成率 52%"
+        ],
+        "timeline": "y2-3",
+        "owner": "示範學習小組"
+      }
+    },
+    {
+      "id": "lrn-04",
+      "island": "learning",
+      "title": "一週一技能",
+      "title_en": "One Skill a Week",
+      "type": "policy",
+      "model": "park",
+      "content": {
+        "summary": "示範：每週挑一個小技能練習。",
+        "summary_en": "Demo: practising one small skill each week.",
+        "facts": [
+          "示範數字：每週 2 場",
+          "示範數字：滿意度 70%",
+          "示範數字：累計 114 次"
+        ],
+        "timeline": "y4",
+        "owner": "示範學習小組"
+      }
+    },
+    {
+      "id": "tdy-01",
+      "island": "tidy",
+      "title": "十分鐘整理",
+      "title_en": "Ten-minute Tidy",
+      "type": "policy",
+      "model": "temple",
+      "content": {
+        "summary": "示範：每天睡前整理十分鐘。",
+        "summary_en": "Demo: tidying for ten minutes before bed.",
+        "facts": [
+          "示範數字：每月 5 次",
+          "示範數字：參與率 70%"
+        ],
+        "timeline": "y1",
+        "owner": "示範收納小組",
+        "featured": true
+      }
+    },
+    {
+      "id": "tdy-02",
+      "island": "tidy",
+      "title": "一進一出",
+      "title_en": "One In, One Out",
+      "type": "policy",
+      "model": "shop",
+      "content": {
+        "summary": "示範：買進一件就送出一件。",
+        "summary_en": "Demo: letting one thing go for each one that comes in.",
+        "facts": [
+          "示範數字：參加 270 人",
+          "示範數字：完成率 64%"
+        ],
+        "timeline": "y2-3",
+        "owner": "示範收納小組"
+      }
+    },
+    {
+      "id": "tdy-03",
+      "island": "tidy",
+      "title": "標籤收納",
+      "title_en": "Labeled Boxes",
+      "type": "policy",
+      "model": "stall",
+      "content": {
+        "summary": "示範：每個收納箱貼上內容標籤。",
+        "summary_en": "Demo: labeling every storage box.",
+        "facts": [
+          "示範數字：每週 5 場",
+          "示範數字：滿意度 82%",
+          "示範數字：累計 123 次"
+        ],
+        "timeline": "y4",
+        "owner": "示範收納小組"
+      }
+    },
+    {
+      "id": "dig-01",
+      "island": "digital",
+      "title": "快捷鍵週",
+      "title_en": "Shortcut Week",
+      "type": "policy",
+      "model": "tower",
+      "content": {
+        "summary": "示範：每週學會三個快捷鍵。",
+        "summary_en": "Demo: learning three shortcuts each week.",
+        "facts": [
+          "示範數字：每月 3 次",
+          "示範數字：參與率 45%"
+        ],
+        "timeline": "y1",
+        "owner": "示範數位工具小組",
+        "featured": true,
+        "sources": [
+          "https://example.com/demo/digital"
+        ]
+      }
+    },
+    {
+      "id": "dig-02",
+      "island": "digital",
+      "title": "自動化小腳本",
+      "title_en": "Tiny Automations",
+      "type": "policy",
+      "model": "museum",
+      "content": {
+        "summary": "示範：把重複的步驟交給小腳本。",
+        "summary_en": "Demo: handing repeated steps to tiny scripts.",
+        "facts": [
+          "示範數字：參加 291 人",
+          "示範數字：完成率 76%"
+        ],
+        "timeline": "y2-3",
+        "owner": "示範數位工具小組"
+      }
+    },
+    {
+      "id": "dig-03",
+      "island": "digital",
+      "title": "範本文件庫",
+      "title_en": "Template Library",
+      "type": "policy",
+      "model": "market",
+      "content": {
+        "summary": "示範：常用文件整理成範本。",
+        "summary_en": "Demo: turning common documents into templates.",
+        "facts": [
+          "示範數字：每週 4 場",
+          "示範數字：滿意度 94%",
+          "示範數字：累計 132 次"
+        ],
+        "timeline": "y2-3",
+        "owner": "示範數位工具小組"
+      }
+    },
+    {
+      "id": "dig-04",
+      "island": "digital",
+      "title": "通知瘦身",
+      "title_en": "Notification Diet",
+      "type": "policy",
+      "model": "shop",
+      "content": {
+        "summary": "示範：只保留必要的通知。",
+        "summary_en": "Demo: keeping only essential notifications.",
+        "facts": [
+          "示範數字：每月 1 次",
+          "示範數字：參與率 60%"
+        ],
+        "timeline": "y4",
+        "owner": "示範數位工具小組"
+      }
+    },
+    {
+      "id": "tlk-01",
+      "island": "talk",
+      "title": "一頁摘要",
+      "title_en": "One-page Brief",
+      "type": "policy",
+      "model": "temple",
+      "content": {
+        "summary": "示範：把會議內容濃縮成一頁。",
+        "summary_en": "Demo: condensing a meeting into one page.",
+        "facts": [
+          "示範數字：參加 312 人",
+          "示範數字：完成率 52%"
+        ],
+        "timeline": "y1",
+        "owner": "示範溝通小組",
+        "featured": true,
+        "sources": [
+          "https://example.org/demo/talk"
+        ]
+      }
+    },
+    {
+      "id": "tlk-02",
+      "island": "talk",
+      "title": "傾聽練習",
+      "title_en": "Listening Drills",
+      "type": "policy",
+      "model": "cafe",
+      "content": {
+        "summary": "示範：對話中先複述對方的重點。",
+        "summary_en": "Demo: restating the other person's point first.",
+        "facts": [
+          "示範數字：每週 3 場",
+          "示範數字：滿意度 78%",
+          "示範數字：累計 141 次"
+        ],
+        "timeline": "y1",
+        "owner": "示範溝通小組"
+      }
+    },
+    {
+      "id": "tlk-03",
+      "island": "talk",
+      "title": "清楚請託",
+      "title_en": "Clear Requests",
+      "type": "policy",
+      "model": "shop",
+      "content": {
+        "summary": "示範：請託時說明期限與原因。",
+        "summary_en": "Demo: stating the deadline and reason when asking.",
+        "facts": [
+          "示範數字：每月 4 次",
+          "示範數字：參與率 75%"
+        ],
+        "timeline": "y2-3",
+        "owner": "示範溝通小組"
+      }
+    },
+    {
+      "id": "tlk-04",
+      "island": "talk",
+      "title": "回饋三明治",
+      "title_en": "Feedback Sandwich",
+      "type": "policy",
+      "model": "stall",
+      "content": {
+        "summary": "示範：先肯定、再建議、最後鼓勵。",
+        "summary_en": "Demo: praise, suggestion, then encouragement.",
+        "facts": [
+          "示範數字：參加 333 人",
+          "示範數字：完成率 64%"
+        ],
+        "timeline": "y2-3",
+        "owner": "示範溝通小組"
+      }
+    },
+    {
+      "id": "tlk-05",
+      "island": "talk",
+      "title": "站立會議",
+      "title_en": "Stand-up Minutes",
+      "type": "policy",
+      "model": "market",
+      "content": {
+        "summary": "示範：十分鐘內結束的站立會議。",
+        "summary_en": "Demo: stand-up meetings that end within ten minutes.",
+        "facts": [
+          "示範數字：每週 2 場",
+          "示範數字：滿意度 90%",
+          "示範數字：累計 150 次"
+        ],
+        "timeline": "y4",
+        "owner": "示範溝通小組"
+      }
+    },
+    {
+      "id": "cmt-01",
+      "island": "commute",
+      "title": "通勤改走路",
+      "title_en": "Walk the Commute",
+      "type": "policy",
+      "model": "tower",
+      "content": {
+        "summary": "示範：提早一站下車走路。",
+        "summary_en": "Demo: getting off a stop early and walking.",
+        "facts": [
+          "示範數字：每月 2 次",
+          "示範數字：參與率 50%"
+        ],
+        "timeline": "y1",
+        "owner": "示範通勤小組",
+        "featured": true
+      }
+    },
+    {
+      "id": "cmt-02",
+      "island": "commute",
+      "title": "騎車路線圖",
+      "title_en": "Bike Route Map",
+      "type": "policy",
+      "model": "oldstreet",
+      "content": {
+        "summary": "示範：整理一張安全的騎車路線圖。",
+        "summary_en": "Demo: mapping a safe cycling route.",
+        "facts": [
+          "示範數字：參加 354 人",
+          "示範數字：完成率 76%"
+        ],
+        "timeline": "y2-3",
+        "owner": "示範通勤小組"
+      }
+    },
+    {
+      "id": "cmt-03",
+      "island": "commute",
+      "title": "通勤聽書",
+      "title_en": "Commute Audiobooks",
+      "type": "policy",
+      "model": "cafe",
+      "content": {
+        "summary": "示範：把通勤時間用來聽書。",
+        "summary_en": "Demo: using commute time for audiobooks.",
+        "facts": [
+          "示範數字：每週 5 場",
+          "示範數字：滿意度 74%",
+          "示範數字：累計 159 次"
+        ],
+        "timeline": "y2-3",
+        "owner": "示範通勤小組"
+      }
+    },
+    {
+      "id": "cmt-04",
+      "island": "commute",
+      "title": "錯峰上班",
+      "title_en": "Off-peak Start",
+      "type": "policy",
+      "model": "shop",
+      "content": {
+        "summary": "示範：與團隊協調錯開尖峰時段。",
+        "summary_en": "Demo: agreeing with the team to avoid peak hours.",
+        "facts": [
+          "示範數字：每月 5 次",
+          "示範數字：參與率 65%"
+        ],
+        "timeline": "y4",
+        "owner": "示範通勤小組"
+      }
+    },
+    {
+      "id": "lei-01",
+      "island": "leisure",
+      "title": "週末半日小旅行",
+      "title_en": "Half-day Weekend Trip",
+      "type": "policy",
+      "model": "museum",
+      "content": {
+        "summary": "示範：每月一次的近郊半日行。",
+        "summary_en": "Demo: a monthly half-day trip nearby.",
+        "facts": [
+          "示範數字：參加 375 人",
+          "示範數字：完成率 52%"
+        ],
+        "timeline": "y1",
+        "owner": "示範休閒小組",
+        "featured": true
+      }
+    },
+    {
+      "id": "lei-02",
+      "island": "leisure",
+      "title": "桌遊之夜",
+      "title_en": "Board-game Night",
+      "type": "policy",
+      "model": "cafe",
+      "content": {
+        "summary": "示範：與朋友固定的桌遊聚會。",
+        "summary_en": "Demo: a regular board-game night with friends.",
+        "facts": [
+          "示範數字：每週 4 場",
+          "示範數字：滿意度 86%",
+          "示範數字：累計 168 次"
+        ],
+        "timeline": "y2-3",
+        "owner": "示範休閒小組"
+      }
+    },
+    {
+      "id": "lei-03",
+      "island": "leisure",
+      "title": "公園野餐",
+      "title_en": "Park Picnic",
+      "type": "policy",
+      "model": "park",
+      "content": {
+        "summary": "示範：天氣好時到公園野餐。",
+        "summary_en": "Demo: a picnic in the park on fine days.",
+        "facts": [
+          "示範數字：每月 3 次",
+          "示範數字：參與率 80%"
+        ],
+        "timeline": "y4",
+        "owner": "示範休閒小組"
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "L1",
+      "from": "island:sleep",
+      "to": "island:early",
+      "evidence": "official",
+      "carry": {
+        "zh": "枕頭",
+        "en": "Pillow"
+      }
+    },
+    {
+      "id": "L2",
+      "from": "island:kitchen",
+      "to": "island:move",
+      "evidence": "thematic",
+      "carry": {
+        "zh": "餐盒",
+        "en": "Lunch box"
+      }
+    },
+    {
+      "id": "L3",
+      "from": "island:money",
+      "to": "island:learning",
+      "evidence": "official",
+      "carry": {
+        "zh": "書",
+        "en": "Book"
+      }
+    },
+    {
+      "id": "L4",
+      "from": "island:digital",
+      "to": "island:focus",
+      "evidence": "thematic",
+      "carry": {
+        "zh": "筆電",
+        "en": "Laptop"
+      }
+    },
+    {
+      "id": "L5",
+      "from": "island:commute",
+      "to": "island:early",
+      "evidence": "pending",
+      "carry": {
+        "zh": "腳踏車",
+        "en": "Bicycle"
+      }
+    },
+    {
+      "id": "L6",
+      "from": "island:tidy",
+      "to": "island:leisure",
+      "evidence": "pending",
+      "carry": {
+        "zh": "收納箱",
+        "en": "Storage box"
+      }
+    },
+    {
+      "id": "L7",
+      "from": "item:kit-01",
+      "to": "item:mov-02",
+      "evidence": "official",
+      "carry": {
+        "zh": "便當",
+        "en": "Bento"
+      }
+    },
+    {
+      "id": "L8",
+      "from": "item:dig-03",
+      "to": "item:tlk-01",
+      "evidence": "thematic",
+      "carry": {
+        "zh": "便條紙",
+        "en": "Sticky notes"
+      }
+    }
+  ]
+}

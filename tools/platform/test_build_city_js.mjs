@@ -1,0 +1,140 @@
+// build_city_js.mjs 與 cities/kaohsiung/city.config.json 的驗收：設定值與快照、改前原始碼逐項相同，必填檢查與推導規則。
+import test from "node:test";
+import assert from "node:assert/strict";
+import { execFileSync, spawnSync } from "node:child_process";
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { buildCityJs, renderCityJs, validateCity } from "./build_city_js.mjs";
+import { requireExternal } from "./local_paths.mjs";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+const BASE = "544f554";
+const CITY_DIR = join(ROOT, "cities", "kaohsiung");
+const cfg = JSON.parse(readFileSync(join(CITY_DIR, "city.config.json"), "utf8"));
+const snap = JSON.parse(readFileSync(join(ROOT, "tools", "platform", "fixtures", "params-snapshot.json"), "utf8")).config;
+// 改前基準 commit 只存在於私人維護 repo；公開 repo 缺它時，兩個比對改前原始碼的測試略過（KHMAP_REQUIRE_EXTERNAL=1 時改為失敗）
+const hasBase = spawnSync("git", ["cat-file", "-e", `${BASE}^{commit}`], { cwd: ROOT, stdio: "ignore" }).status === 0;
+const baseSkip = hasBase ? false : `改前基準 commit ${BASE} 不存在於此 repo（公開 repo 不含私人歷史）`;
+if (baseSkip && requireExternal()) throw new Error(baseSkip + "；KHMAP_REQUIRE_EXTERNAL=1 時不得略過");
+const gitShow = (p) => execFileSync("git", ["show", `${BASE}:${p}`], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 26 });
+
+async function loadCity() {
+  const { web } = buildCityJs({ cityDir: CITY_DIR, sitePath: join(ROOT, "site.config.json") });
+  const dir = mkdtempSync(join(tmpdir(), "city-js-"));
+  const f = join(dir, "city.mjs");
+  writeFileSync(f, web);
+  const m = await import(pathToFileURL(f).href);
+  rmSync(dir, { recursive: true, force: true });
+  return m.CITY;
+}
+
+test("高雄設定與快照的常數相同", async () => {
+  const C = await loadCity();
+  assert.deepStrictEqual(C.order.districts, snap.DISTRICT_ORDER);
+  assert.deepStrictEqual(C.order.islands, snap.ISLAND_ORDER);
+  assert.deepStrictEqual(C.names_en.islands_short, snap.LABELS.islandShortEn);
+  assert.deepStrictEqual({ lat: C.origin[0], lng: C.origin[1] }, snap.GEO_ORIGIN);
+  assert.deepStrictEqual(C.vessels.airport, snap.VESSELS.airport);
+  assert.equal(C.weather.default_district, snap.WEATHER.district);
+});
+
+test("names_en.districts 與改前 i18n.js 的 DISTRICT_EN 相同", { skip: baseSkip }, async () => {
+  const C = await loadCity();
+  const src = gitShow("web/js/i18n.js");
+  const body = src.match(/const DISTRICT_EN = \{(.*?)\};/s)[1];
+  const table = Object.fromEntries([...body.matchAll(/(\S+?區):\s*"([A-Za-z]+)"/g)].map((m) => [m[1], m[2]]));
+  assert.equal(Object.keys(table).length, 38);
+  assert.deepStrictEqual(C.names_en.districts, table);
+});
+
+test("admin.districts 與改前 worker/src/weather.js 的 DISTRICTS 相同", { skip: baseSkip }, () => {
+  const src = gitShow("worker/src/weather.js");
+  const arr = [...src.match(/export const DISTRICTS = \[(.*?)\];/s)[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(arr.length, 38);
+  assert.deepStrictEqual(cfg.admin.districts, arr);
+});
+
+test("缺 id 時 exit 1 且訊息含「city.config：id」", () => {
+  const dir = mkdtempSync(join(tmpdir(), "city-bad-"));
+  try {
+    const bad = JSON.parse(JSON.stringify(cfg)); delete bad.id;
+    mkdirSync(join(dir, "c"));
+    writeFileSync(join(dir, "c", "city.config.json"), JSON.stringify(bad));
+    const r = spawnSync(process.execPath, [join(ROOT, "tools", "platform", "build_city_js.mjs"), "--city", join(dir, "c"), "--web-out", join(dir, "w.js"), "--worker-out", join(dir, "k.js")], { encoding: "utf8" });
+    assert.equal(r.status, 1);
+    assert.match(r.stderr, /city\.config：id/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test("features.transit 為 true 但無 transit 區段時丟錯", () => {
+  const bad = JSON.parse(JSON.stringify(cfg)); delete bad.transit;
+  assert.throws(() => validateCity(bad), /city\.config：transit/);
+});
+
+test("features 其他區段缺少時丟錯（weather、theme_roads、vessels、archipelago）", () => {
+  for (const k of ["weather", "theme_roads", "vessels"]) {
+    const bad = JSON.parse(JSON.stringify(cfg)); delete bad[k];
+    assert.throws(() => validateCity(bad), new RegExp(`city\.config：${k}`));
+  }
+  const arch = JSON.parse(JSON.stringify(cfg)); arch.layout = { mode: "archipelago" };
+  assert.throws(() => validateCity(arch), /city\.config：layout\.anchor/);
+});
+
+test("features 全部關閉時不需要選配區段", () => {
+  const lite = JSON.parse(JSON.stringify(cfg));
+  for (const k of Object.keys(lite.features)) lite.features[k] = false;
+  for (const k of ["transit", "weather", "theme_roads", "vessels"]) delete lite[k];
+  validateCity(lite);
+});
+
+test("archipelago：order 與 names_en 由 groups.json 推得，islands 依 groups 順序", () => {
+  const dir = mkdtempSync(join(tmpdir(), "city-arch-"));
+  try {
+    mkdirSync(join(dir, "data", "geo"), { recursive: true });
+    writeFileSync(join(dir, "data", "geo", "groups.json"), JSON.stringify({
+      mode: "archipelago",
+      groups: [{ name: "乙鄉", en: "Yi Township", members: ["乙甲", "乙乙"] }, { name: "甲鄉", en: "Jia Township", members: ["甲島"] }],
+      pieces: [{ name: "乙甲", en: "YiJia" }, { name: "乙乙", en: "YiYi" }, { name: "甲島", en: "JiaDao" }],
+    }));
+    const c = {
+      version: 1, id: "t", name: "測試", name_en: "Test", data_dir: "data", timezone: "Asia/Taipei", address_prefix: "測試",
+      osm: { area: "測試", city_level: 4, district_level: 8, bbox: [1, 2, 3, 4] }, origin: [1, 2], bounds: [0, 0, 5, 5],
+      admin: { district_suffix: "鄉", district_suffix_en: "", districts: ["乙鄉", "甲鄉"] },
+      layout: { mode: "archipelago", anchor: "乙鄉", sea_gap: 4, min_ratio: 0.15, min_piece_km2: 0.3 },
+      features: Object.fromEntries(Object.keys(cfg.features).map((k) => [k, false])),
+    };
+    const text = renderCityJs(c, dir);
+    const CITY = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1));
+    assert.deepStrictEqual(CITY.order.islands, ["乙鄉", "甲鄉"]);
+    assert.deepStrictEqual(CITY.order.districts, ["乙甲", "乙乙", "甲島"]);
+    assert.deepStrictEqual(CITY.names_en.districts, { 乙甲: "YiJia", 乙乙: "YiYi", 甲島: "JiaDao" });
+    assert.equal(CITY.data_dir, undefined);
+    assert.equal(CITY.osm, undefined);
+    assert.ok(!text.includes("generated"));
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test("worker/src/city.js 可匯入且含 38 區、不含 station_en", async () => {
+  const m = await import(pathToFileURL(join(ROOT, "worker", "src", "city.js")).href);
+  assert.equal(m.CITY.admin.districts.length, 38);
+  assert.equal(m.CITY.weather.station_en, undefined);
+  assert.deepStrictEqual(m.CITY.transit.systems, ["KRTC", "KLRT"]);
+  assert.equal(m.SITE.visit.directory, "https://directory.08009527.xyz");
+});
+
+test("worker/src/city.js 含步驟 9 新增的 CITY.features、SITE.name、SITE.modules，且與設定相符", async () => {
+  const m = await import(pathToFileURL(join(ROOT, "worker", "src", "city.js")).href);
+  const site = JSON.parse(readFileSync(join(ROOT, "site.config.json"), "utf8"));
+  assert.deepStrictEqual(m.CITY.features, cfg.features);
+  assert.deepStrictEqual(m.SITE.name, site.name);
+  assert.deepStrictEqual(m.SITE.modules, site.modules);
+  const web = await import(pathToFileURL(join(ROOT, "web", "js", "city.js")).href);
+  assert.equal(web.SITE, undefined); // 瀏覽器版不受影響
+});
+
+test("產生檔 --check 通過", () => {
+  const r = spawnSync(process.execPath, [join(ROOT, "tools", "platform", "build_city_js.mjs"), "--check"], { encoding: "utf8" });
+  assert.equal(r.status, 0, r.stderr);
+});

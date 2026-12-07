@@ -1,0 +1,17 @@
+{
+  "type": "city",
+  "site": {
+    "id": "demo-county",
+    "name": { "zh": "示範縣", "en": "Demo County" },
+    "url": "",
+    "api": "",
+    "color": "#4fb3d9"
+  },
+  "city": {
+    "osm_area": "示範縣",
+    "city_level": 4,
+    "district_level": 8,
+    "mode": "merge",
+    "address_prefix": "示範縣"
+  }
+}

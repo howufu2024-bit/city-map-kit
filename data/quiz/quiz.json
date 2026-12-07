@@ -1,0 +1,2708 @@
+{
+  "version": 1,
+  "districts": {
+    "鹽埕區": {
+      "name_en": "Yancheng",
+      "questions": [
+        {
+          "id": "q-yancheng-1",
+          "q": "清康熙年間，官府招人在打狗海濱開闢什麼，鹽埕因此得名？",
+          "q_en": "In the Kangxi era, settlers were recruited to develop what on the Dagou shoreline, giving Yancheng its name?",
+          "options": [
+            "鹽田",
+            "魚塭",
+            "糖廍"
+          ],
+          "options_en": [
+            "Salt pans",
+            "Fish ponds",
+            "Sugar mills"
+          ],
+          "answer": 0,
+          "explain": "1701 年前後，鳳山縣衙認為打狗海濱有漁鹽之利，招人開闢鹽田，地名稱為「打狗鹽埕」。",
+          "explain_en": "Around 1701 the Fengshan county office saw profit in fishing and salt along the Dagou coast and recruited people to build salt pans, so the place became known as Dagou Yancheng.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E9%B9%BD%E5%9F%95%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-yancheng-2",
+          "q": "駁二藝術特區的園區，前身是什麼設施？",
+          "q_en": "What was the Pier-2 Art Center site originally?",
+          "options": [
+            "海軍軍營",
+            "港邊的舊倉庫群",
+            "鐵路修理廠"
+          ],
+          "options_en": [
+            "A naval barracks",
+            "Old warehouses beside the harbor",
+            "A railway repair works"
+          ],
+          "answer": 1,
+          "explain": "駁二原本是港邊存放砂糖等物資的廢棄倉庫群，後來由藝術家與市政府接力活化成藝文園區。",
+          "explain_en": "Pier-2 began as abandoned harbor warehouses that stored sugar and other goods, later revived by artists and the city government as an arts district.",
+          "poi": "kh-0001",
+          "sources": [
+            "https://takao.kcg.gov.tw/article/3099"
+          ]
+        },
+        {
+          "id": "q-yancheng-3",
+          "q": "大港橋為了讓船隻通過，橋面採用哪一種方式移動？",
+          "q_en": "How does the deck of Dagang Bridge move so that ships can pass?",
+          "options": [
+            "向上掀起",
+            "左右滑開",
+            "水平旋轉"
+          ],
+          "options_en": [
+            "It lifts upward",
+            "It slides sideways",
+            "It rotates horizontally"
+          ],
+          "answer": 2,
+          "explain": "大港橋是平轉橋，橋面可水平旋轉讓船隻通行，開闔一次約 3 分鐘，連接駁二與蓬萊商港區。",
+          "explain_en": "Dagang Bridge is a swing bridge whose deck rotates horizontally; opening or closing takes about 3 minutes, and it links Pier-2 with the Penglai port area.",
+          "poi": "kh-0003",
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E5%A4%A7%E6%B8%AF%E6%A9%8B"
+          ]
+        }
+      ]
+    },
+    "鼓山區": {
+      "name_en": "Gushan",
+      "questions": [
+        {
+          "id": "q-gushan-1",
+          "q": "「哈瑪星」一名源自日語「濱線」，指的是什麼設施？",
+          "q_en": "The name Hamasen comes from the Japanese word for the 'shore line'. What did it refer to?",
+          "options": [
+            "海濱浴場步道",
+            "通往港口與漁市場的濱海鐵路",
+            "沿岸燈塔航線"
+          ],
+          "options_en": [
+            "A seaside bathing promenade",
+            "Coastal railway lines to the docks and fish market",
+            "A route linking coastal lighthouses"
+          ],
+          "answer": 1,
+          "explain": "當地有兩條濱海鐵路通往商港、漁港與漁市場，日語稱「濱線」，居民以臺語轉譯成「哈瑪星」。",
+          "explain_en": "Two coastal railway lines ran to the commercial port, fishing port and fish market; the Japanese term for them was transliterated by locals into Hamasen.",
+          "poi": "kh-0017",
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E5%93%88%E7%91%AA%E6%98%9F"
+          ]
+        },
+        {
+          "id": "q-gushan-2",
+          "q": "鼓山區西側的壽山，舊時被稱為什麼山？",
+          "q_en": "What was Shoushan, on the west side of Gushan, formerly called?",
+          "options": [
+            "大崗山",
+            "旗後山",
+            "打狗山"
+          ],
+          "options_en": [
+            "Dagangshan",
+            "Cihou Hill",
+            "Dagou Mountain"
+          ],
+          "answer": 2,
+          "explain": "壽山舊稱打狗山，也寫作打鼓山，馬卡道族的打狗社曾位於今日壽山一帶。",
+          "explain_en": "Shoushan was once called Dagou Mountain (also written Dagu Mountain); the Makatao village of Dagou stood around today's Shoushan.",
+          "poi": "kh-0015",
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E9%BC%93%E5%B1%B1%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-gushan-3",
+          "q": "打狗英國領事館與官邸於哪一年完工？",
+          "q_en": "In which year were the British consulate and residence at Takow completed?",
+          "options": [
+            "1879 年",
+            "1858 年",
+            "1941 年"
+          ],
+          "options_en": [
+            "1879",
+            "1858",
+            "1941"
+          ],
+          "answer": 0,
+          "explain": "領事館與官邸於 1879 年 8 月完成；1858 年的天津條約才讓打狗開港，英國後來把領事館從淡水遷到打狗。",
+          "explain_en": "The consulate and residence were completed in August 1879; the 1858 Treaty of Tianjin had earlier opened Takow as a port, and Britain later moved its consulate there from Tamsui.",
+          "poi": "kh-0004",
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E6%89%93%E7%8B%97%E8%8B%B1%E5%9C%8B%E9%A0%98%E4%BA%8B%E9%A4%A8"
+          ]
+        }
+      ]
+    },
+    "旗津區": {
+      "name_en": "Cijin",
+      "questions": [
+        {
+          "id": "q-cijin-1",
+          "q": "旗津原是沙洲半島，1967 年因興建什麼而被截斷成為島嶼？",
+          "q_en": "Cijin was a sandbar peninsula until 1967, when it was cut off to become an island. What was being built?",
+          "options": [
+            "過港隧道",
+            "旗津輪渡站",
+            "高雄港第二港口"
+          ],
+          "options_en": [
+            "The cross-harbor tunnel",
+            "The Cijin ferry terminal",
+            "The second entrance of Kaohsiung Harbor"
+          ],
+          "answer": 2,
+          "explain": "1967 年為興建高雄港第二港口，沙洲被截斷，旗津成為獨立島嶼。",
+          "explain_en": "In 1967 the sandbar was cut through to build Kaohsiung Harbor's second entrance, turning Cijin into an island.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E6%97%97%E6%B4%A5%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-cijin-2",
+          "q": "連接旗津與前鎮的高雄港過港隧道，是臺灣唯一的什麼隧道？",
+          "q_en": "The Kaohsiung Harbor cross-harbor tunnel linking Cijin and Cianjhen is Taiwan's only what kind of tunnel?",
+          "options": [
+            "海底隧道",
+            "山岳隧道",
+            "鐵路隧道"
+          ],
+          "options_en": [
+            "Undersea tunnel",
+            "Mountain tunnel",
+            "Railway tunnel"
+          ],
+          "answer": 0,
+          "explain": "過港隧道於 1984 年完工通車，是臺灣唯一的海底隧道。",
+          "explain_en": "The tunnel opened in 1984 and remains Taiwan's only undersea tunnel.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E6%97%97%E6%B4%A5%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-cijin-3",
+          "q": "從旗津輪渡站搭渡輪，對岸是哪一處？",
+          "q_en": "Taking the ferry from Cijin Ferry Terminal, where do you land on the opposite shore?",
+          "options": [
+            "前鎮漁港",
+            "鼓山輪渡站",
+            "蓬萊商港區"
+          ],
+          "options_en": [
+            "Cianjhen Fishing Harbor",
+            "Gushan Ferry Terminal",
+            "Penglai Commercial Port Area"
+          ],
+          "answer": 1,
+          "explain": "旗津輪渡站與鼓山輪渡站之間有渡輪往來，是旗津最重要的交通方式之一；前鎮漁港與蓬萊商港區同屬高雄港區，但不是旗津渡輪的對岸。",
+          "explain_en": "Ferries run between Cijin Ferry Terminal and Gushan Ferry Terminal, one of the island's key links to the mainland; Cianjhen Fishing Harbor and the Penglai port area also belong to Kaohsiung Harbor but are not the ferry's landing.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E6%97%97%E6%B4%A5%E5%8D%80",
+            "https://zh.wikipedia.org/zh-tw/%E5%89%8D%E9%8E%AE%E5%8D%80",
+            "https://zh.wikipedia.org/zh-tw/%E5%A4%A7%E6%B8%AF%E6%A9%8B"
+          ]
+        }
+      ]
+    },
+    "前金區": {
+      "name_en": "Cianjin",
+      "questions": [
+        {
+          "id": "q-cianjin-1",
+          "q": "前金區舊稱什麼？",
+          "q_en": "What was Cianjin District formerly called?",
+          "options": [
+            "前矜",
+            "前峰",
+            "前鎮"
+          ],
+          "options_en": [
+            "Cianjin (written with a different character, meaning 'proud')",
+            "Qianfeng",
+            "Cianjhen"
+          ],
+          "answer": 0,
+          "explain": "舊稱「前矜」，一說取面對鼓山、臨近愛河的「面山矜河」之意。",
+          "explain_en": "The older name used a different second character, one account reading it as 'facing the mountain and bordering the river'.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E5%89%8D%E9%87%91%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-cianjin-2",
+          "q": "清代前金一帶原有前矜與哪一個部落，中葉合併為前金庄？",
+          "q_en": "In the Qing period the Cianjin area had two settlements that merged into Cianjin Village. What was the other one besides Cianjin?",
+          "options": [
+            "大港埔",
+            "後矜",
+            "苓仔寮"
+          ],
+          "options_en": [
+            "Dagangpu",
+            "Houjin (the 'rear' settlement)",
+            "Lingzailiao"
+          ],
+          "answer": 1,
+          "explain": "原有前矜、後矜兩個部落，其中前矜開發較快，清朝中葉合併為「前金庄」。",
+          "explain_en": "There were two settlements, front and rear; the front one developed faster and the two merged into Cianjin Village in the mid-Qing.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E5%89%8D%E9%87%91%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-cianjin-3",
+          "q": "前金區的城市光廊於 2001 年啟用，是由多少位高雄藝術家合作設計的？",
+          "q_en": "Kaohsiung's Urban Spotlight Arcade in Cianjin opened in 2001. How many local artists collaborated on its design?",
+          "options": [
+            "三位",
+            "十五位",
+            "九位"
+          ],
+          "options_en": [
+            "Three",
+            "Fifteen",
+            "Nine"
+          ],
+          "answer": 2,
+          "explain": "城市光廊位於五福路，北側緊鄰中央公園，2001 年 10 月由市長與九位藝術家點燈啟用，以「光」為主題。",
+          "explain_en": "The arcade stands on Wufu Road beside Central Park; it was lit up in October 2001 by the mayor and nine artists, with light as its theme.",
+          "poi": "kh-0019",
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E5%9F%8E%E5%B8%82%E5%85%89%E5%BB%8A"
+          ]
+        }
+      ]
+    },
+    "苓雅區": {
+      "name_en": "Lingya",
+      "questions": [
+        {
+          "id": "q-lingya-1",
+          "q": "苓雅區名稱來自舊地名「苓仔寮」，「苓仔」指的是什麼？",
+          "q_en": "Lingya comes from the old name Lingzailiao. What did 'lingzai' refer to?",
+          "options": [
+            "稻穀",
+            "漁網",
+            "鹽粒"
+          ],
+          "options_en": [
+            "Rice grain",
+            "Fishing nets",
+            "Salt"
+          ],
+          "answer": 1,
+          "explain": "早期漁民在海邊蓋寮存放網具，後來為求雅致而改稱「苓雅寮」。",
+          "explain_en": "Early fishermen built sheds on the shore to store nets, and the name was later refined into Lingya.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E8%8B%93%E9%9B%85%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-lingya-2",
+          "q": "高雄 85 大樓的外形被認為象徵哪一個漢字？",
+          "q_en": "Which Chinese character is the Kaohsiung 85 Sky Tower's silhouette said to evoke?",
+          "options": [
+            "雄",
+            "港",
+            "高"
+          ],
+          "options_en": [
+            "Xiong (the second character of Kaohsiung)",
+            "Gang (harbor)",
+            "Gao (the first character of Kaohsiung)"
+          ],
+          "answer": 2,
+          "explain": "大樓地上 85 層，兩側較低的樓翼托住中央塔身，輪廓像「高」字，象徵高雄。",
+          "explain_en": "The tower has 85 floors above ground; two lower wings flank the central shaft, forming a shape like the character for 'Gao' in Kaohsiung.",
+          "poi": "kh-0047",
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E9%AB%98%E9%9B%8485%E5%A4%A7%E6%A8%93"
+          ]
+        },
+        {
+          "id": "q-lingya-3",
+          "q": "苓雅區西側隔著愛河，與哪兩區相鄰？",
+          "q_en": "Across the Love River on its west side, Lingya borders which two districts?",
+          "options": [
+            "鹽埕區與鼓山區",
+            "左營區與楠梓區",
+            "旗津區與小港區"
+          ],
+          "options_en": [
+            "Yancheng and Gushan",
+            "Zuoying and Nanzih",
+            "Cijin and Siaogang"
+          ],
+          "answer": 0,
+          "explain": "苓雅區西邊隔愛河與鹽埕區、鼓山區相鄰，東邊是鳳山區。",
+          "explain_en": "On its west, across the Love River, Lingya faces Yancheng and Gushan; Fongshan lies to the east.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E8%8B%93%E9%9B%85%E5%8D%80"
+          ]
+        }
+      ]
+    },
+    "新興區": {
+      "name_en": "Sinsing",
+      "questions": [
+        {
+          "id": "q-sinsing-1",
+          "q": "新興區舊稱「大港埔」，其中的「埔」是什麼意思？",
+          "q_en": "Sinsing was once called Dagangpu. What does 'pu' mean here?",
+          "options": [
+            "渡口碼頭",
+            "養魚池塘",
+            "未開墾的荒地"
+          ],
+          "options_en": [
+            "A ferry landing",
+            "A fish pond",
+            "Undeveloped wasteland"
+          ],
+          "answer": 2,
+          "explain": "「港」指可行船的河川，「埔」指未開發的荒地；1946 年因地方日漸繁榮而改名新興區。",
+          "explain_en": "'Gang' meant a navigable river and 'pu' undeveloped land; in 1946 the area was renamed Sinsing, meaning 'newly flourishing'.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E6%96%B0%E8%88%88%E5%8D%80_(%E9%AB%98%E9%9B%84%E5%B8%82)"
+          ]
+        },
+        {
+          "id": "q-sinsing-2",
+          "q": "美麗島站原訂站名為「大港埔站」，後來因哪一事件而定名？",
+          "q_en": "Formosa Boulevard Station was first planned as Dagangpu Station. Which event led to the new name?",
+          "options": [
+            "1979 年的美麗島事件",
+            "1908 年高雄港築港完成",
+            "1941 年高雄車站遷建"
+          ],
+          "options_en": [
+            "The 1979 Kaohsiung (Formosa) Incident",
+            "The 1908 completion of Kaohsiung Harbor",
+            "The 1941 relocation of Kaohsiung Station"
+          ],
+          "answer": 0,
+          "explain": "站名因 1979 年 12 月 10 日在此爆發的美麗島事件而定名；本站是捷運紅線與橘線交會站，穹頂為「光之穹頂」。",
+          "explain_en": "The station was named after the incident of 10 December 1979; it is the interchange of the Red and Orange lines and houses the Dome of Light.",
+          "poi": "kh-0048",
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E7%BE%8E%E9%BA%97%E5%B3%B6%E7%AB%99"
+          ]
+        },
+        {
+          "id": "q-sinsing-3",
+          "q": "大港埔鼓壽宮創建於 1856 年，主祀哪一位神明？",
+          "q_en": "Dagangpu Gushou Temple was founded in 1856. Which deity is enshrined as its main god?",
+          "options": [
+            "關聖帝君",
+            "天上聖母（媽祖）",
+            "保生大帝"
+          ],
+          "options_en": [
+            "Guan Yu",
+            "Mazu (Heavenly Empress)",
+            "Baosheng Dadi"
+          ],
+          "answer": 1,
+          "explain": "鼓壽宮主祀天上聖母，是新興區的信仰中心。",
+          "explain_en": "The temple's principal deity is Mazu, and it serves as the district's religious center.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E6%96%B0%E8%88%88%E5%8D%80_(%E9%AB%98%E9%9B%84%E5%B8%82)"
+          ]
+        }
+      ]
+    },
+    "前鎮區": {
+      "name_en": "Cianjhen",
+      "questions": [
+        {
+          "id": "q-cianjhen-1",
+          "q": "前鎮區名稱最普遍的說法，與哪個時期的軍隊駐防有關？",
+          "q_en": "The most widely held explanation of the name Cianjhen links it to a garrison from which period?",
+          "options": [
+            "明鄭時期",
+            "荷蘭時期",
+            "日治時期"
+          ],
+          "options_en": [
+            "The Ming-Zheng (Koxinga) period",
+            "The Dutch period",
+            "The Japanese colonial period"
+          ],
+          "answer": 0,
+          "explain": "多數說法認為地名源自明鄭軍隊的駐營，條目另列兩種說法。",
+          "explain_en": "The most accepted account traces the name to a Ming-Zheng military garrison; two other explanations also exist.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E5%89%8D%E9%8E%AE%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-cianjhen-2",
+          "q": "依農業部說明，前鎮漁港是臺灣停泊漁船噸級最大、漁獲量最多的哪一類漁港？",
+          "q_en": "According to the Ministry of Agriculture, Cianjhen Fishing Harbor is Taiwan's harbor with the largest vessel tonnage and catch, of which type?",
+          "options": [
+            "沿岸漁港",
+            "遠洋漁港",
+            "觀光漁港"
+          ],
+          "options_en": [
+            "A coastal fishing port",
+            "A distant-water fishing port",
+            "A tourism-oriented fishing port"
+          ],
+          "answer": 1,
+          "explain": "農業部文章指前鎮漁港 1967 年建港，水域約 31 萬平方公尺，是臺灣停泊漁船噸級最大、漁獲量最多的遠洋漁港；這是文章主張，未附統計比較。",
+          "explain_en": "A Ministry of Agriculture article says the harbor was built in 1967 with about 312,500 square meters of water area and is Taiwan's distant-water port with the largest vessel tonnage and catch; the claim is the article's own, without statistics.",
+          "poi": null,
+          "sources": [
+            "https://www.moa.gov.tw/ws.php?id=2506556"
+          ]
+        },
+        {
+          "id": "q-cianjhen-3",
+          "q": "下列哪一個，是合併成前鎮區的舊地區之一？",
+          "q_en": "Which of the following is one of the old areas merged to form Cianjhen District?",
+          "options": [
+            "哈瑪星",
+            "三塊厝",
+            "草衙"
+          ],
+          "options_en": [
+            "Hamasen",
+            "Sankuaicuo",
+            "Caoya"
+          ],
+          "answer": 2,
+          "explain": "戰後由前鎮、草衙、佛公、籬仔內等六個地區合併成前鎮區；今日的草衙道商場即沿用舊地名。",
+          "explain_en": "After the war six areas, including Cianjhen, Caoya, Fogong and Liziwei, were merged into Cianjhen District; the Caoya outlet mall carries the old name.",
+          "poi": "kh-0058",
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E5%89%8D%E9%8E%AE%E5%8D%80"
+          ]
+        }
+      ]
+    },
+    "三民區": {
+      "name_en": "Sanmin",
+      "questions": [
+        {
+          "id": "q-sanmin-1",
+          "q": "三民區舊稱「三塊厝」，傳說源自明鄭時期哪三個姓氏家族來此搭屋開墾？",
+          "q_en": "Sanmin was once called Sankuaicuo, said to come from three families who built houses here in the Ming-Zheng era. Which surnames?",
+          "options": [
+            "陳、林、黃",
+            "王、蔡、鄭",
+            "李、張、劉"
+          ],
+          "options_en": [
+            "Chen, Lin and Huang",
+            "Wang, Cai and Zheng",
+            "Li, Zhang and Liu"
+          ],
+          "answer": 1,
+          "explain": "舊稱三塊厝，傳說由王、蔡、鄭三家來此搭屋開墾而得名。",
+          "explain_en": "The old name Sankuaicuo, 'three houses', is said to come from the Wang, Cai and Zheng families who settled and farmed here.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E4%B8%89%E6%B0%91%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-sanmin-2",
+          "q": "戰後將三塊厝改名為「三民區」，主要是為了紀念什麼？",
+          "q_en": "After the war Sankuaicuo was renamed Sanmin. What was the main purpose of the new name?",
+          "options": [
+            "紀念三位地方鄉賢",
+            "標示三條主要河川",
+            "建設三民主義模範區"
+          ],
+          "options_en": [
+            "Honoring three local worthies",
+            "Marking three main rivers",
+            "Building a model district of the Three Principles of the People"
+          ],
+          "answer": 2,
+          "explain": "政府取「建設三民主義模範區」之意，將舊稱三塊厝改為三民區。",
+          "explain_en": "The government renamed it Sanmin in the sense of building a model district of the Three Principles of the People.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E4%B8%89%E6%B0%91%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-sanmin-3",
+          "q": "位於三民區九如一路的國立科學工藝博物館，是臺灣第一座哪一類博物館？",
+          "q_en": "The National Science and Technology Museum on Jiuru 1st Road is Taiwan's first museum of what kind?",
+          "options": [
+            "應用科學博物館",
+            "自然史博物館",
+            "海洋生物博物館"
+          ],
+          "options_en": [
+            "Applied science",
+            "Natural history",
+            "Marine biology"
+          ],
+          "answer": 0,
+          "explain": "科工館 1997 年開館，是臺灣第一座應用科學博物館，分北館與南館。",
+          "explain_en": "Opened in 1997, it is Taiwan's first applied-science museum, with a north hall and a south hall.",
+          "poi": "kh-0056",
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E5%9C%8B%E7%AB%8B%E7%A7%91%E5%AD%B8%E5%B7%A5%E8%97%9D%E5%8D%9A%E7%89%A9%E9%A4%A8"
+          ]
+        }
+      ]
+    },
+    "小港區": {
+      "name_en": "Siaogang",
+      "questions": [
+        {
+          "id": "q-siaogang-1",
+          "q": "小港舊名「港仔墘」，閩南語「墘」是什麼意思？",
+          "q_en": "Siaogang was once called Kangakinn. What does 'kinn' mean in Taiwanese Hokkien?",
+          "options": [
+            "沙洲",
+            "橋梁",
+            "邊緣"
+          ],
+          "options_en": [
+            "Sandbar",
+            "Bridge",
+            "Edge or rim"
+          ],
+          "answer": 2,
+          "explain": "港仔墘指位於鳳山港（高雄潟湖）南岸邊緣的聚落；1920 年改稱小港庄。",
+          "explain_en": "Kangakinn referred to a settlement at the southern edge of the Fengshan harbor lagoon; it became Siaogang Village in 1920.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E5%B0%8F%E6%B8%AF%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-siaogang-2",
+          "q": "高雄國際機場位於小港區，它的 IATA 機場代碼是什麼？",
+          "q_en": "Kaohsiung International Airport is in Siaogang. What is its IATA code?",
+          "options": [
+            "KHH",
+            "KSH",
+            "KHG"
+          ],
+          "options_en": [
+            "KHH",
+            "KSH",
+            "KHG"
+          ],
+          "answer": 0,
+          "explain": "代碼為 KHH，民航機場於 1965 年啟用，捷運紅線設有高雄國際機場站。",
+          "explain_en": "Its code is KHH; the civil airport opened in 1965 and the Red Line has an airport station.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E9%AB%98%E9%9B%84%E5%9C%8B%E9%9A%9B%E6%A9%9F%E5%A0%B4"
+          ]
+        },
+        {
+          "id": "q-siaogang-3",
+          "q": "小港原屬高雄縣，哪一年隨高雄市升格為直轄市而併入市區？",
+          "q_en": "Siaogang used to belong to Kaohsiung County. In which year was it merged into the city when Kaohsiung became a special municipality?",
+          "options": [
+            "1946 年",
+            "1979 年",
+            "2010 年"
+          ],
+          "options_en": [
+            "1946",
+            "1979",
+            "2010"
+          ],
+          "answer": 1,
+          "explain": "1979 年高雄市升格直轄市，小港鄉併入成為市轄區；2010 年則是高雄縣市合併。",
+          "explain_en": "In 1979 Kaohsiung became a special municipality and Siaogang Township joined it as a district; the county-city merger came later, in 2010.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E5%B0%8F%E6%B8%AF%E5%8D%80"
+          ]
+        }
+      ]
+    },
+    "左營區": {
+      "name_en": "Zuoying",
+      "questions": [
+        {
+          "id": "q-zuoying-1",
+          "q": "遊客參觀蓮池潭龍虎塔，傳統上從哪裡進、哪裡出？",
+          "q_en": "Visitors to the Dragon and Tiger Pagodas at Lotus Pond traditionally enter and leave through which mouths?",
+          "options": [
+            "龍口進、虎口出",
+            "虎口進、龍口出",
+            "正門進、後門出"
+          ],
+          "options_en": [
+            "In through the dragon's mouth, out through the tiger's mouth",
+            "In through the tiger's mouth, out through the dragon's mouth",
+            "In by the front gate, out by the back gate"
+          ],
+          "answer": 0,
+          "explain": "龍虎塔建於 1974 年，遊客由龍口進入、虎口走出，取吉祥之意，塔以九曲橋與岸邊相連。",
+          "explain_en": "Built in 1974, the pagodas are entered through the dragon's mouth and exited through the tiger's mouth for good fortune, and a zigzag bridge links them to the shore.",
+          "poi": "kh-0102",
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E8%93%AE%E6%B1%A0%E6%BD%AD"
+          ]
+        },
+        {
+          "id": "q-zuoying-2",
+          "q": "左營軍港是中華民國哪一個軍種最大的基地？",
+          "q_en": "Zuoying Naval Harbor is the largest base of which branch of the Republic of China armed forces?",
+          "options": [
+            "空軍",
+            "海軍",
+            "陸軍"
+          ],
+          "options_en": [
+            "The Air Force",
+            "The Navy",
+            "The Army"
+          ],
+          "answer": 1,
+          "explain": "左營西部的軍港是海軍與海軍陸戰隊最大、最重要的基地。",
+          "explain_en": "The harbor in western Zuoying is the largest and most important base of the Navy and the Marine Corps.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E5%B7%A6%E7%87%9F%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-zuoying-3",
+          "q": "蓮池潭春秋閣是為了紀念哪一位被稱為武聖的人物而建？",
+          "q_en": "Chunqiu Pavilion at Lotus Pond was built to honor which figure known as the Martial Saint?",
+          "options": [
+            "岳飛",
+            "鄭成功",
+            "關公（關羽）"
+          ],
+          "options_en": [
+            "Yue Fei",
+            "Koxinga",
+            "Guan Yu"
+          ],
+          "answer": 2,
+          "explain": "春秋閣又稱春秋御閣，為紀念武聖關公而建，閣前有騎龍觀音像。",
+          "explain_en": "Chunqiu Pavilion honors Guan Yu, the Martial Saint, and a Guanyin statue riding a dragon stands in front of it.",
+          "poi": "kh-0103",
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E8%93%AE%E6%B1%A0%E6%BD%AD"
+          ]
+        }
+      ]
+    },
+    "鳳山區": {
+      "name_en": "Fongshan",
+      "questions": [
+        {
+          "id": "q-fongshan-1",
+          "q": "1788 年清廷在此興建鳳山新城之前，這一帶古名叫什麼？",
+          "q_en": "Before the Qing built the new Fengshan city here in 1788, what was the area's old name?",
+          "options": [
+            "阿公店",
+            "埤頭",
+            "蕃薯藔"
+          ],
+          "options_en": [
+            "Agongdian",
+            "Pitou",
+            "Fanshuliao"
+          ],
+          "answer": 1,
+          "explain": "古名埤頭，得名於已消失的柴頭埤；林爽文事件後舊城受損，清廷於 1788 年在此建新城。",
+          "explain_en": "The old name was Pitou, from a vanished pond; after the Lin Shuangwen uprising damaged the old county city, the Qing built a new one here in 1788.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E9%B3%B3%E5%B1%B1%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-fongshan-2",
+          "q": "衛武營國家藝術文化中心的曲面屋頂，設計靈感來自什麼？",
+          "q_en": "What inspired the curved roof of the Weiwuying National Kaohsiung Center for the Arts?",
+          "options": [
+            "海浪與貝殼",
+            "鳳凰花",
+            "衛武營的老榕樹群"
+          ],
+          "options_en": [
+            "Ocean waves and shells",
+            "Flame tree blossoms",
+            "The old banyan trees of Weiwuying"
+          ],
+          "answer": 2,
+          "explain": "主體由荷蘭 Mecanoo 事務所的 Francine Houben 設計，屋頂由 4,500 片鋁板組成，2018 年開幕。",
+          "explain_en": "Designed by Francine Houben of the Dutch firm Mecanoo, the roof is made of 4,500 aluminum panels; the center opened in 2018.",
+          "poi": "kh-0105",
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E8%A1%9B%E6%AD%A6%E7%87%9F%E5%9C%8B%E5%AE%B6%E8%97%9D%E8%A1%93%E6%96%87%E5%8C%96%E4%B8%AD%E5%BF%83"
+          ]
+        },
+        {
+          "id": "q-fongshan-3",
+          "q": "鳳山縣名取自鳳山丘陵，這座丘陵位在哪幾個區之間？",
+          "q_en": "Fengshan County was named after the Fengshan Hills. Which districts do the hills lie among?",
+          "options": [
+            "小港、林園、大寮",
+            "旗山、美濃、杉林",
+            "左營、楠梓、鼓山"
+          ],
+          "options_en": [
+            "Siaogang, Linyuan and Daliao",
+            "Cishan, Meinong and Shanlin",
+            "Zuoying, Nanzih and Gushan"
+          ],
+          "answer": 0,
+          "explain": "鳳山丘陵位於小港、林園、大寮之間，並不在今日鳳山區境內。",
+          "explain_en": "The Fengshan Hills lie among Siaogang, Linyuan and Daliao, not within today's Fongshan District.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E9%B3%B3%E5%B1%B1%E5%8D%80"
+          ]
+        }
+      ]
+    },
+    "鳥松區": {
+      "name_en": "Niaosong",
+      "questions": [
+        {
+          "id": "q-niaosong-1",
+          "q": "鳥松舊稱「鳥松腳」，名稱源自什麼？",
+          "q_en": "Niaosong was once called Niaosong-jiao. What does the name come from?",
+          "options": [
+            "一座鳥類棲息的山丘",
+            "一條盛產松木的溪流",
+            "一棵枝葉茂密、供旅人歇息的老鳥松樹"
+          ],
+          "options_en": [
+            "A hill where birds gathered",
+            "A stream rich in pine wood",
+            "A large leafy old tree where travelers rested"
+          ],
+          "answer": 2,
+          "explain": "鳥松國小附近曾有一棵大而茂密的老鳥松樹，是旅人歇腳處，地名因此而來。",
+          "explain_en": "A big leafy tree near today's Niaosong Elementary School served as a rest stop for travelers and gave the place its name.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E9%B3%A5%E6%9D%BE%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-niaosong-2",
+          "q": "澄清湖舊稱什麼湖，原本是灌溉用的埤塘？",
+          "q_en": "What was Chengcing Lake formerly called, when it was an irrigation pond?",
+          "options": [
+            "大埤湖",
+            "蓮花湖",
+            "月眉湖"
+          ],
+          "options_en": [
+            "Dapi Lake",
+            "Lotus Lake",
+            "Yuemei Lake"
+          ],
+          "answer": 0,
+          "explain": "原名大埤，是曹公圳灌溉系統的一環；1963 年改名澄清湖。",
+          "explain_en": "Originally Dapi, it was part of the Cao Gong Canal irrigation system and was renamed Chengcing Lake in 1963.",
+          "poi": "kh-0107",
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E6%BE%84%E6%B8%85%E6%B9%96"
+          ]
+        },
+        {
+          "id": "q-niaosong-3",
+          "q": "依維基百科，澄清湖約 103 公頃，是高雄市第一大湖，同時也擔任哪一種角色？",
+          "q_en": "According to Wikipedia, Chengcing Lake covers about 103 hectares and is Kaohsiung's largest lake. What other role does it play?",
+          "options": [
+            "火力發電的冷卻池",
+            "供水的主要蓄水池",
+            "軍艦停泊水域"
+          ],
+          "options_en": [
+            "A cooling pool for a power plant",
+            "A main reservoir supplying the city",
+            "An anchorage for warships"
+          ],
+          "answer": 1,
+          "explain": "依維基百科，澄清湖表面積 103 公頃，是高雄市第一大湖，也是高雄市區供水的主要蓄水池之一，湖畔有九曲橋與中興塔等景點。",
+          "explain_en": "Per Wikipedia, the lake has a surface area of 103 hectares, is Kaohsiung's largest lake, and is one of the main reservoirs supplying the city; the shore has sights such as the Nine-Curve Bridge and Zhongxing Tower.",
+          "poi": "kh-0107",
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E6%BE%84%E6%B8%85%E6%B9%96"
+          ]
+        }
+      ]
+    },
+    "大樹區": {
+      "name_en": "Dashu",
+      "questions": [
+        {
+          "id": "q-dashu-1",
+          "q": "佛陀紀念館本館前的「八塔」，象徵佛教的什麼？",
+          "q_en": "The eight pagodas in front of the Fo Guang Shan Buddha Memorial Center symbolize what in Buddhism?",
+          "options": [
+            "八正道",
+            "八大地獄",
+            "八仙過海"
+          ],
+          "options_en": [
+            "The Noble Eightfold Path",
+            "The eight hells",
+            "The Eight Immortals"
+          ],
+          "answer": 0,
+          "explain": "八塔各高 37 公尺，象徵八正道；紀念館於 2011 年 12 月落成，佛光大佛是亞洲最大的銅鑄坐佛。",
+          "explain_en": "Each pagoda is 37 meters tall; the center opened in December 2011, and its Buddha is the largest bronze seated Buddha in Asia.",
+          "poi": "kh-0108",
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E4%BD%9B%E5%85%89%E5%B1%B1%E4%BD%9B%E9%99%80%E7%B4%80%E5%BF%B5%E9%A4%A8"
+          ]
+        },
+        {
+          "id": "q-dashu-2",
+          "q": "大樹區以哪一種水果的「玉荷包」品種聞名？",
+          "q_en": "Dashu is known for the 'Yuhebao' variety of which fruit?",
+          "options": [
+            "芒果",
+            "荔枝",
+            "蓮霧"
+          ],
+          "options_en": [
+            "Mango",
+            "Lychee",
+            "Wax apple"
+          ],
+          "answer": 1,
+          "explain": "大樹以荔枝著名，玉荷包是代表品種。",
+          "explain_en": "Dashu is famous for lychee, and Yuhebao is its signature variety.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E5%A4%A7%E6%A8%B9%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-dashu-3",
+          "q": "大樹的高屏舊鐵橋（下淡水溪鐵橋）於哪一年完工？",
+          "q_en": "In which year was the old Gaoping railway bridge (Xiadanshuixi Bridge) at Dashu completed?",
+          "options": [
+            "1945 年",
+            "1972 年",
+            "1913 年"
+          ],
+          "options_en": [
+            "1945",
+            "1972",
+            "1913"
+          ],
+          "answer": 2,
+          "explain": "鐵橋 1913 年底完工，全長 1,526 公尺，1992 年除役，後改為空中步道。",
+          "explain_en": "The bridge was completed at the end of 1913, is 1,526 meters long, was retired in 1992 and was later turned into a sky walkway.",
+          "poi": "kh-0109",
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E9%AB%98%E5%B1%8F%E8%88%8A%E9%90%B5%E6%A9%8B"
+          ]
+        }
+      ]
+    },
+    "旗山區": {
+      "name_en": "Cishan",
+      "questions": [
+        {
+          "id": "q-cishan-1",
+          "q": "旗山舊名「蕃薯藔」，一說與路旁販售什麼的茅寮有關？",
+          "q_en": "Cishan was formerly Fanshuliao. One account links the name to roadside huts selling what?",
+          "options": [
+            "米糕",
+            "地瓜糊（蕃薯糊）",
+            "豆花"
+          ],
+          "options_en": [
+            "Sticky rice cake",
+            "Sweet potato paste",
+            "Tofu pudding"
+          ],
+          "answer": 1,
+          "explain": "「蕃薯藔」據傳與早期路旁販售蕃薯糊的茅寮有關；日治時期改名旗山。",
+          "explain_en": "The name Fanshuliao is said to come from early roadside huts selling sweet potato paste; it was changed to Cishan under Japanese rule.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E6%97%97%E5%B1%B1%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-cishan-2",
+          "q": "旗山因栽培興盛而有哪一個美譽？",
+          "q_en": "Thanks to its thriving cultivation, Cishan is known by what nickname?",
+          "options": [
+            "鳳梨王國",
+            "蓮霧之鄉",
+            "香蕉王國"
+          ],
+          "options_en": [
+            "Pineapple Kingdom",
+            "Home of the wax apple",
+            "Banana Kingdom"
+          ],
+          "answer": 2,
+          "explain": "旗山種蕉約始於 1925 年前後，因產業興盛而被稱為香蕉王國。",
+          "explain_en": "Banana growing began around 1925 and boomed, earning Cishan the title Banana Kingdom.",
+          "poi": "kh-0148",
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E6%97%97%E5%B1%B1%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-cishan-3",
+          "q": "2016 年重新開放的旗山車站，現在以什麼名稱對外？",
+          "q_en": "The Cishan Station building reopened in 2016. Under what name is it open to visitors today?",
+          "options": [
+            "糖鐵故事館",
+            "火車博物館",
+            "客家文物館"
+          ],
+          "options_en": [
+            "Sugar Railway Story House",
+            "Railway Museum",
+            "Hakka Artifacts Hall"
+          ],
+          "answer": 0,
+          "explain": "車站建於 1913 至 1915 年間，原為糖鐵旗尾線車站，2016 年起改稱糖鐵故事館。",
+          "explain_en": "Built around 1913 to 1915 as a station on the sugar railway's Qiwei line, it has been called the Sugar Railway Story House since 2016.",
+          "poi": "kh-0409",
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E6%97%97%E5%B1%B1%E8%BB%8A%E7%AB%99"
+          ]
+        }
+      ]
+    },
+    "美濃區": {
+      "name_en": "Meinong",
+      "questions": [
+        {
+          "id": "q-meinong-1",
+          "q": "美濃以哪一項傳統手工藝品聞名？",
+          "q_en": "Meinong is famous for which traditional handicraft?",
+          "options": [
+            "蘆葦草帽",
+            "琉璃珠",
+            "油紙傘"
+          ],
+          "options_en": [
+            "Reed straw hats",
+            "Glass beads",
+            "Oil-paper umbrellas"
+          ],
+          "answer": 2,
+          "explain": "美濃以粄條、油紙傘、菸葉聞名，廣進勝是當地油紙傘老店。",
+          "explain_en": "Meinong is known for flat rice noodles, oil-paper umbrellas and tobacco; Guang Jin Sheng is a well-known umbrella workshop there.",
+          "poi": "kh-0113",
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E7%BE%8E%E6%BF%83%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-meinong-2",
+          "q": "美濃原名為何，1920 年才改為現名？",
+          "q_en": "What was Meinong originally called, before being renamed in 1920?",
+          "options": [
+            "瀰濃",
+            "彌農",
+            "美農"
+          ],
+          "options_en": [
+            "Minong (the older spelling with a water radical)",
+            "Minong (a farming-themed spelling)",
+            "Meinung"
+          ],
+          "answer": 0,
+          "explain": "清乾隆年間林桂山、林豐山兄弟率人開墾，名為瀰濃庄；1920 年日本人改為音近的「美濃」。",
+          "explain_en": "Brothers Lin Guishan and Lin Fengshan led settlers here in the Qianlong era and named it Minong; in 1920 it was rewritten with a similar-sounding name.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E7%BE%8E%E6%BF%83%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-meinong-3",
+          "q": "美濃屬於客家「六堆」中的哪一堆？",
+          "q_en": "Meinong belongs to which of the Hakka 'Six Divisions' (Liudui)?",
+          "options": [
+            "前堆",
+            "右堆",
+            "先鋒堆"
+          ],
+          "options_en": [
+            "The Front Division",
+            "The Right Division",
+            "The Vanguard Division"
+          ],
+          "answer": 1,
+          "explain": "美濃屬六堆的右堆地區，居民以客家人占多數。",
+          "explain_en": "Meinong lies in the Right Division of the Liudui, and Hakka people make up the majority of residents.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E7%BE%8E%E6%BF%83%E5%8D%80"
+          ]
+        }
+      ]
+    },
+    "橋頭區": {
+      "name_en": "Ciaotou",
+      "questions": [
+        {
+          "id": "q-ciaotou-1",
+          "q": "橋頭糖廠在 1902 年開始製糖，它在臺灣的地位是什麼？",
+          "q_en": "Ciaotou Sugar Refinery began producing sugar in 1902. What is its place in Taiwan's history?",
+          "options": [
+            "第一座新式機械化糖廠",
+            "最後一座傳統糖廍",
+            "第一座製鹽工廠"
+          ],
+          "options_en": [
+            "The first modern mechanized sugar mill",
+            "The last traditional sugar press",
+            "The first salt works"
+          ],
+          "answer": 0,
+          "explain": "1901 年動工、1902 年開始製糖，是臺灣第一座新式製糖工廠，1999 年停止製糖。",
+          "explain_en": "Built from 1901 and producing from 1902, it was Taiwan's first modern sugar mill; sugar making stopped in 1999.",
+          "poi": "kh-0115",
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E6%A9%8B%E9%A0%AD%E7%B3%96%E5%BB%A0"
+          ]
+        },
+        {
+          "id": "q-ciaotou-2",
+          "q": "橋頭舊名「小店仔」，後來改稱「橋仔頭」的原因是什麼？",
+          "q_en": "Ciaotou was once called Xiaodianzi. Why did it later become Qiaozaitou?",
+          "options": [
+            "設置了鐵路車站",
+            "仕隆圳上建了允龜橋",
+            "縣衙遷到此地"
+          ],
+          "options_en": [
+            "A railway station was built",
+            "A bridge, Yungui Bridge, was built over the Shilong canal",
+            "The county office moved here"
+          ],
+          "answer": 1,
+          "explain": "清朝開鑿仕隆圳、圳上建造允龜橋後，人們才改稱「橋仔頭」。",
+          "explain_en": "After the Shilong canal was dug in the Qing period and Yungui Bridge was built over it, the place came to be called Qiaozaitou.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E6%A9%8B%E9%A0%AD%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-ciaotou-3",
+          "q": "橋頭林家墓園旁的下馬碑，相傳要求經過的官員怎麼做？",
+          "q_en": "At the Lin family cemetery in Ciaotou stands a dismount stele. According to tradition, what were passing officials to do?",
+          "options": [
+            "一律脫帽鞠躬",
+            "鳴鑼開道",
+            "文官下轎、武官下馬"
+          ],
+          "options_en": [
+            "All remove their hats and bow",
+            "Sound a gong to clear the way",
+            "Civil officials leave their sedan chairs and military officials dismount"
+          ],
+          "answer": 2,
+          "explain": "相傳清雍正皇帝為表彰林萃崗之母洪氏教子有方而立碑，文官須下轎、武官須下馬。",
+          "explain_en": "Tradition says the Yongzheng Emperor set up the stele to honor Madam Hong, mother of Lin Cuigang; civil officials had to leave their sedans and military officials dismount.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E6%A9%8B%E9%A0%AD%E5%8D%80"
+          ]
+        }
+      ]
+    },
+    "田寮區": {
+      "name_en": "Tianliao",
+      "questions": [
+        {
+          "id": "q-tianliao-1",
+          "q": "田寮月世界以哪一種特殊地形聞名？",
+          "q_en": "Tianliao's Moon World is known for what kind of landscape?",
+          "options": [
+            "石灰岩洞穴",
+            "泥岩惡地地形",
+            "火山噴發口"
+          ],
+          "options_en": [
+            "Limestone caves",
+            "Mudstone badlands",
+            "Volcanic craters"
+          ],
+          "answer": 1,
+          "explain": "月世界是寸草不生的惡地地形，區內另有泥火山群。",
+          "explain_en": "Moon World is a barren badlands landscape, and the district also has mud volcano groups.",
+          "poi": "kh-0117",
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E7%94%B0%E5%AF%AE%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-tianliao-2",
+          "q": "田寮地名的由來是什麼？",
+          "q_en": "How did Tianliao get its name?",
+          "options": [
+            "當地盛產田螺與蘆葦",
+            "古時設有稅田官署",
+            "屯墾居民在田間搭寮舍居住"
+          ],
+          "options_en": [
+            "The area was rich in field snails and reeds",
+            "A tax-field office once stood here",
+            "Settlers built huts in the fields"
+          ],
+          "answer": 2,
+          "explain": "明鄭時期此地是援剿右鎮的屯墾地，居民在田間搭寮舍休息居住，因而得名「田寮」。",
+          "explain_en": "In the Ming-Zheng era this was a farming garrison, and settlers built simple huts in the fields, hence the name Tianliao.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E7%94%B0%E5%AF%AE%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-tianliao-3",
+          "q": "田寮區北邊與臺南市的哪兩個區相鄰？",
+          "q_en": "Which two Tainan districts border Tianliao to the north?",
+          "options": [
+            "龍崎區與關廟區",
+            "白河區與東山區",
+            "安平區與永康區"
+          ],
+          "options_en": [
+            "Longqi and Guanmiao",
+            "Baihe and Dongshan",
+            "Anping and Yongkang"
+          ],
+          "answer": 0,
+          "explain": "田寮位於高雄西北部，北邊接臺南市龍崎區與關廟區，南邊接燕巢區。",
+          "explain_en": "Tianliao lies in northwest Kaohsiung, bordering Tainan's Longqi and Guanmiao to the north and Yanchao to the south.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E7%94%B0%E5%AF%AE%E5%8D%80"
+          ]
+        }
+      ]
+    },
+    "燕巢區": {
+      "name_en": "Yanchao",
+      "questions": [
+        {
+          "id": "q-yanchao-1",
+          "q": "燕巢區舊稱「援剿」，名稱來自哪個時期的軍事編制？",
+          "q_en": "Yanchao was formerly called Yuanjiao. The name came from military units of which period?",
+          "options": [
+            "清代的綠營水師",
+            "日治時期的守備隊",
+            "明鄭時期的援剿中鎮與援剿右鎮"
+          ],
+          "options_en": [
+            "Qing dynasty Green Standard naval units",
+            "Japanese-era guard units",
+            "The Ming-Zheng era Yuanjiao Middle and Right garrisons"
+          ],
+          "answer": 2,
+          "explain": "舊稱援剿，1920 年地方改制時改為發音相近的「燕巢」。",
+          "explain_en": "It was called Yuanjiao and, in the 1920 reorganization, was renamed Yanchao, a similar-sounding name.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E7%87%95%E5%B7%A2%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-yanchao-2",
+          "q": "燕巢烏山頂泥火山自然保留區，在臺灣泥火山區中以哪一點居冠？",
+          "q_en": "In what respect does Wushanding Mud Volcano Nature Reserve in Yanchao stand out among Taiwan's mud volcano areas?",
+          "options": [
+            "噴泥口最密集、噴泥錐最發達",
+            "面積最大的湖泊型泥池",
+            "泥漿溫度最高的熱泥區"
+          ],
+          "options_en": [
+            "The densest mud vents and best-developed mud cones",
+            "The largest lake-type mud pool",
+            "The hottest mud zone"
+          ],
+          "answer": 0,
+          "explain": "保留區面積約 3.88 公頃，錐狀泥火山體壯觀且活動性高，1992 年劃定為自然保留區。",
+          "explain_en": "The reserve covers about 3.88 hectares; its cone-shaped mud volcanoes are spectacular and active, and it was designated a nature reserve in 1992.",
+          "poi": "kh-0314",
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E7%83%8F%E5%B1%B1%E9%A0%82%E6%B3%A5%E7%81%AB%E5%B1%B1%E8%87%AA%E7%84%B6%E4%BF%9D%E7%95%99%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-yanchao-3",
+          "q": "燕巢區的地勢大致如何？",
+          "q_en": "What is Yanchao's terrain like overall?",
+          "options": [
+            "西高東低，以平原為主",
+            "東高西低，丘陵約占八成",
+            "全區平坦的沖積平原"
+          ],
+          "options_en": [
+            "High in the west, mostly plains",
+            "High in the east and low in the west, about 80 percent hills",
+            "A uniformly flat alluvial plain"
+          ],
+          "answer": 1,
+          "explain": "全區東高西低，丘陵約占八成，最高峰烏山海拔約 210 公尺。",
+          "explain_en": "The terrain rises toward the east; hills cover about 80 percent of the area and the highest peak, Wushan, is about 210 meters.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E7%87%95%E5%B7%A2%E5%8D%80"
+          ]
+        }
+      ]
+    },
+    "彌陀區": {
+      "name_en": "Mituo",
+      "questions": [
+        {
+          "id": "q-mituo-1",
+          "q": "彌陀區名稱在後來轉為音近的哪一位佛教人物之名？",
+          "q_en": "The name Mituo later shifted to sound like which Buddhist figure?",
+          "options": [
+            "阿彌陀佛",
+            "彌勒佛",
+            "藥師佛"
+          ],
+          "options_en": [
+            "Amitabha",
+            "Maitreya",
+            "Medicine Buddha"
+          ],
+          "answer": 0,
+          "explain": "舊名有彌羅港、微羅港等寫法，一說源自馬卡道語意為竹子，後來音近轉成佛教西方教主彌陀。",
+          "explain_en": "Earlier forms included Miluo Port; one view derives it from a Makatao word for bamboo, which later shifted toward the name of Amitabha, the Buddha of the Western Pure Land.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E5%BD%8C%E9%99%80%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-mituo-2",
+          "q": "彌陀區東南部的漯底山屬於哪一種地形？",
+          "q_en": "What kind of landform is Luodi Hill in southeastern Mituo?",
+          "options": [
+            "珊瑚礁",
+            "泥火山",
+            "溶蝕洞穴"
+          ],
+          "options_en": [
+            "A coral reef",
+            "A mud volcano",
+            "A karst cave"
+          ],
+          "answer": 1,
+          "explain": "區內大多是平原，東南部的漯底山屬泥火山地形。",
+          "explain_en": "Most of the district is plain, but Luodi Hill in the southeast is a mud volcano landform.",
+          "poi": "kh-0288",
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E5%BD%8C%E9%99%80%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-mituo-3",
+          "q": "彌壽宮被視為彌陀莊的境主廟，主祀哪一位神明？",
+          "q_en": "Mishou Temple is regarded as the guardian temple of Mituo. Which deity does it enshrine?",
+          "options": [
+            "王爺",
+            "土地公",
+            "天上聖母（媽祖）"
+          ],
+          "options_en": [
+            "A Wangye plague deity",
+            "The Earth God",
+            "Mazu (Heavenly Empress)"
+          ],
+          "answer": 2,
+          "explain": "彌壽宮位於彌壽里，主祀天上聖母，碑文記載建於清咸豐年間。",
+          "explain_en": "Mishou Temple in Mishou Village enshrines Mazu, and its inscription records construction in the Xianfeng era of the Qing.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E5%BD%8C%E9%99%80%E5%8D%80"
+          ]
+        }
+      ]
+    },
+    "梓官區": {
+      "name_en": "Zihguan",
+      "questions": [
+        {
+          "id": "q-zihguan-1",
+          "q": "梓官地名的一種說法，與當地哪一行業的師傅被尊稱為「官」有關？",
+          "q_en": "One explanation of the name Zihguan relates to craftsmen of which trade being respectfully called 'guan'. Which trade?",
+          "options": [
+            "製鹽",
+            "造船與木匠",
+            "織網"
+          ],
+          "options_en": [
+            "Salt making",
+            "Boatbuilding and carpentry",
+            "Net weaving"
+          ],
+          "answer": 1,
+          "explain": "「梓」指木匠，當地造船業發達，人們尊稱造船師傅與木匠為「官」；另一說與漳州富商王梓有關。",
+          "explain_en": "'Zi' refers to carpenters; with boatbuilding thriving locally, shipwrights and carpenters were honored as 'guan'. Another account points to the merchant Wang Zi from Zhangzhou.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E6%A2%93%E5%AE%98%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-zihguan-2",
+          "q": "梓官區是原高雄縣各區中面積最小的，面積約多少平方公里？",
+          "q_en": "Zihguan is the smallest of the former Kaohsiung County districts. About how large is it?",
+          "options": [
+            "約 116 平方公里",
+            "約 1.2 平方公里",
+            "約 11.6 平方公里"
+          ],
+          "options_en": [
+            "About 116 square kilometers",
+            "About 1.2 square kilometers",
+            "About 11.6 square kilometers"
+          ],
+          "answer": 2,
+          "explain": "梓官總面積約 11.6 平方公里，轄 15 個里。",
+          "explain_en": "Zihguan covers about 11.6 square kilometers and has 15 villages.",
+          "poi": "kh-0120",
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E6%A2%93%E5%AE%98%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-zihguan-3",
+          "q": "梓官於 1951 年從哪一個鄉分出，設立梓官鄉？",
+          "q_en": "Zihguan Township was split off in 1951 from which township?",
+          "options": [
+            "彌陀鄉",
+            "岡山鎮",
+            "橋頭鄉"
+          ],
+          "options_en": [
+            "Mituo Township",
+            "Gangshan Township",
+            "Ciaotou Township"
+          ],
+          "answer": 0,
+          "explain": "1951 年 4 月 20 日由彌陀鄉劃出設鄉，2010 年縣市合併後改制為梓官區。",
+          "explain_en": "On 20 April 1951 it was separated from Mituo Township; it became Zihguan District after the 2010 merger.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E6%A2%93%E5%AE%98%E5%8D%80"
+          ]
+        }
+      ]
+    },
+    "內門區": {
+      "name_en": "Neimen",
+      "questions": [
+        {
+          "id": "q-neimen-1",
+          "q": "內門舊稱什麼？",
+          "q_en": "What was Neimen formerly called?",
+          "options": [
+            "三奶壇",
+            "阿公店",
+            "羅漢門"
+          ],
+          "options_en": [
+            "Sannaitan",
+            "Agongdian",
+            "Luohanmen"
+          ],
+          "answer": 2,
+          "explain": "舊稱羅漢門，1920 年地方改制時改名「內門」。",
+          "explain_en": "It was formerly Luohanmen and was renamed Neimen in the 1920 reorganization.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E5%85%A7%E9%96%80%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-neimen-2",
+          "q": "內門有許多居民從事辦桌廚師，因此被稱為什麼之鄉？",
+          "q_en": "Many Neimen residents work as banquet chefs. What is the district called as a result?",
+          "options": [
+            "總舖師之鄉",
+            "紅豆之鄉",
+            "紙傘之鄉"
+          ],
+          "options_en": [
+            "Home of master banquet chefs",
+            "Home of red beans",
+            "Home of paper umbrellas"
+          ],
+          "answer": 0,
+          "explain": "當地許多居民從事辦桌，被稱為「總舖師之鄉」。",
+          "explain_en": "Many locals cater outdoor banquets, so the district is called the home of master banquet chefs.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E5%85%A7%E9%96%80%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-neimen-3",
+          "q": "內門紫竹寺主祀哪一位神明？",
+          "q_en": "Which deity is the main god of Zizhu Temple in Neimen?",
+          "options": [
+            "媽祖",
+            "觀音佛祖",
+            "關聖帝君"
+          ],
+          "options_en": [
+            "Mazu",
+            "Guanyin",
+            "Guan Yu"
+          ],
+          "answer": 1,
+          "explain": "紫竹寺開山於清雍正 11 年（1733 年），被視為全臺觀音信仰的中心寺廟。",
+          "explain_en": "The temple was founded in 1733 and is regarded as a center of Guanyin worship in Taiwan.",
+          "poi": "kh-0121",
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E5%85%A7%E9%96%80%E7%B4%AB%E7%AB%B9%E5%AF%BA"
+          ]
+        }
+      ]
+    },
+    "茂林區": {
+      "name_en": "Maolin",
+      "questions": [
+        {
+          "id": "q-maolin-1",
+          "q": "茂林區的居民以臺灣哪一個原住民族為主？",
+          "q_en": "Which Indigenous people make up most of Maolin's residents?",
+          "options": [
+            "魯凱族",
+            "阿美族",
+            "達悟族"
+          ],
+          "options_en": [
+            "Rukai",
+            "Amis",
+            "Tao"
+          ],
+          "answer": 0,
+          "explain": "茂林、萬山、多納三個村落的居民大多是魯凱族，並同屬魯凱語群。",
+          "explain_en": "Residents of Maolin, Wanshan and Duona villages are mostly Rukai and speak related Rukai languages.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E8%8C%82%E6%9E%97%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-maolin-2",
+          "q": "茂林區萬山的哪一項遺跡，被內政部公告為古蹟？",
+          "q_en": "Which ancient remains in Wanshan, Maolin were declared a historic site by the Ministry of the Interior?",
+          "options": [
+            "石棺",
+            "岩雕",
+            "貝塚"
+          ],
+          "options_en": [
+            "Stone coffins",
+            "Rock carvings",
+            "Shell middens"
+          ],
+          "answer": 1,
+          "explain": "萬山岩雕群共有 4 處、14 塊岩石，1989 年其中三處公告為第三級古蹟。",
+          "explain_en": "The Wanshan carvings cover 4 sites and 14 rocks; three sites were designated third-grade monuments in 1989.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E8%8C%82%E6%9E%97%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-maolin-3",
+          "q": "茂林以哪一種蝴蝶的遷徙聞名？",
+          "q_en": "Maolin is known for the migration of which butterflies?",
+          "options": [
+            "黃裳鳳蝶",
+            "大白斑蝶",
+            "紫斑蝶"
+          ],
+          "options_en": [
+            "Golden birdwing butterflies",
+            "Paper kite butterflies",
+            "Purple crow butterflies"
+          ],
+          "answer": 2,
+          "explain": "茂林有著名的紫斑蝶遷徙，並設有茂林紫斑蝶生態公園。",
+          "explain_en": "Maolin has a well-known purple crow butterfly migration and a dedicated butterfly ecology park.",
+          "poi": "kh-0122",
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E8%8C%82%E6%9E%97%E5%8D%80",
+            "https://zh.wikipedia.org/zh-tw/%E8%8C%82%E6%9E%97%E5%9C%8B%E5%AE%B6%E9%A2%A8%E6%99%AF%E5%8D%80"
+          ]
+        }
+      ]
+    },
+    "六龜區": {
+      "name_en": "Liouguei",
+      "questions": [
+        {
+          "id": "q-liouguei-1",
+          "q": "流經六龜區的主要溪流是哪一條？",
+          "q_en": "Which main river flows through Liouguei?",
+          "options": [
+            "旗山溪",
+            "荖濃溪",
+            "二仁溪"
+          ],
+          "options_en": [
+            "Cishan River",
+            "Laonong River",
+            "Erren River"
+          ],
+          "answer": 1,
+          "explain": "荖濃溪流經六龜，溪上有六龜大橋；十八羅漢山也緊臨荖濃溪。",
+          "explain_en": "The Laonong River passes through Liouguei, spanned by Liouguei Bridge, and the Eighteen Arhats Mountain lies beside it.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E5%85%AD%E9%BE%9C%E5%8D%80",
+            "https://zh.wikipedia.org/zh-tw/%E5%8D%81%E5%85%AB%E7%BE%85%E6%BC%A2%E5%B1%B1"
+          ]
+        },
+        {
+          "id": "q-liouguei-2",
+          "q": "六龜十八羅漢山的奇特山形，主要由哪一種岩層受雨水沖刷而成？",
+          "q_en": "The odd peaks of the Eighteen Arhats Mountain in Liouguei were carved by rainwater from which type of rock?",
+          "options": [
+            "石灰岩",
+            "玄武岩",
+            "礫岩"
+          ],
+          "options_en": [
+            "Limestone",
+            "Basalt",
+            "Conglomerate"
+          ],
+          "answer": 2,
+          "explain": "山體是厚實的六龜礫岩，水往下侵蝕形成四十多座錐狀山峰，形似羅漢而得名。",
+          "explain_en": "The mountain is thick Liouguei conglomerate; downward erosion left more than forty cone-shaped peaks that resemble arhats, hence the name.",
+          "poi": "kh-0369",
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E5%8D%81%E5%85%AB%E7%BE%85%E6%BC%A2%E5%B1%B1"
+          ]
+        },
+        {
+          "id": "q-liouguei-3",
+          "q": "十八羅漢山又被稱為什麼？",
+          "q_en": "By what other name is the Eighteen Arhats Mountain known?",
+          "options": [
+            "六龜火炎山",
+            "六龜獅頭山",
+            "六龜大尖山"
+          ],
+          "options_en": [
+            "Liouguei Huoyan Mountain",
+            "Liouguei Lion's Head Mountain",
+            "Liouguei Dajian Mountain"
+          ],
+          "answer": 0,
+          "explain": "十八羅漢山又稱六龜火炎山；十八羅漢山自然保護區面積為 193.01 公頃，由林業及自然保育署公告劃設。",
+          "explain_en": "The Eighteen Arhats Mountain is also called Liouguei Huoyan Mountain; the nature reserve covers 193.01 hectares and was designated by the Forestry and Nature Conservation Agency.",
+          "poi": "kh-0369",
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E5%8D%81%E5%85%AB%E7%BE%85%E6%BC%A2%E5%B1%B1"
+          ]
+        }
+      ]
+    },
+    "甲仙區": {
+      "name_en": "Jiasian",
+      "questions": [
+        {
+          "id": "q-jiasian-1",
+          "q": "甲仙以哪一種冰品聞名？",
+          "q_en": "Which frozen treat is Jiasian famous for?",
+          "options": [
+            "愛玉冰",
+            "花生冰",
+            "芋仔冰"
+          ],
+          "options_en": [
+            "Aiyu jelly ice",
+            "Peanut ice",
+            "Taro ice"
+          ],
+          "answer": 2,
+          "explain": "甲仙以芋頭和竹筍聞名，芋仔冰是代表性特產。",
+          "explain_en": "Jiasian is known for taro and bamboo shoots, and taro ice is its signature treat.",
+          "poi": "kh-0152",
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E7%94%B2%E4%BB%99%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-jiasian-2",
+          "q": "2009 年 8 月重創小林村的是哪一個颱風？",
+          "q_en": "Which typhoon devastated Xiaolin Village in August 2009?",
+          "options": [
+            "莫拉克颱風",
+            "凡那比颱風",
+            "梅姬颱風"
+          ],
+          "options_en": [
+            "Typhoon Morakot",
+            "Typhoon Fanapi",
+            "Typhoon Megi"
+          ],
+          "answer": 0,
+          "explain": "莫拉克颱風引發獻肚山崩塌，小林村遭土石掩埋；今日設有小林村紀念公園，可靜心悼念。",
+          "explain_en": "Typhoon Morakot triggered the collapse of Xianduo Mountain and buried Xiaolin Village; a memorial park now offers a place for quiet remembrance.",
+          "poi": "kh-0124",
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E5%B0%8F%E6%9E%97%E6%9D%91"
+          ]
+        },
+        {
+          "id": "q-jiasian-3",
+          "q": "清乾隆年間遷入楠梓仙溪河谷、建立甲仙埔部落的是哪一個族群？",
+          "q_en": "Which people moved into the Nanzixian River valley in the Qianlong era and founded the settlement of Jiaxianpu?",
+          "options": [
+            "魯凱族",
+            "大武壠族",
+            "排灣族"
+          ],
+          "options_en": [
+            "The Rukai people",
+            "The Taivoan people",
+            "The Paiwan people"
+          ],
+          "answer": 1,
+          "explain": "大武壠族人從玉井盆地翻越阿里山山脈遷入，1744 年已有甲仙埔部落。",
+          "explain_en": "Taivoan people crossed the Alishan range from the Yujing basin, and a Jiaxianpu settlement existed by 1744.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E7%94%B2%E4%BB%99%E5%8D%80"
+          ]
+        }
+      ]
+    },
+    "楠梓區": {
+      "name_en": "Nanzih",
+      "questions": [
+        {
+          "id": "q-nanzih-1",
+          "q": "楠梓區舊稱什麼？",
+          "q_en": "What was Nanzih District formerly called?",
+          "options": [
+            "楠仔坑",
+            "後勁庄",
+            "右沖里"
+          ],
+          "options_en": [
+            "Namzaikeng",
+            "Houjin Village",
+            "Youchong Village"
+          ],
+          "answer": 0,
+          "explain": "舊稱楠仔坑，臺語「楠仔」指低地；說與楠木有關，被認為是望文生義。",
+          "explain_en": "The old name was Namzaikeng; in Taiwanese the first part means low ground, and the idea of a nanmu-tree origin is regarded as a misreading of the characters.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E6%A5%A0%E6%A2%93%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-nanzih-2",
+          "q": "高雄都會公園所在地，前身是什麼設施？",
+          "q_en": "What was the site of the Kaohsiung Metropolitan Park before it became a park?",
+          "options": [
+            "軍用機場",
+            "垃圾掩埋場",
+            "火力發電廠"
+          ],
+          "options_en": [
+            "A military airfield",
+            "A landfill",
+            "A thermal power plant"
+          ],
+          "answer": 1,
+          "explain": "公園前身是西菁埔垃圾掩埋場，改建後設有捷運都會公園站。",
+          "explain_en": "It was the Xijingpu landfill before conversion, and the MRT now has a Metropolitan Park station.",
+          "poi": "kh-0125",
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E6%A5%A0%E6%A2%93%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-nanzih-3",
+          "q": "1946 年與楠梓區合併成今日楠梓區的，是哪兩個舊區？",
+          "q_en": "In 1946 which two older districts were merged with Nanzih to form today's Nanzih District?",
+          "options": [
+            "左營區與鼓山區",
+            "三民區與前金區",
+            "右沖區與後勁區"
+          ],
+          "options_en": [
+            "Zuoying and Gushan",
+            "Sanmin and Cianjin",
+            "Youchong and Houjin"
+          ],
+          "answer": 2,
+          "explain": "1946 年高雄市減為十區，原右沖區、後勁區與楠梓區合併為今日楠梓區。",
+          "explain_en": "In 1946 Kaohsiung was reduced to ten districts, and the former Youchong, Houjin and Nanzih districts were merged into today's Nanzih.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E6%A5%A0%E6%A2%93%E5%8D%80"
+          ]
+        }
+      ]
+    },
+    "岡山區": {
+      "name_en": "Gangshan",
+      "questions": [
+        {
+          "id": "q-gangshan-1",
+          "q": "下列哪一項是「岡山三寶」之一？",
+          "q_en": "Which of the following is one of the 'Three Treasures of Gangshan'?",
+          "options": [
+            "烏魚子",
+            "豆瓣醬",
+            "鳳梨酥"
+          ],
+          "options_en": [
+            "Mullet roe",
+            "Broad bean paste",
+            "Pineapple cake"
+          ],
+          "answer": 1,
+          "explain": "岡山三寶指羊肉、蜂蜜與豆瓣醬，曝曬豆瓣醬的大醬缸也成為當地特色。",
+          "explain_en": "The Three Treasures are mutton, honey and broad bean paste, and the big sun-drying jars have become a local icon.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E5%B2%A1%E5%B1%B1%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-gangshan-2",
+          "q": "1920 年改名「岡山」之前，這裡較常稱作什麼？",
+          "q_en": "Before being renamed Gangshan in 1920, what was the town commonly called?",
+          "options": [
+            "蕃薯藔",
+            "援剿",
+            "阿公店"
+          ],
+          "options_en": [
+            "Fanshuliao",
+            "Yuanjiao",
+            "Agongdian"
+          ],
+          "answer": 2,
+          "explain": "最早的漢語地名是竿蓁林，後稱阿公店；1920 年以大小崗山為地標改名岡山。",
+          "explain_en": "The earliest Chinese name was Ganzhenlin, later Agongdian; in 1920 it took the name Gangshan after the nearby Big and Small Gang Hills.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E5%B2%A1%E5%B1%B1%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-gangshan-3",
+          "q": "岡山醒村的建築群原本是日本哪個單位的飛行員宿舍？",
+          "q_en": "Whose senior pilots were the Awake Village (Xingcun) buildings in Gangshan originally built to house?",
+          "options": [
+            "日本海軍航空隊",
+            "日本陸軍工兵隊",
+            "日本警察航空隊"
+          ],
+          "options_en": [
+            "The Japanese Naval Air Corps",
+            "Japanese army engineers",
+            "A Japanese police air unit"
+          ],
+          "answer": 0,
+          "explain": "日治時期是海軍航空隊高級飛行員宿舍，戰後作為空軍官校飛行教官宿舍，形成眷村。",
+          "explain_en": "It housed senior naval air corps pilots in the colonial period; after the war it served as flight instructors' quarters for the Air Force Academy and became a military dependents' village.",
+          "poi": "kh-0449",
+          "sources": [
+            "https://takao.kcg.gov.tw/article/3133"
+          ]
+        }
+      ]
+    },
+    "大社區": {
+      "name_en": "Dashe",
+      "questions": [
+        {
+          "id": "q-dashe-1",
+          "q": "大社的地名源自哪個族群的「放索社」？",
+          "q_en": "The name Dashe comes from the Fangsuo village of which Indigenous people?",
+          "options": [
+            "布農族",
+            "泰雅族",
+            "馬卡道族"
+          ],
+          "options_en": [
+            "The Bunun",
+            "The Atayal",
+            "The Makatao"
+          ],
+          "answer": 2,
+          "explain": "地名源自馬卡道族的放索社；明鄭時期該族群被漢人逐往今屏東林邊一帶。",
+          "explain_en": "The name comes from the Makatao village of Fangsuo; in the Ming-Zheng period the group was pushed toward today's Linbian in Pingtung.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E5%A4%A7%E7%A4%BE%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-dashe-2",
+          "q": "大社舊稱「三奶壇」，得名於供奉三奶夫人的哪一座古廟？",
+          "q_en": "Dashe was once called Sannaitan, named for an old temple to the Three Madams. Which temple?",
+          "options": [
+            "碧雲宮",
+            "慈濟宮",
+            "鳳儀書院"
+          ],
+          "options_en": [
+            "Biyun Temple",
+            "Cijigong",
+            "Fengyi Academy"
+          ],
+          "answer": 0,
+          "explain": "碧雲宮創建於清康熙 48 年，是全臺奉祀三奶夫人的八座廟宇中最古老的一座。",
+          "explain_en": "Biyun Temple was founded in 1709 and is the oldest of the eight temples in Taiwan dedicated to the Three Madams.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E5%A4%A7%E7%A4%BE%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-dashe-3",
+          "q": "清代鳳山八景中的「翠屏夕照」，指的是哪一帶的景色？",
+          "q_en": "The 'Evening Glow on the Green Screen', one of the Eight Views of Fengshan, refers to scenery around which place?",
+          "options": [
+            "澄清湖畔",
+            "觀音山翠屏岩一帶",
+            "蓮池潭畔"
+          ],
+          "options_en": [
+            "The shore of Chengcing Lake",
+            "Guanyin Mountain's Cuiping cliffs",
+            "The shore of Lotus Pond"
+          ],
+          "answer": 1,
+          "explain": "翠屏夕照指大社觀音山翠屏岩的黃昏景色，觀音山風景區是大社知名景點。",
+          "explain_en": "The view refers to dusk at the Cuiping cliffs on Guanyin Mountain in Dashe, now a well-known scenic area.",
+          "poi": "kh-0271",
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E5%A4%A7%E7%A4%BE%E5%8D%80"
+          ]
+        }
+      ]
+    },
+    "仁武區": {
+      "name_en": "Renwu",
+      "questions": [
+        {
+          "id": "q-renwu-1",
+          "q": "仁武地名與哪個時期的軍事屯墾有關？",
+          "q_en": "The name Renwu is tied to military farming settlements of which period?",
+          "options": [
+            "明鄭時期",
+            "荷蘭時期",
+            "日治時期"
+          ],
+          "options_en": [
+            "The Ming-Zheng period",
+            "The Dutch period",
+            "The Japanese colonial period"
+          ],
+          "answer": 0,
+          "explain": "明鄭時期在此招募屯墾，劃入「仁武鎮」管轄，地名由此而來。",
+          "explain_en": "In the Ming-Zheng era farming settlers were recruited here under the Renwu garrison, which gave the area its name.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E4%BB%81%E6%AD%A6%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-renwu-2",
+          "q": "仁武區北邊與哪一區相鄰？",
+          "q_en": "Which district lies directly north of Renwu?",
+          "options": [
+            "小港區",
+            "大社區",
+            "田寮區"
+          ],
+          "options_en": [
+            "Siaogang",
+            "Dashe",
+            "Tianliao"
+          ],
+          "answer": 1,
+          "explain": "仁武位於高雄西南部，北接大社區，南接鳥松區。",
+          "explain_en": "Renwu borders Dashe to the north and Niaosong to the south.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E4%BB%81%E6%AD%A6%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-renwu-3",
+          "q": "仁武區的地勢大致如何？",
+          "q_en": "What is Renwu's terrain like?",
+          "options": [
+            "全區皆為山地",
+            "全區皆為海岸沙丘",
+            "西部平坦多農地，東部較高多丘陵"
+          ],
+          "options_en": [
+            "Entirely mountainous",
+            "Entirely coastal dunes",
+            "Flat farmland in the west, higher hills in the east"
+          ],
+          "answer": 2,
+          "explain": "西部地勢平坦、多為農耕地帶，東部較高、多丘陵；境內有觀音湖與九番埤濕地公園。",
+          "explain_en": "The west is flat farmland and the east is higher and hilly; the district also has Guanyin Lake and Jiufanpi Wetland Park.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E4%BB%81%E6%AD%A6%E5%8D%80"
+          ]
+        }
+      ]
+    },
+    "大寮區": {
+      "name_en": "Daliao",
+      "questions": [
+        {
+          "id": "q-daliao-1",
+          "q": "大寮被視為臺灣哪一個複姓的發源地？",
+          "q_en": "Daliao is regarded as the birthplace of which double surname in Taiwan?",
+          "options": [
+            "歐陽",
+            "張簡",
+            "司馬"
+          ],
+          "options_en": [
+            "Ouyang",
+            "Zhangjian",
+            "Sima"
+          ],
+          "answer": 1,
+          "explain": "大寮是臺灣複姓「張簡」的發源地。",
+          "explain_en": "Daliao is considered the birthplace of the double surname Zhangjian in Taiwan.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E5%A4%A7%E5%AF%AE%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-daliao-2",
+          "q": "高雄市約九成的哪一種農產品出自大寮？",
+          "q_en": "About 90 percent of Kaohsiung's production of which crop comes from Daliao?",
+          "options": [
+            "蓮霧",
+            "芭樂",
+            "紅豆"
+          ],
+          "options_en": [
+            "Wax apples",
+            "Guavas",
+            "Red beans"
+          ],
+          "answer": 2,
+          "explain": "大寮生產高雄市約九成的紅豆。",
+          "explain_en": "Daliao supplies about 90 percent of the city's red beans.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E5%A4%A7%E5%AF%AE%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-daliao-3",
+          "q": "大寮區東邊隔著哪一條河與屏東縣相望？",
+          "q_en": "Across which river does Daliao face Pingtung County to the east?",
+          "options": [
+            "高屏溪",
+            "愛河",
+            "後勁溪"
+          ],
+          "options_en": [
+            "Gaoping River",
+            "Love River",
+            "Houjin River"
+          ],
+          "answer": 0,
+          "explain": "大寮東邊隔高屏溪與屏東縣相望，北鄰鳥松與大樹，南鄰林園。",
+          "explain_en": "Daliao faces Pingtung across the Gaoping River, with Niaosong and Dashu to the north and Linyuan to the south.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E5%A4%A7%E5%AF%AE%E5%8D%80"
+          ]
+        }
+      ]
+    },
+    "阿蓮區": {
+      "name_en": "Alian",
+      "questions": [
+        {
+          "id": "q-alian-1",
+          "q": "橫跨田寮、阿蓮與岡山的大崗山，最高點海拔多少公尺？",
+          "q_en": "Dagangshan stretches across Tianliao, Alian and Gangshan. How high is its highest point?",
+          "options": [
+            "112 公尺",
+            "712 公尺",
+            "312 公尺"
+          ],
+          "options_en": [
+            "112 meters",
+            "712 meters",
+            "312 meters"
+          ],
+          "answer": 2,
+          "explain": "大崗山長約 4.4 公里、寬約 2 公里，最高處海拔 312 公尺。",
+          "explain_en": "Dagangshan is about 4.4 kilometers long and 2 kilometers wide, with a highest elevation of 312 meters.",
+          "poi": "kh-0276",
+          "sources": [
+            "https://takao.kcg.gov.tw/article/3087"
+          ]
+        },
+        {
+          "id": "q-alian-2",
+          "q": "橫跨田寮、阿蓮與岡山的大崗山，岩石主要是什麼？",
+          "q_en": "Dagangshan stretches across Tianliao, Alian and Gangshan. What is it mainly made of?",
+          "options": [
+            "珊瑚礁石灰岩",
+            "火山熔岩",
+            "砂岩"
+          ],
+          "options_en": [
+            "Coral limestone",
+            "Volcanic lava",
+            "Sandstone"
+          ],
+          "answer": 0,
+          "explain": "大崗山由珊瑚礁石灰岩構成，盤龍峽谷一線天因岩層裂開而成，長約 247 公尺。",
+          "explain_en": "Dagangshan is built of coral limestone; the Panlong Gorge slot canyon formed as the rock split, and runs about 247 meters.",
+          "poi": "kh-0317",
+          "sources": [
+            "https://takao.kcg.gov.tw/article/3087"
+          ]
+        },
+        {
+          "id": "q-alian-3",
+          "q": "大崗山盤龍峽谷的名稱，來自岩壁上生長的什麼？",
+          "q_en": "The name of Panlong Gorge on Dagangshan comes from what growing on its rock walls?",
+          "options": [
+            "相思樹",
+            "盤龍藤",
+            "榕樹氣根"
+          ],
+          "options_en": [
+            "Acacia trees",
+            "Panlong vines",
+            "Banyan aerial roots"
+          ],
+          "answer": 1,
+          "explain": "盤龍峽谷長約 247 公尺，約 2001 年由大崗山人文協會發現，因岩壁上的盤龍藤而得名，終年涼爽。",
+          "explain_en": "Panlong Gorge is about 247 meters long, was found around 2001 by the Dagangshan Humanist Association, and is named for the vines on its walls; it stays cool all year.",
+          "poi": "kh-0317",
+          "sources": [
+            "https://takao.kcg.gov.tw/article/3087"
+          ]
+        }
+      ]
+    },
+    "路竹區": {
+      "name_en": "Lujhu",
+      "questions": [
+        {
+          "id": "q-lujhu-1",
+          "q": "路竹舊名為何，1920 年才改稱路竹？",
+          "q_en": "What was Lujhu called before being renamed in 1920?",
+          "options": [
+            "半路竹",
+            "竿蓁林",
+            "小店仔"
+          ],
+          "options_en": [
+            "Banluzhu",
+            "Ganzhenlin",
+            "Xiaodianzi"
+          ],
+          "answer": 0,
+          "explain": "舊名半路竹，一說因位於安平與鳳山之間的中途、竹木茂盛；1920 年改為路竹庄。",
+          "explain_en": "The old name Banluzhu is explained by one view as a bamboo-shaded halfway point between Anping and Fengshan; in 1920 it became Lujhu Village.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E8%B7%AF%E7%AB%B9%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-lujhu-2",
+          "q": "有學者主張「半路竹」源自荷蘭語 Bessuyden，這個詞的意思是什麼？",
+          "q_en": "One scholar proposes that Banluzhu derives from the Dutch word Bessuyden. What does it mean?",
+          "options": [
+            "竹林",
+            "南方",
+            "半途"
+          ],
+          "options_en": [
+            "Bamboo grove",
+            "South",
+            "Halfway"
+          ],
+          "answer": 1,
+          "explain": "學者施雅軒認為這個詞指赤崁耕地清水溪以南的田地，與竹子無關。",
+          "explain_en": "Scholar Shi Yaxuan holds that it referred to farmland south of the Qingshui stream beyond Chikan, and has nothing to do with bamboo.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E8%B7%AF%E7%AB%B9%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-lujhu-3",
+          "q": "明寧靖王朱術桂來臺後，被安置在哪一帶墾田？",
+          "q_en": "After Prince Ningjing, Zhu Shugui, came to Taiwan, which area was he settled in to farm?",
+          "options": [
+            "旗後",
+            "左營",
+            "竹滬"
+          ],
+          "options_en": [
+            "Qihou",
+            "Zuoying",
+            "Zhuhu"
+          ],
+          "answer": 2,
+          "explain": "朱術桂隨鄭經時期來臺，被安置到竹滬一帶墾田，1683 年自縊殉國，墓在湖內。",
+          "explain_en": "Zhu Shugui came during Zheng Jing's time and was settled around Zhuhu; he took his own life in 1683, and his tomb is in Hunei.",
+          "poi": "kh-0279",
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E8%B7%AF%E7%AB%B9%E5%8D%80"
+          ]
+        }
+      ]
+    },
+    "湖內區": {
+      "name_en": "Hunei",
+      "questions": [
+        {
+          "id": "q-hunei-1",
+          "q": "湖內區名稱取自兩個主要聚落各一字，這兩個聚落是哪兩處？",
+          "q_en": "Hunei takes one character from each of its two main settlements. Which settlements?",
+          "options": [
+            "大崗與山仔頂",
+            "大湖與圍仔內",
+            "湖東與湖西"
+          ],
+          "options_en": [
+            "Dagang and Shanzaiding",
+            "Dahu and Weizaineih",
+            "Hudong and Huxi"
+          ],
+          "answer": 1,
+          "explain": "1920 年兩個聚落無法對名稱達成共識，各取一字，合成「湖內庄」。",
+          "explain_en": "In 1920 the two communities could not agree, so each contributed one character to form Hunei Village.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E6%B9%96%E5%85%A7%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-hunei-2",
+          "q": "湖內有哪位明朝宗室的墓，已列為市定古蹟？",
+          "q_en": "The tomb of which Ming imperial descendant in Hunei is a municipal monument?",
+          "options": [
+            "延平郡王鄭成功",
+            "明末袁崇煥",
+            "寧靖王朱術桂"
+          ],
+          "options_en": [
+            "Koxinga",
+            "Yuan Chonghuan",
+            "Prince Ningjing, Zhu Shugui"
+          ],
+          "answer": 2,
+          "explain": "朱術桂墓位於湖內村，1988 年公告為三級古蹟，現為市定古蹟。",
+          "explain_en": "Zhu Shugui's tomb is in Hunei Village; it was designated a third-grade monument in 1988 and is now a municipal monument.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E6%B9%96%E5%85%A7%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-hunei-3",
+          "q": "1950 年從湖內鄉分出成立的是哪一個鄉？",
+          "q_en": "Which township was separated from Hunei Township in 1950?",
+          "options": [
+            "茄萣鄉",
+            "永安鄉",
+            "彌陀鄉"
+          ],
+          "options_en": [
+            "Cieding Township",
+            "Yongan Township",
+            "Mituo Township"
+          ],
+          "answer": 0,
+          "explain": "1950 年茄萣鄉分出，另有兩個里劃給路竹鄉。",
+          "explain_en": "Cieding Township was split off in 1950, and two villages were transferred to Lujhu Township.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E6%B9%96%E5%85%A7%E5%8D%80"
+          ]
+        }
+      ]
+    },
+    "茄萣區": {
+      "name_en": "Cieding",
+      "questions": [
+        {
+          "id": "q-cieding-1",
+          "q": "茄萣濕地是許多候鳥的棲地，冬季常見哪一種珍稀鳥類？",
+          "q_en": "Cieding Wetland hosts many migratory birds. Which rare bird is commonly seen there in winter?",
+          "options": [
+            "丹頂鶴",
+            "朱鷺",
+            "黑面琵鷺"
+          ],
+          "options_en": [
+            "Red-crowned crane",
+            "Crested ibis",
+            "Black-faced spoonbill"
+          ],
+          "answer": 2,
+          "explain": "茄萣濕地是國家重要濕地，冬季可見黑面琵鷺；前身為竹滬鹽田。",
+          "explain_en": "A nationally important wetland, it hosts black-faced spoonbills in winter; it was formerly the Zhuhu salt pans.",
+          "poi": "kh-0282",
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E8%8C%84%E8%90%A3%E5%8D%80",
+            "https://takao.kcg.gov.tw/article/3892"
+          ]
+        },
+        {
+          "id": "q-cieding-2",
+          "q": "茄萣地名的一說，與沿海生長的哪一種樹木有關？",
+          "q_en": "One explanation of the name Cieding links it to which coastal tree?",
+          "options": [
+            "海茄苳",
+            "木麻黃",
+            "榕樹"
+          ],
+          "options_en": [
+            "Grey mangrove (Avicennia marina)",
+            "Casuarina",
+            "Banyan"
+          ],
+          "answer": 0,
+          "explain": "茄萣地名的一說與沿海紅樹林樹種海茄苳有關；另一說源自馬卡道語，意為捕魚的地方，當地人與官方羅馬拼音對讀音也有不同意見。",
+          "explain_en": "One account ties the name to the grey mangrove (avicennia, called qietengzai in Taiwanese), a tree of coastal mangrove forests; another derives it from a Makatao word for a fishing ground, and locals and the official romanization differ on the pronunciation.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E8%8C%84%E8%90%A3%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-cieding-3",
+          "q": "茄萣白香餅相傳是為了方便哪一種人隨身攜帶而改良的？",
+          "q_en": "Cieding's Baixiang biscuit is said to have been adapted so that which group could carry it easily?",
+          "options": [
+            "上山的樵夫",
+            "出海討生活的漁民",
+            "趕集的農民"
+          ],
+          "options_en": [
+            "Woodcutters going into the hills",
+            "Fishermen going to sea",
+            "Farmers going to market"
+          ],
+          "answer": 1,
+          "explain": "白香餅由椪餅改良而來，薄脆易存放，原是討海人的隨身口糧。",
+          "explain_en": "The thin, crisp biscuit was adapted from a puffed cake and kept well, serving as fishermen's provisions at sea.",
+          "poi": "kh-0284",
+          "sources": [
+            "https://takao.kcg.gov.tw/article/3892"
+          ]
+        }
+      ]
+    },
+    "永安區": {
+      "name_en": "Yongan",
+      "questions": [
+        {
+          "id": "q-yongan-1",
+          "q": "永安舊名「烏樹林」，名稱源自沿岸盛產什麼？",
+          "q_en": "Yongan was formerly Wushulin. Which coastal plant gave the name?",
+          "options": [
+            "紅樹林",
+            "竹林",
+            "相思林"
+          ],
+          "options_en": [
+            "Mangroves",
+            "Bamboo groves",
+            "Acacia forests"
+          ],
+          "answer": 0,
+          "explain": "早年海岸遍布紅樹林，舊名烏樹林；現名來自舊永安塭與新永安塭兩處魚塭。",
+          "explain_en": "The coast was once covered in mangroves, hence Wushulin; the present name comes from two fish ponds, Old and New Yongan.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E6%B0%B8%E5%AE%89%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-yongan-2",
+          "q": "永安區的哪一種水產產量居全臺之冠，而有「故鄉」的美譽？",
+          "q_en": "Yongan leads Taiwan in output of which fish, earning it the title of hometown of that fish?",
+          "options": [
+            "虱目魚",
+            "石斑魚",
+            "烏魚"
+          ],
+          "options_en": [
+            "Milkfish",
+            "Grouper",
+            "Grey mullet"
+          ],
+          "answer": 1,
+          "explain": "永安石斑魚產量居全臺之冠，有「石斑魚的故鄉」美譽。",
+          "explain_en": "Yongan's grouper output is the highest in Taiwan, earning it the nickname Home of the Grouper.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E6%B0%B8%E5%AE%89%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-yongan-3",
+          "q": "永安區境內有哪一項南臺灣重要的能源設施？",
+          "q_en": "Which important energy facility for southern Taiwan is located in Yongan?",
+          "options": [
+            "核能電廠",
+            "水力發電廠",
+            "液化天然氣接收站"
+          ],
+          "options_en": [
+            "A nuclear power plant",
+            "A hydroelectric plant",
+            "A liquefied natural gas terminal"
+          ],
+          "answer": 2,
+          "explain": "區內有興達發電廠與台灣中油永安液化天然氣接收站。",
+          "explain_en": "The district hosts the Hsinta Power Plant and CPC's Yongan LNG terminal.",
+          "poi": "kh-0285",
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E6%B0%B8%E5%AE%89%E5%8D%80"
+          ]
+        }
+      ]
+    },
+    "林園區": {
+      "name_en": "Linyuan",
+      "questions": [
+        {
+          "id": "q-linyuan-1",
+          "q": "林園在 1920 年改名，主要原因是什麼？",
+          "q_en": "Why was Linyuan renamed in 1920?",
+          "options": [
+            "原名過長不便書寫",
+            "原名「林邊」與屏東縣林邊鄉同名",
+            "與高雄市區的地名重複"
+          ],
+          "options_en": [
+            "The old name was too long to write",
+            "Its old name, Linbian, duplicated Linbian Township in Pingtung",
+            "It duplicated a place name in downtown Kaohsiung"
+          ],
+          "answer": 1,
+          "explain": "1920 年舊名「林邊」與屏東縣林邊鄉同名，官方要求改名，這是改名的原因；當地人於是取漳州龍溪縣祖廟所在地「林」與「園」兩地名各一字，命名為林園，以紀念祖籍。",
+          "explain_en": "In 1920 the old name Linbian duplicated Linbian Township in Pingtung, and that was the reason officials required a change; locals then took one character each from two place names tied to their ancestral temple in Longxi, Zhangzhou, forming Linyuan.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E6%9E%97%E5%9C%92%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-linyuan-2",
+          "q": "林園石油化學工業區是哪一項全國性建設計畫的一部分？",
+          "q_en": "Linyuan Petrochemical Industrial Park was part of which national program?",
+          "options": [
+            "十二項建設",
+            "十項全能計畫",
+            "十大建設"
+          ],
+          "options_en": [
+            "The Twelve Major Construction Projects",
+            "The Ten-Event Plan",
+            "The Ten Major Construction Projects"
+          ],
+          "answer": 2,
+          "explain": "園區 1973 年動工、1975 年完成，面積約 403.6 公頃，以中油林園廠為核心。",
+          "explain_en": "Construction ran from 1973 to 1975 over about 403.6 hectares, centered on CPC's Linyuan plant.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E6%9E%97%E5%9C%92%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-linyuan-3",
+          "q": "林園位於高雄最南端，是哪一條溪的出海口？",
+          "q_en": "Linyuan lies at the southern tip of Kaohsiung and is the mouth of which river?",
+          "options": [
+            "高屏溪",
+            "愛河",
+            "二仁溪"
+          ],
+          "options_en": [
+            "Gaoping River",
+            "Love River",
+            "Erren River"
+          ],
+          "answer": 0,
+          "explain": "林園是高屏溪出海口，東側隔溪與屏東新園鄉相望。",
+          "explain_en": "Linyuan is at the Gaoping River mouth and faces Xinyuan in Pingtung across the river.",
+          "poi": "kh-0294",
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E6%9E%97%E5%9C%92%E5%8D%80"
+          ]
+        }
+      ]
+    },
+    "杉林區": {
+      "name_en": "Shanlin",
+      "questions": [
+        {
+          "id": "q-shanlin-1",
+          "q": "杉林在清代稱作什麼，1901 年起才改名杉林？",
+          "q_en": "What was Shanlin called in the Qing period, before taking its present name in 1901?",
+          "options": [
+            "蕃薯藔",
+            "半路竹",
+            "楠梓仙"
+          ],
+          "options_en": [
+            "Fanshuliao",
+            "Banluzhu",
+            "Nanzixian"
+          ],
+          "answer": 2,
+          "explain": "清代稱楠梓仙，1901 年日治時期定名杉林，也曾稱山杉林。",
+          "explain_en": "It was called Nanzixian in the Qing period and was given its present name in 1901, also appearing as Shanshanlin.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E6%9D%89%E6%9E%97%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-shanlin-2",
+          "q": "杉林區下轄幾個里？",
+          "q_en": "How many villages (li) does Shanlin District comprise?",
+          "options": [
+            "8 個里",
+            "18 個里",
+            "28 個里"
+          ],
+          "options_en": [
+            "8",
+            "18",
+            "28"
+          ],
+          "answer": 0,
+          "explain": "杉林區下轄 8 個里、142 鄰，面積約 104 平方公里。",
+          "explain_en": "Shanlin has 8 villages and 142 neighborhoods, covering about 104 square kilometers.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E6%9D%89%E6%9E%97%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-shanlin-3",
+          "q": "杉林區北邊與哪一區相鄰？",
+          "q_en": "Which district lies north of Shanlin?",
+          "options": [
+            "左營區",
+            "甲仙區",
+            "鹽埕區"
+          ],
+          "options_en": [
+            "Zuoying",
+            "Jiasian",
+            "Yancheng"
+          ],
+          "answer": 1,
+          "explain": "杉林位於高雄東北部內陸，北接甲仙、東接六龜、南接美濃與旗山、西接內門。",
+          "explain_en": "Inland in the northeast, Shanlin borders Jiasian to the north, Liouguei to the east, Meinong and Cishan to the south and Neimen to the west.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E6%9D%89%E6%9E%97%E5%8D%80"
+          ]
+        }
+      ]
+    },
+    "桃源區": {
+      "name_en": "Taoyuan",
+      "questions": [
+        {
+          "id": "q-taoyuan-1",
+          "q": "桃源區在高雄市的面積排名是第幾？",
+          "q_en": "Where does Taoyuan rank among Kaohsiung's districts by area?",
+          "options": [
+            "最大",
+            "第十大",
+            "最小"
+          ],
+          "options_en": [
+            "The largest",
+            "Tenth largest",
+            "The smallest"
+          ],
+          "answer": 0,
+          "explain": "面積約 928.98 平方公里，是高雄最大的行政區，人口密度也最低。",
+          "explain_en": "At about 928.98 square kilometers it is Kaohsiung's largest district and has the lowest population density.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E6%A1%83%E6%BA%90%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-taoyuan-2",
+          "q": "桃源區主要的原住民族是哪一族？",
+          "q_en": "Which Indigenous people are the main group in Taoyuan?",
+          "options": [
+            "排灣族",
+            "布農族",
+            "賽夏族"
+          ],
+          "options_en": [
+            "Paiwan",
+            "Bunun",
+            "Saisiyat"
+          ],
+          "answer": 1,
+          "explain": "布農族為主，另有少數拉阿魯哇族。",
+          "explain_en": "The Bunun are the main group, with a small Hla'alua minority.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E6%A1%83%E6%BA%90%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-taoyuan-3",
+          "q": "桃源區高中檢查哨附近，有臺灣本島規模最大的哪一種地質露頭？",
+          "q_en": "Near the Gaozhong checkpoint in Taoyuan is the largest exposure on Taiwan's main island of which geological feature?",
+          "options": [
+            "燧石層",
+            "珊瑚礁岩",
+            "枕狀熔岩"
+          ],
+          "options_en": [
+            "Flint beds",
+            "Coral reef rock",
+            "Pillow lava"
+          ],
+          "answer": 2,
+          "explain": "枕狀熔岩單顆直徑約 0.3 至 1 公尺；荖濃溪南北縱貫全區。",
+          "explain_en": "Individual pillows are roughly 0.3 to 1 meter across, and the Laonong River runs north to south through the district.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E6%A1%83%E6%BA%90%E5%8D%80"
+          ]
+        }
+      ]
+    },
+    "那瑪夏區": {
+      "name_en": "Namasia",
+      "questions": [
+        {
+          "id": "q-namasia-1",
+          "q": "那瑪夏區居民以哪一族為主？",
+          "q_en": "Which Indigenous people are most numerous in Namasia?",
+          "options": [
+            "雅美族",
+            "布農族",
+            "太魯閣族"
+          ],
+          "options_en": [
+            "Yami",
+            "Bunun",
+            "Truku"
+          ],
+          "answer": 1,
+          "explain": "以布農族為主，卡那卡那富族次之；這裡是臺灣卡那卡那富族人口最多的區。",
+          "explain_en": "The Bunun are most numerous, followed by the Kanakanavu; it has Taiwan's largest Kanakanavu population.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E9%82%A3%E7%91%AA%E5%A4%8F%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-namasia-2",
+          "q": "那瑪夏區的大部分區域屬於哪條溪的流域，這條溪發源於哪座山？",
+          "q_en": "Most of Namasia lies in the basin of which river, and where does it rise?",
+          "options": [
+            "荖濃溪，發源於雪山",
+            "旗山溪，發源於大武山",
+            "楠梓仙溪，發源於玉山主峰"
+          ],
+          "options_en": [
+            "Laonong River, rising on Xueshan",
+            "Cishan River, rising on Dawushan",
+            "Nanzixian River, rising on Yushan's main peak"
+          ],
+          "answer": 2,
+          "explain": "楠梓仙溪發源於玉山主峰，最後匯入高屏溪。",
+          "explain_en": "The Nanzixian River rises on Yushan's main peak and finally joins the Gaoping River.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E9%82%A3%E7%91%AA%E5%A4%8F%E5%8D%80"
+          ]
+        },
+        {
+          "id": "q-namasia-3",
+          "q": "那瑪夏區位在哪兩座山脈之間？",
+          "q_en": "Namasia lies between which two mountain ranges?",
+          "options": [
+            "玉山山脈與阿里山山脈",
+            "雪山山脈與中央山脈",
+            "大武山脈與海岸山脈"
+          ],
+          "options_en": [
+            "The Yushan Range and the Alishan Range",
+            "The Xueshan Range and the Central Range",
+            "The Dawu Range and the Coastal Range"
+          ],
+          "answer": 0,
+          "explain": "那瑪夏位於高雄東北部，夾在玉山山脈與阿里山山脈之間，面積約 253 平方公里。",
+          "explain_en": "Namasia lies in northeast Kaohsiung between the Yushan and Alishan ranges and covers about 253 square kilometers.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E9%82%A3%E7%91%AA%E5%A4%8F%E5%8D%80"
+          ]
+        }
+      ]
+    }
+  }
+}

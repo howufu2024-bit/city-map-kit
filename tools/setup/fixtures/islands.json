@@ -1,0 +1,10 @@
+{
+  "type": "islands",
+  "shape": "hex",
+  "site": {
+    "id": "my-isles",
+    "name": { "zh": "我的群島", "en": "My Isles" },
+    "url": "",
+    "color": "#4fb3d9"
+  }
+}

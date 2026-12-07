@@ -1,0 +1,176 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "alp-01",
+      "island": "alpha",
+      "title": "示範項目 alp1",
+      "type": "policy",
+      "model": "tower",
+      "content": {
+        "summary": "示範：alp 第 1 項。",
+        "timeline": "y1",
+        "featured": true
+      }
+    },
+    {
+      "id": "alp-02",
+      "island": "alpha",
+      "title": "示範項目 alp2",
+      "type": "policy",
+      "model": "shop",
+      "content": {
+        "summary": "示範：alp 第 2 項。",
+        "timeline": "y1"
+      }
+    },
+    {
+      "id": "alp-03",
+      "island": "alpha",
+      "title": "示範項目 alp3",
+      "type": "policy",
+      "model": "cafe",
+      "content": {
+        "summary": "示範：alp 第 3 項。",
+        "timeline": "y1"
+      }
+    },
+    {
+      "id": "brv-01",
+      "island": "bravo",
+      "title": "示範項目 brv1",
+      "type": "policy",
+      "model": "museum",
+      "content": {
+        "summary": "示範：brv 第 1 項。",
+        "timeline": "y1",
+        "featured": true
+      }
+    },
+    {
+      "id": "brv-02",
+      "island": "bravo",
+      "title": "示範項目 brv2",
+      "type": "policy",
+      "model": "stall",
+      "content": {
+        "summary": "示範：brv 第 2 項。",
+        "timeline": "y1"
+      }
+    },
+    {
+      "id": "brv-03",
+      "island": "bravo",
+      "title": "示範項目 brv3",
+      "type": "policy",
+      "model": "park",
+      "content": {
+        "summary": "示範：brv 第 3 項。",
+        "timeline": "y1"
+      }
+    },
+    {
+      "id": "brv-04",
+      "island": "bravo",
+      "title": "示範項目 brv4",
+      "type": "policy",
+      "model": "market",
+      "content": {
+        "summary": "示範：brv 第 4 項。",
+        "timeline": "y1"
+      }
+    },
+    {
+      "id": "chr-01",
+      "island": "charlie",
+      "title": "示範項目 chr1",
+      "type": "policy",
+      "model": "temple",
+      "content": {
+        "summary": "示範：chr 第 1 項。",
+        "timeline": "y1",
+        "featured": true
+      }
+    },
+    {
+      "id": "chr-02",
+      "island": "charlie",
+      "title": "示範項目 chr2",
+      "type": "policy",
+      "model": "cafe",
+      "content": {
+        "summary": "示範：chr 第 2 項。",
+        "timeline": "y1"
+      }
+    },
+    {
+      "id": "dlt-01",
+      "island": "delta",
+      "title": "示範項目 dlt1",
+      "type": "policy",
+      "model": "tower",
+      "content": {
+        "summary": "示範：dlt 第 1 項。",
+        "timeline": "y1",
+        "featured": true
+      }
+    },
+    {
+      "id": "dlt-02",
+      "island": "delta",
+      "title": "示範項目 dlt2",
+      "type": "policy",
+      "model": "shop",
+      "content": {
+        "summary": "示範：dlt 第 2 項。",
+        "timeline": "y1"
+      }
+    },
+    {
+      "id": "dlt-03",
+      "island": "delta",
+      "title": "示範項目 dlt3",
+      "type": "policy",
+      "model": "icecart",
+      "content": {
+        "summary": "示範：dlt 第 3 項。",
+        "timeline": "y1"
+      }
+    },
+    {
+      "id": "ech-01",
+      "island": "echo",
+      "title": "示範項目 ech1",
+      "type": "policy",
+      "model": "museum",
+      "content": {
+        "summary": "示範：ech 第 1 項。",
+        "timeline": "y1",
+        "featured": true
+      }
+    },
+    {
+      "id": "ech-02",
+      "island": "echo",
+      "title": "示範項目 ech2",
+      "type": "policy",
+      "model": "oldstreet",
+      "content": {
+        "summary": "示範：ech 第 2 項。",
+        "timeline": "y1"
+      }
+    },
+    {
+      "id": "ech-03",
+      "island": "echo",
+      "title": "示範項目 ech3",
+      "type": "policy",
+      "model": "beach",
+      "content": {
+        "summary": "示範：ech 第 3 項。",
+        "timeline": "y1"
+      }
+    }
+  ],
+  "links": []
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "pack": "travel",
+  "fieldTypes": ["text", "longtext", "link", "tag", "date", "level", "image", "flag"],
+  "types": {
+    "food": { "label": { "zh": "美食", "en": "Food" }, "card": ["category", "price_level", "hours", "meal_slots", "address", "summary", "highlights", "nearest_station", "sources"], "filters": ["category", "meal_slots", "open_now", "region"] },
+    "spot": { "label": { "zh": "景點", "en": "Sights" }, "card": ["category", "hours", "address", "summary", "highlights", "best_time", "nearest_station", "sources"], "filters": ["category", "open_now", "region"] }
+  },
+  "fields": {
+    "category":     { "type": "tag", "in": "items", "required": true, "values": ["landmark","museum","art","park","temple","historic","beach","viewpoint","market","nightmarket","shopping","nature","breakfast","snack","noodle","rice","seafood","hotpot","dessert","ice","cafe","drink","bakery","restaurant"], "label": { "zh": "類別", "en": "Category" } },
+    "featured":     { "type": "flag", "in": "items", "label": { "zh": "精選", "en": "Featured" } },
+    "landmark_key": { "type": "text", "in": "items", "label": { "zh": "地標模型", "en": "Landmark model" } },
+    "address":      { "type": "text", "in": "seed", "label": { "zh": "地址", "en": "Address" } },
+    "summary":      { "type": "longtext", "in": "seed", "i18n": "summary_en", "label": { "zh": "簡介", "en": "Summary" } },
+    "highlights":   { "type": "longtext", "in": "seed", "list": true, "i18n": "highlights_en", "label": { "zh": "重點", "en": "Highlights" } },
+    "hours":        { "type": "text", "in": "seed", "widget": "travel.hours", "structured": "data/poi/hours.json", "label": { "zh": "營業時間", "en": "Hours" } },
+    "meal_slots":   { "type": "tag", "in": "seed", "list": true, "values": ["breakfast","lunch","afternoon","dinner","night"], "widget": "travel.mealSlots", "label": { "zh": "用餐時段", "en": "Meal times" } },
+    "best_time":    { "type": "tag", "in": "seed", "list": true, "values": ["morning","breakfast","lunch","afternoon","dinner","night"], "label": { "zh": "推薦時段", "en": "Best time" } },
+    "price_level":  { "type": "level", "in": "seed", "min": 1, "max": 4, "label": { "zh": "價位", "en": "Price" } },
+    "tags":         { "type": "tag", "in": "seed", "list": true, "label": { "zh": "標籤", "en": "Tags" } },
+    "indoor":       { "type": "flag", "in": "seed", "label": { "zh": "室內", "en": "Indoor" } },
+    "nearest_station": { "type": "text", "in": "seed", "structured": "object", "widget": "travel.station", "label": { "zh": "最近車站", "en": "Nearest station" } },
+    "sources":      { "type": "link", "in": "seed", "list": true, "label": { "zh": "資料來源", "en": "Sources" } }
+  }
+}

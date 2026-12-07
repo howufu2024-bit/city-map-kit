@@ -1,0 +1,40 @@
+# 本機開發專用設定（只用於 wrangler dev --local 與 d1 --local，不可用於部署）。
+# 正式設定是 wrangler.toml（含正式 D1 khmap-db）；本檔的 D1 只在本機模擬。
+# database_id 是假值：--local 模式把資料存在 .wrangler/state（已被 .gitignore 忽略），不連 Cloudflare。
+# 用法：npx wrangler@4.153.0 dev --local --config ./wrangler.dev.toml --port 8787
+name = "khmap-api-dev"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+
+# KV 在 --local 模式由本機模擬，id 只是佔位
+[[kv_namespaces]]
+binding = "CACHE"
+id = "local-only"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "khmap-local"
+database_id = "local-only"
+migrations_dir = "migrations"
+
+[vars]
+# 本機前端（localhost:8940）與模擬站點；SITE_ORIGIN 指向本機靜態伺服器（python -m http.server 8941 --directory ../dist）以驗證景點代碼
+ALLOW_ORIGIN = "http://localhost:8940"
+SITE_ORIGIN = "http://localhost:8941"
+# 模擬登入開關：只在 localhost 或 127.0.0.1 生效
+AUTH_MOCK = "1"
+# 管理者名單：mock 供應商、sub 為 boss
+ADMIN_IDS = "mock:boss"
+# 自動上架金鑰（本機測試用假值，明顯不是真實金鑰；正式環境用 wrangler secret put PUBLISH_TOKEN）。GITHUB_TOKEN、GITHUB_REPO 刻意不設，測試「自動上架未設定」路徑
+PUBLISH_TOKEN = "dev-only-fake-publish-token-not-a-secret"
+
+# ── 帳號密碼登入（第 3 階段，預設關閉；正式 wrangler.toml 未設定，高雄站不受影響）──
+# AUTH_PASSWORD="1" 才開啟帳密登入。以下 Turnstile 金鑰是 Cloudflare 官方公開測試值（不是真實金鑰，可進版控）：
+#   site key 1x00000000000000000000AA 永遠通過；secret key 1x0000000000000000000000000000000AA 永遠通過，
+#   換成 2x0000000000000000000000000000000AA 則永遠失敗（驗證註冊失敗路徑）。官方頁面：https://developers.cloudflare.com/turnstile/troubleshooting/testing/
+# 正式環境：TURNSTILE_SITE_KEY 用 [vars]，TURNSTILE_SECRET_KEY 與 SETUP_CODE 用 wrangler secret put（待維護者決定後才部署）。
+AUTH_PASSWORD = "1"
+TURNSTILE_SITE_KEY = "1x00000000000000000000AA"
+TURNSTILE_SECRET_KEY = "1x0000000000000000000000000000000AA"
+# 第一位管理員設定碼（本機假值，至少 16 字元）
+SETUP_CODE = "dev-only-setup-code-not-a-secret"

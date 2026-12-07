@@ -1,0 +1,152 @@
+// 由 cities/<id>/city.config.json 產生 web/js/city.js（瀏覽器）與 worker/src/city.js（Worker）。
+// 用法：node tools/platform/build_city_js.mjs [--city cities/<id>] [--site site.config.json]   寫出兩個產生檔
+//       node tools/platform/build_city_js.mjs --check                                               內容不一致即 exit 1
+//       node tools/platform/build_city_js.mjs --city <dir> --site <檔> --web-out <檔> --worker-out <檔>  寫到指定位置（build_city.mjs 用）
+// 格式比照 build_site.mjs：2 格縮排、鍵依設定檔原順序、不寫時間戳記。
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+export const FEATURE_KEYS = ["transit", "weather", "theme_roads", "vessels", "landmarks", "quiz", "itineraries", "stamp_routes", "routes", "stamps"];
+const WEB_DROP = ["data_dir", "osm", "placement", "ferries", "post_publish", "meta_notes", "research", "seo"];
+
+const fail = (field, why) => { throw new Error(`city.config：${field}：${why}`); };
+const isStr = (v) => typeof v === "string" && v.length > 0;
+const isNum = (v) => typeof v === "number" && Number.isFinite(v);
+const isBox = (v) => Array.isArray(v) && v.length === 4 && v.every(isNum);
+
+// 必填檢查。缺少或型別錯誤丟出 Error（訊息「city.config：<欄位>：<原因>」）
+export function validateCity(cfg) {
+  if (!cfg || typeof cfg !== "object" || Array.isArray(cfg)) fail("(根)", "必須是物件");
+  if (cfg.version !== 1) fail("version", "必須是 1");
+  for (const k of ["id", "name", "name_en", "data_dir", "timezone", "address_prefix"]) if (!isStr(cfg[k])) fail(k, "必須是非空字串");
+  const osm = cfg.osm;
+  if (!osm || typeof osm !== "object") fail("osm", "缺少");
+  if (!isStr(osm.area)) fail("osm.area", "必須是非空字串");
+  for (const k of ["city_level", "district_level"]) if (!Number.isInteger(osm[k])) fail(`osm.${k}`, "必須是整數");
+  if (!isBox(osm.bbox)) fail("osm.bbox", "必須是 4 個數字 [S, W, N, E]");
+  if (!Array.isArray(cfg.origin) || cfg.origin.length !== 2 || !cfg.origin.every(isNum)) fail("origin", "必須是 [緯度, 經度]");
+  if (!isBox(cfg.bounds)) fail("bounds", "必須是 4 個數字 [S, W, N, E]");
+  const ad = cfg.admin;
+  if (!ad || typeof ad !== "object") fail("admin", "缺少");
+  if (typeof ad.district_suffix !== "string") fail("admin.district_suffix", "必須是字串");
+  if (typeof ad.district_suffix_en !== "string") fail("admin.district_suffix_en", "必須是字串");
+  if (!Array.isArray(ad.districts) || !ad.districts.length || !ad.districts.every(isStr)) fail("admin.districts", "必須是非空字串陣列");
+  const ly = cfg.layout;
+  if (!ly || typeof ly !== "object") fail("layout", "缺少");
+  if (ly.mode !== "handmade" && ly.mode !== "archipelago" && ly.mode !== "merge") fail("layout.mode", "必須是 handmade、archipelago 或 merge");
+  if (ly.mode === "archipelago") {
+    if (!isStr(ly.anchor)) fail("layout.anchor", "archipelago 必填（非空字串）");
+    for (const k of ["sea_gap", "min_ratio", "min_piece_km2"]) if (!isNum(ly[k])) fail(`layout.${k}`, "archipelago 必填（數字）");
+  }
+  const ft = cfg.features;
+  if (!ft || typeof ft !== "object") fail("features", "缺少");
+  for (const k of FEATURE_KEYS) if (typeof ft[k] !== "boolean") fail(`features.${k}`, "必須是 true 或 false");
+  if (ft.transit) {
+    const t = cfg.transit;
+    if (!t || typeof t !== "object") fail("transit", "features.transit 為 true 時必填");
+    if (!Array.isArray(t.systems) || !t.systems.length || !t.systems.every((s) => s && isStr(s.id))) fail("transit.systems", "必須是含 id 的物件陣列");
+    if (!Array.isArray(t.station_networks)) fail("transit.station_networks", "必須是陣列");
+    if (!isStr(t.liveposition_system)) fail("transit.liveposition_system", "必須是非空字串");
+  }
+  if (ft.weather) {
+    const w = cfg.weather;
+    if (!w || typeof w !== "object") fail("weather", "features.weather 為 true 時必填");
+    for (const k of ["cwa_dataset", "county", "default_district"]) if (!isStr(w[k])) fail(`weather.${k}`, "必須是非空字串");
+    if (!isBox(w.mainland_bbox)) fail("weather.mainland_bbox", "必須是 4 個數字");
+  }
+  if (ft.theme_roads) {
+    const p = cfg.theme_roads && cfg.theme_roads.prefixes;
+    if (!Array.isArray(p) || !p.length || !p.every(isStr)) fail("theme_roads.prefixes", "features.theme_roads 為 true 時必填（非空字串陣列）");
+  }
+  if (ft.vessels) {
+    const v = cfg.vessels;
+    if (!v || typeof v !== "object") fail("vessels", "features.vessels 為 true 時必填");
+    if (!v.airport || typeof v.airport !== "object") fail("vessels.airport", "必填");
+  }
+}
+
+// order、names_en 未設時，由 <data_dir>/geo/groups.json 推得
+function deriveFromGroups(cfg, cityDir) {
+  const gp = join(cityDir, cfg.data_dir, "geo", "groups.json");
+  if (!existsSync(gp)) fail("order", `未設定且找不到 ${gp}，無法推導`);
+  const g = JSON.parse(readFileSync(gp, "utf8"));
+  const groups = g.groups || [];
+  const islands = groups.map((x) => x.name);
+  const districts = groups.flatMap((x) => x.members || []);
+  const en = {};
+  if (Array.isArray(g.pieces)) {
+    for (const p of g.pieces) if (p.en) en[p.name] = p.en;
+  } else {
+    for (const x of groups) if (x.en && (x.members || []).length === 1) en[x.members[0]] = x.en;
+  }
+  return { islands, districts, en };
+}
+
+// 補齊 order、names_en（已設定的欄位優先，未設定的由 groups.json 推得）。回傳新物件；未設定時接在原物件末尾
+export function resolveCity(cfg, cityDir) {
+  const out = JSON.parse(JSON.stringify(cfg));
+  const need = !out.order || !out.order.islands || !out.order.districts || !out.names_en || !out.names_en.districts;
+  const d = need ? deriveFromGroups(out, cityDir) : null;
+  out.order = { islands: out.order?.islands ?? d?.islands, districts: out.order?.districts ?? d?.districts };
+  out.names_en = { districts: out.names_en?.districts ?? d?.en ?? {}, islands_short: out.names_en?.islands_short ?? {} };
+  return out;
+}
+
+export function renderCityJs(cfg, cityDir) {
+  validateCity(cfg);
+  const r = resolveCity(cfg, cityDir);
+  const web = {};
+  for (const k of Object.keys(r)) if (!WEB_DROP.includes(k)) web[k] = r[k];
+  return `// 由 cities/${cfg.id}/city.config.json 產生，勿手改。重新產生：node tools/platform/build_city_js.mjs\nexport const CITY = ${JSON.stringify(web, null, 2)};\n`;
+}
+
+export function renderWorkerCityJs(cfg, siteCfg, cityDir) {
+  validateCity(cfg);
+  const r = resolveCity(cfg, cityDir);
+  const c = { id: r.id, address_prefix: r.address_prefix, bounds: r.bounds, admin: r.admin };
+  c.features = r.features; // 第 6 階段步驟 9：setup 狀態端點讀功能旗標
+  if (r.features.weather) { const { station_en, ...w } = r.weather; void station_en; c.weather = w; }
+  if (r.features.transit) {
+    const loop_lines = {};
+    for (const s of r.transit.systems) if (s.ref_prefix) loop_lines[s.id] = s.lines[0];
+    c.transit = { systems: r.transit.systems.map((s) => s.id), liveposition_system: r.transit.liveposition_system, loop_lines };
+  }
+  const site = { url: siteCfg.url };
+  if (siteCfg.visit) site.visit = siteCfg.visit;
+  if (siteCfg.name) site.name = siteCfg.name; // 步驟 9：setup 狀態端點的站名確認
+  if (siteCfg.modules) site.modules = siteCfg.modules; // 步驟 9：模組啟用條件（visit 等）
+  return `// 由 cities/${cfg.id}/city.config.json 與 site.config.json 產生，勿手改。重新產生：node tools/platform/build_city_js.mjs\nexport const CITY = ${JSON.stringify(c, null, 2)};\nexport const SITE = ${JSON.stringify(site, null, 2)};\n`;
+}
+
+export function buildCityJs({ cityDir, sitePath }) {
+  const cfg = JSON.parse(readFileSync(join(cityDir, "city.config.json"), "utf8"));
+  const siteCfg = JSON.parse(readFileSync(sitePath, "utf8"));
+  return { web: renderCityJs(cfg, cityDir), worker: renderWorkerCityJs(cfg, siteCfg, cityDir) };
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+  const argOf = (n) => { const i = process.argv.indexOf(n); return i < 0 ? null : process.argv[i + 1]; };
+  const sitePath = resolve(ROOT, argOf("--site") || "site.config.json");
+  // 未指定城市時：環境變數 CITY_DIR，再退回 site.config.json 的 id 對應的 cities/<id>（與 tools/geo/city.py 相同）
+  const siteId = JSON.parse(readFileSync(sitePath, "utf8")).id;
+  const cityDir = resolve(ROOT, argOf("--city") || process.env.CITY_DIR || `cities/${siteId}`);
+  const webOut = resolve(ROOT, argOf("--web-out") || "web/js/city.js");
+  const workerOut = resolve(ROOT, argOf("--worker-out") || "worker/src/city.js");
+  let built;
+  try { built = buildCityJs({ cityDir, sitePath }); } catch (e) { console.error(e.message); process.exit(1); }
+  if (process.argv.includes("--check")) {
+    let bad = 0;
+    for (const [p, text] of [[webOut, built.web], [workerOut, built.worker]]) {
+      const cur = existsSync(p) ? readFileSync(p, "utf8").replace(/\r\n/g, "\n") : null; // 工作目錄可能被 git 換成 CRLF
+      if (cur !== text) { console.error(`${p} 與設定不一致，請執行 node tools/platform/build_city_js.mjs`); bad = 1; }
+    }
+    if (bad) process.exit(1);
+    console.log("city.js 一致");
+  } else {
+    writeFileSync(webOut, built.web);
+    writeFileSync(workerOut, built.worker);
+    console.log(`已寫出 ${webOut}\n已寫出 ${workerOut}`);
+  }
+}

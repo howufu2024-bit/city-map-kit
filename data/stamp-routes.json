@@ -1,0 +1,755 @@
+{
+ "generated_at": "2026-10-31",
+ "note": "集章主題路線（S4）。內容為自行編排的集章主題路線，欄位與 data/itineraries.json 對應：time 對應 arrive、minutes 對應 stay、from 為從上一站來的交通（mode 為 walk 或 drive，min 為估計分鐘含候車停車，meters 為直線距離，note 為交通說明）、note 對應 tip；weekdays 0 為週一。路線 id 不得與一日行程 id 重複，poi 必須存在於 data/poi/seed.json，檢查：node tools/routes/check_stamp_routes.mjs。",
+ "routes": [
+  {
+   "id": "route-fengshan-juancun",
+   "name": "鳳山眷村藝文一日",
+   "name_en": "Fengshan Military Village and Arts Day",
+   "intro": "由東向西：早晨在鳳山喝咖啡、看大東文化藝術中心、走黃埔新村眷村，中午吃麵，下午順路往衛武營方向，看藝術中心與都會公園。",
+   "intro_en": "Heading west through Fengshan: morning coffee, Dadong Arts Center and the Huangpu military village, noodles at noon, then Weiwuying (arts center and park) in the afternoon.",
+   "color": "#c9743a",
+   "weekdays": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "weekdays_note": "週二至週六（早．迷鹿週一休、大東文化藝術中心週一與週日休、小翠幸食堂週一休）",
+   "weekdays_note_en": "Tuesday to Saturday (Morning Deer closes Monday, Dadong Arts Center Monday and Sunday, Xiaocui Xingshi Japanese Eatery Monday)",
+   "notes": [
+    "黃埔新村到小翠幸食堂 1.7 公里，建議搭計程車，其餘步行。",
+    "大東文化藝術中心的營業時間資料不完整，展期以官方公告為準。",
+    "黃埔新村為住戶聚落，參觀請降低音量、不進入私人門戶。"
+   ],
+   "notes_en": [
+    "Huangpu Village to Xiaocui Xingshi Japanese Eatery is 1.7 km; a taxi is suggested, and the rest is on foot.",
+    "Opening hours for Dadong Arts Center are incomplete; check the official announcement for exhibitions.",
+    "Huangpu Village is a residential community: keep your voice down and do not enter private doorways."
+   ],
+   "schedule": [
+    {
+     "time": "09:30",
+     "poi": "kh-0133",
+     "minutes": 40,
+     "name_en": "Morning Deer",
+     "note": "先喝咖啡，週一休",
+     "note_en": "Coffee first. Closed Mondays."
+    },
+    {
+     "time": "10:20",
+     "poi": "kh-0363",
+     "minutes": 55,
+     "name_en": "Dadong Arts Center",
+     "note": "建築與展覽，10:00 開館，週一與週日休館",
+     "note_en": "Architecture and exhibitions. Opens 10:00; closed Mondays and Sundays.",
+     "from": {
+      "mode": "walk",
+      "min": 5,
+      "meters": 266
+     }
+    },
+    {
+     "time": "11:30",
+     "poi": "kh-0106",
+     "minutes": 40,
+     "name_en": "Huangpu New Village",
+     "note": "國軍眷村聚落，屋舍與巷弄可自由走，全天開放",
+     "note_en": "A military dependents' village; walk the lanes freely. Open all day.",
+     "from": {
+      "mode": "walk",
+      "min": 13,
+      "meters": 679
+     }
+    },
+    {
+     "time": "12:40",
+     "poi": "kh-0433",
+     "minutes": 55,
+     "name_en": "Xiaocui Xingshi Japanese Eatery",
+     "note": "午餐，11:00 至 14:00 供餐，週一休；從黃埔新村建議搭計程車",
+     "note_en": "Lunch, served 11:00 to 14:00; closed Mondays. A taxi from Huangpu Village is suggested.",
+     "from": {
+      "mode": "drive",
+      "min": 10,
+      "meters": 1748,
+      "note": "計程車（含候車 5 分鐘）",
+      "note_en": "Taxi (including 5 min wait)"
+     }
+    },
+    {
+     "time": "13:55",
+     "poi": "kh-0105",
+     "minutes": 75,
+     "name_en": "National Kaohsiung Center for the Arts (Weiwuying)",
+     "note": "展演空間與戶外廣場，每日 11:00 起",
+     "note_en": "Performance venue and outdoor plaza. Open from 11:00 daily.",
+     "from": {
+      "mode": "walk",
+      "min": 18,
+      "meters": 950
+     }
+    },
+    {
+     "time": "15:30",
+     "poi": "kh-0374",
+     "minutes": 60,
+     "name_en": "Weiwuying Metropolitan Park",
+     "note": "大草坪與樹林散步，榕樹廣場全天開放",
+     "note_en": "Big lawns and woods for a walk. The banyan plaza is open all day.",
+     "from": {
+      "mode": "walk",
+      "min": 7,
+      "meters": 357
+     }
+    }
+   ]
+  },
+  {
+   "id": "route-hamasen-zoo",
+   "name": "哈瑪星老屋散步與壽山動物園半日",
+   "name_en": "Hamasen Old Houses and Shoushan Zoo (Half Day)",
+   "intro": "上午在哈瑪星走鐵道館、舊打狗驛故事館與日治時期老屋，中午吃汕頭麵、飯後喝咖啡，下午搭車到壽山動物園，全程約 6 小時 20 分鐘，屬半日行程。",
+   "intro_en": "A half-day route of about six hours: railway museum, the old Takao station story house and a restored Japanese-era house in Hamasen, shacha noodles for lunch, coffee afterwards, then a taxi to Shoushan Zoo.",
+   "color": "#3d8fbf",
+   "weekdays": [
+    1,
+    3,
+    4,
+    5,
+    6
+   ],
+   "weekdays_note": "週二、週四至週日（哈瑪星台灣鐵道館週三休、舊打狗驛故事館週一休、打狗文史再興會社週一休、壽山動物園週一休）",
+   "weekdays_note_en": "Tuesday and Thursday to Sunday (Hamasen Museum of Taiwan Railway closes Wednesday; Old Takow Station Story Hall, Takow Culture and History Revival Company and Shoushan Zoo close Monday)",
+   "notes": [
+    "半日路線，全程約 6 小時 20 分鐘。",
+    "台灣鐵道館與打狗文史再興會社的營業時間資料不完整；再興會社 16:00 前務必到。",
+    "壽山動物園園區大，建議穿好走的鞋；從咖啡廳到動物園建議搭計程車或公車。"
+   ],
+   "notes_en": [
+    "A half-day route of about 6 hours 20 minutes.",
+    "Opening hours for the Railway Museum and the Takow Culture and History Revival Company are incomplete; reach Takow Culture and History Revival Company before 16:00.",
+    "Shoushan Zoo is large, so wear comfortable shoes. A taxi or bus is suggested from the cafe to the zoo."
+   ],
+   "schedule": [
+    {
+     "time": "10:00",
+     "poi": "kh-0017",
+     "minutes": 50,
+     "name_en": "Hamasen Museum of Taiwan Railway",
+     "note": "10:00 開館，週三休館",
+     "note_en": "Opens 10:00. Closed Wednesdays."
+    },
+    {
+     "time": "11:00",
+     "poi": "kh-0360",
+     "minutes": 30,
+     "name_en": "Old Takow Station Story Hall",
+     "note": "日治時期火車站舊址改成的故事館，週一休",
+     "note_en": "A story house in the old Japanese-era railway station site. Closed Mondays.",
+     "from": {
+      "mode": "walk",
+      "min": 6,
+      "meters": 310
+     }
+    },
+    {
+     "time": "11:40",
+     "poi": "kh-0018",
+     "minutes": 35,
+     "name_en": "Takow Culture and History Revival Company",
+     "note": "老屋改成的文史空間，11:00 至 16:00 開放，週一休",
+     "note_en": "A restored old house turned culture space. Open 11:00 to 16:00; closed Mondays.",
+     "from": {
+      "mode": "walk",
+      "min": 4,
+      "meters": 180
+     }
+    },
+    {
+     "time": "12:25",
+     "poi": "kh-0025",
+     "minutes": 50,
+     "name_en": "Hamasen Lyu Shantou Noodles",
+     "note": "午餐，汕頭麵，全天供應",
+     "note_en": "Lunch: shacha noodles, served all day.",
+     "from": {
+      "mode": "walk",
+      "min": 7,
+      "meters": 356
+     }
+    },
+    {
+     "time": "13:25",
+     "poi": "kh-0202",
+     "minutes": 35,
+     "name_en": "Xinbin Station Front Cafe",
+     "note": "舊銀行改建的咖啡廳，飯後喝咖啡，在汕頭麵東側",
+     "note_en": "A cafe in a former bank building, for coffee after lunch. East of the noodle shop.",
+     "from": {
+      "mode": "walk",
+      "min": 6,
+      "meters": 317
+     }
+    },
+    {
+     "time": "14:20",
+     "poi": "kh-0015",
+     "minutes": 120,
+     "name_en": "Shoushan Zoo",
+     "note": "園區大，17:00 閉園，16:20 離開，週一休",
+     "note_en": "A large park. Closes 17:00, so leave by 16:20. Closed Mondays.",
+     "from": {
+      "mode": "drive",
+      "min": 9,
+      "meters": 1328,
+      "note": "計程車或公車（含候車 5 分鐘）",
+      "note_en": "Taxi or bus (including 5 min wait)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "route-mituo-ziguan-coast",
+   "name": "蚵仔寮彌陀海岸一日（週末）",
+   "name_en": "Ziguan and Mituo Coast Weekend Day",
+   "intro": "需自備交通。由北往南：清晨的彌陀漁港海岸光廊與漯底山，上午到小型動物互動園區，中午吃海產，下午喝海景咖啡，最後逛蚵仔寮漁港魚市場。",
+   "intro_en": "Own transport needed. North to south: Mituo coastal promenade and Luodishan, a small animal-interaction farm in the morning, seafood lunch, seaside coffee, and the Ziliaoliao fish market.",
+   "color": "#1f9c8f",
+   "weekdays": [
+    5,
+    6
+   ],
+   "weekdays_note": "僅週六、週日（嘎逼＆牛奶互動園區平日 13:00 才開、梓官福昌羊肉海產店週一休、彌陀愛琴海咖啡週二休）",
+   "weekdays_note_en": "Saturday and Sunday only (the animal farm opens at 13:00 on weekdays; Zihguan Fuchang Mutton and Seafood Shop closes Monday; Mituo Aegean Coffee closes Tuesday)",
+   "notes": [
+    "需自備交通：此區沒有捷運與輕軌，全程要機車、開車或計程車（假設：公車班次不足以串起 6 站，未查證）。",
+    "僅排週六、週日：嘎逼＆牛奶互動園區平日 13:00 才開，週六日另有 10:00 至 11:30 上午時段。",
+    "蚵仔寮漁港魚市場的營業時間資料不完整，週六日 11:30 起，14:40 到達時攤商已開。"
+   ],
+   "notes_en": [
+    "Own transport needed: there is no metro or light rail here, so you need a scooter, car or taxi (assumption: bus frequency is not enough to link all 6 stops; not verified).",
+    "Weekends only: the animal farm opens at 13:00 on weekdays, but has a 10:00 to 11:30 morning session on Saturday and Sunday.",
+    "Opening hours for the Ziliaoliao fish market are incomplete. It opens at 11:30 on weekends, so stalls are open by the 14:40 arrival."
+   ],
+   "schedule": [
+    {
+     "time": "08:45",
+     "poi": "kh-0119",
+     "minutes": 40,
+     "name_en": "Mituo Fishing Port Coastal Light Corridor",
+     "note": "漁港旁的海岸步道，全天開放",
+     "note_en": "A seaside walkway beside the fishing port. Open all day."
+    },
+    {
+     "time": "09:35",
+     "poi": "kh-0288",
+     "minutes": 40,
+     "name_en": "Luodi Mountain Nature Park",
+     "note": "低海拔步道公園，08:00 至 19:00 開放",
+     "note_en": "A low-altitude trail park, open 08:00 to 19:00.",
+     "from": {
+      "mode": "walk",
+      "min": 5,
+      "meters": 240
+     }
+    },
+    {
+     "time": "10:30",
+     "poi": "kh-0418",
+     "minutes": 40,
+     "name_en": "Gabi and Milk Interactive Park",
+     "note": "可與狐獴、小羊互動的小型動物園區，規模小；週六日 10:00 至 11:30 有上午時段，平日 13:00 起才開",
+     "note_en": "A small farm where you can meet meerkats and lambs. Small scale. Morning session 10:00 to 11:30 on weekends; weekdays open from 13:00 only.",
+     "from": {
+      "mode": "drive",
+      "min": 8,
+      "meters": 829,
+      "note": "自備機車或汽車（含停車 5 分鐘）",
+      "note_en": "Own scooter or car (including 5 min parking)"
+     }
+    },
+    {
+     "time": "11:50",
+     "poi": "kh-0142",
+     "minutes": 60,
+     "name_en": "Zihguan Fuchang Mutton and Seafood Shop",
+     "note": "午餐，10:00 至 13:30 供餐，13:00 前入座",
+     "note_en": "Lunch, served 10:00 to 13:30. Be seated before 13:00.",
+     "from": {
+      "mode": "drive",
+      "min": 8,
+      "meters": 797,
+      "note": "自備機車或汽車（含停車 5 分鐘）",
+      "note_en": "Own scooter or car (including 5 min parking)"
+     }
+    },
+    {
+     "time": "13:20",
+     "poi": "kh-0290",
+     "minutes": 50,
+     "name_en": "Mituo Aegean Coffee",
+     "note": "海景咖啡，週二休",
+     "note_en": "Seaside coffee. Closed Tuesdays.",
+     "from": {
+      "mode": "drive",
+      "min": 11,
+      "meters": 2026,
+      "note": "自備機車或汽車（含停車 5 分鐘）",
+      "note_en": "Own scooter or car (including 5 min parking)"
+     }
+    },
+    {
+     "time": "14:40",
+     "poi": "kh-0120",
+     "minutes": 90,
+     "name_en": "Keziliao Harbor",
+     "note": "魚市場，週六日 11:30 起，18:00 結束",
+     "note_en": "Fish market. Weekends from 11:30 to 18:00.",
+     "from": {
+      "mode": "drive",
+      "min": 15,
+      "meters": 3376,
+      "note": "自備機車或汽車（含停車 5 分鐘）",
+      "note_en": "Own scooter or car (including 5 min parking)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "route-aihe-dusk",
+   "name": "愛河黃昏散步半日",
+   "name_en": "Love River Dusk Walk (Half Day)",
+   "intro": "午餐後出發，下午由東向西：先在逍遙園看日式建築，吃冰、逛中央公園，傍晚搭愛河遊船看日落，晚餐吃鹽埕的筒仔米糕，最後喝一杯彈珠汽水綜合茶。",
+   "intro_en": "Start after lunch. East to west: a Japanese-era garden house, ice cream and Central Park in the afternoon, a Love River boat ride at sunset, bamboo-tube rice in Yancheng for dinner, and a marble-soda tea to finish.",
+   "color": "#8a5fc4",
+   "weekdays": [
+    1,
+    3,
+    4,
+    5,
+    6
+   ],
+   "weekdays_note": "午餐後出發，週二、週四至週日（逍遙園週一休、北港蔡三代筒仔米糕週三休）",
+   "weekdays_note_en": "Start after lunch. Tuesday and Thursday to Sunday (Xiaoyao Garden closes Monday; Beigang Cai Sandai Tube Rice Cake closes Wednesday)",
+   "notes": [
+    "午餐後出發：13:30 到逍遙園，午餐不在路線內。",
+    "中央公園的營業時間未查證（資料為未知），屬戶外公園，假設全天可進入。",
+    "愛河遊船平日 15:00 起，船班與天候取消以現場公告為準；北港蔡三代筒仔米糕的營業時間資料不完整，13:30 至 21:30。"
+   ],
+   "notes_en": [
+    "Start after lunch: arrive at Xiaoyao Garden at 13:30. Lunch is not part of the route.",
+    "Opening hours for Kaohsiung Central Park are unverified (no data). It is an outdoor park, so we assume it is open all day.",
+    "The Love River boat runs from 15:00 on weekdays; boat times and weather cancellations follow on-site notices. Opening hours for the bamboo-tube rice shop are incomplete: 13:30 to 21:30."
+   ],
+   "schedule": [
+    {
+     "time": "13:30",
+     "poi": "kh-0358",
+     "minutes": 50,
+     "name_en": "Xiaoyao Garden",
+     "note": "午餐後出發；日式建築與庭院，11:00 至 17:00 開放，週一休",
+     "note_en": "Start after lunch. Japanese-era building and garden, open 11:00 to 17:00; closed Mondays."
+    },
+    {
+     "time": "14:40",
+     "poi": "kh-0084",
+     "minutes": 30,
+     "name_en": "Sanquan Ice Cream Factory",
+     "note": "日治時期起家的冰店，10:00 至 21:00",
+     "note_en": "An ice shop founded in the Japanese era, open 10:00 to 21:00.",
+     "from": {
+      "mode": "walk",
+      "min": 16,
+      "meters": 820
+     }
+    },
+    {
+     "time": "15:25",
+     "poi": "kh-0007",
+     "minutes": 40,
+     "name_en": "Kaohsiung Central Park",
+     "note": "市區公園，營業時間資料為未知，屬戶外公園，假設全天可進入",
+     "note_en": "A city park. Opening hours are unknown; assumed open all day as an outdoor park.",
+     "from": {
+      "mode": "walk",
+      "min": 7,
+      "meters": 357
+     }
+    },
+    {
+     "time": "16:30",
+     "poi": "kh-0414",
+     "minutes": 50,
+     "name_en": "Love River Cruise (Embarkation at Guobin Station of the Love Boat)",
+     "note": "愛之船國賓站登船處，平日 15:00 起營業；船程接近 11 月日落（約 17:20），可順著河岸走一段",
+     "note_en": "Boarding point of the Love River boat at Guobin Station. Weekdays from 15:00; the ride is timed near November sunset (about 17:20). You can stroll along the bank first.",
+     "from": {
+      "mode": "walk",
+      "min": 21,
+      "meters": 1118
+     }
+    },
+    {
+     "time": "17:40",
+     "poi": "kh-0031",
+     "minutes": 50,
+     "name_en": "Beigang Cai Sandai Tube Rice Cake",
+     "note": "晚餐，筒仔米糕，13:30 至 21:30，週三休",
+     "note_en": "Dinner: bamboo-tube sticky rice, open 13:30 to 21:30. Closed Wednesdays.",
+     "from": {
+      "mode": "walk",
+      "min": 6,
+      "meters": 276
+     }
+    },
+    {
+     "time": "18:45",
+     "poi": "kh-0021",
+     "minutes": 20,
+     "name_en": "Granny Marble Soda and Mixed Tea Stall",
+     "note": "彈珠汽水綜合茶收尾，12:00 至 22:30",
+     "note_en": "Marble-soda mixed tea to finish, open 12:00 to 22:30.",
+     "from": {
+      "mode": "walk",
+      "min": 10,
+      "meters": 498
+     }
+    }
+   ]
+  },
+  {
+   "id": "route-zuoying-juancun-granary",
+   "name": "左營穀倉蓮池潭與眷村一日",
+   "name_en": "Zuoying Granary, Lotus Pond and Military Village Day",
+   "intro": "由南向北：早晨先喝咖啡、參觀穀物文創樂園，中午吃烤鴨港點，下午到蓮池潭龍虎塔，買餅，最後到眷村文化園區。",
+   "intro_en": "South to north: coffee and a grain-themed park in the morning, roast duck and dim sum for lunch, the Lotus Pond dragon and tiger pagodas, pastries, and a military village cultural park.",
+   "color": "#6f8f1f",
+   "weekdays": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "weekdays_note": "週二至週日（紅頂穀創穀物文創樂園週一休、再見捌捌陸週一休）",
+   "weekdays_note_en": "Tuesday to Sunday (Red Roof Grain Cultural Park and Bye Bye 886 - Taiwan Military Dependents' Village Cultural Park close Monday)",
+   "notes": [
+    "墨虎咖啡到紅頂穀創步行約 22 分鐘；紅頂穀創到鴨點棧、鴨點棧到龍虎塔兩段建議搭計程車或公車。",
+    "再見捌捌陸週二至週五 11:00 至 17:00、週六日 10:00 至 18:00，路線 14:55 到、16:25 離開。"
+   ],
+   "notes_en": [
+    "Mohu Coffee Zuoying Fuguo Branch to Red Roof Grain Cultural Park is about 22 minutes on foot; take a taxi or bus for the two legs from Red Roof Grain Cultural Park to Yadian Zhan Roast Duck and Dim Sum (Huaxia Branch) and on to the Dragon and Tiger Pagodas.",
+    "Bye Bye 886 is open 11:00 to 17:00 Tuesday to Friday and 10:00 to 18:00 on weekends; the route arrives at 14:55 and leaves at 16:25."
+   ],
+   "schedule": [
+    {
+     "time": "09:00",
+     "poi": "kh-0396",
+     "minutes": 40,
+     "name_en": "Mohu Coffee Zuoying Fuguo Branch",
+     "note": "07:00 開店，上午咖啡",
+     "note_en": "Opens 07:00. Morning coffee."
+    },
+    {
+     "time": "10:05",
+     "poi": "kh-0266",
+     "minutes": 80,
+     "name_en": "Red Roof Grain Cultural Park",
+     "note": "09:00 開館，週一休",
+     "note_en": "Opens 09:00. Closed Mondays.",
+     "from": {
+      "mode": "walk",
+      "min": 22,
+      "meters": 1163
+     }
+    },
+    {
+     "time": "11:45",
+     "poi": "kh-0427",
+     "minutes": 60,
+     "name_en": "Yadian Zhan Roast Duck and Dim Sum (Huaxia Branch)",
+     "note": "午餐，烤鴨港點，平日 11:30 至 14:00，假日 11:00 至 15:20",
+     "note_en": "Lunch: roast duck and dim sum. Weekdays 11:30 to 14:00; holidays 11:00 to 15:20.",
+     "from": {
+      "mode": "drive",
+      "min": 10,
+      "meters": 1593,
+      "note": "計程車或公車（含候車 5 分鐘）",
+      "note_en": "Taxi or bus (including 5 min wait)"
+     }
+    },
+    {
+     "time": "13:10",
+     "poi": "kh-0102",
+     "minutes": 40,
+     "name_en": "Dragon and Tiger Pagodas",
+     "note": "蓮池潭主景，全天開放",
+     "note_en": "The main view of Lotus Pond. Open all day.",
+     "from": {
+      "mode": "drive",
+      "min": 10,
+      "meters": 1702,
+      "note": "計程車或公車（含候車 5 分鐘）",
+      "note_en": "Taxi or bus (including 5 min wait)"
+     }
+    },
+    {
+     "time": "14:05",
+     "poi": "kh-0225",
+     "minutes": 25,
+     "name_en": "Zhongwai Bing Pu Qibing Cultural Creative Hall",
+     "note": "伴手餅鋪，08:00 至 20:00，買餅帶走",
+     "note_en": "A pastry shop for souvenirs, open 08:00 to 20:00. Buy cakes to take away.",
+     "from": {
+      "mode": "walk",
+      "min": 7,
+      "meters": 343
+     }
+    },
+    {
+     "time": "14:55",
+     "poi": "kh-0104",
+     "minutes": 90,
+     "name_en": "Bye Bye 886 - Taiwan Military Dependents' Village Cultural Park",
+     "note": "眷村文化園區，週二至週五 11:00 至 17:00，週六日 10:00 至 18:00，週一休",
+     "note_en": "A military village cultural park. Tue to Fri 11:00 to 17:00, Sat and Sun 10:00 to 18:00; closed Mondays.",
+     "from": {
+      "mode": "walk",
+      "min": 21,
+      "meters": 1080
+     }
+    }
+   ]
+  },
+  {
+   "id": "route-sanmin-science-river",
+   "name": "三民科工館與愛河之心一日",
+   "name_en": "Sanmin Science Museum and Love River Heart Day",
+   "intro": "由東向西：上午逛科工館、喝咖啡，中午吃拉麵，下午走愛河之心與黃金菠蘿城堡，傍晚前到三鳳宮，晚餐吃壽司。",
+   "intro_en": "East to west: the Science and Technology Museum and coffee in the morning, ramen for lunch, Love River Heart park and the Pineapple Castle in the afternoon, Sanfeng Temple, and sushi for dinner.",
+   "color": "#c2473f",
+   "weekdays": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "weekdays_note": "週二至週日（國立科學工藝博物館週一休、將太壽司週一休）",
+   "weekdays_note_en": "Tuesday to Sunday (National Science and Technology Museum and Jiangtai Sushi close Monday)",
+   "notes": [
+    "黃金菠蘿城堡的營業時間資料不完整，每日 09:00 至 21:00（來源記載不一，未查到官方公告）。",
+    "菠蘿城堡到三鳳宮 1.4 公里，建議搭計程車或公車，其餘步行。"
+   ],
+   "notes_en": [
+    "Opening hours for the Vigor Kobo Kaohsiung Golden Pineapple Castle are incomplete: 09:00 to 21:00 daily (sources differ; no official announcement found).",
+    "Vigor Kobo Kaohsiung Golden Pineapple Castle to Sanfeng Temple is 1.4 km; a taxi or bus is suggested, and the rest is on foot."
+   ],
+   "schedule": [
+    {
+     "time": "09:30",
+     "poi": "kh-0056",
+     "minutes": 90,
+     "name_en": "National Science and Technology Museum",
+     "note": "09:00 開館，週一休；售票至 16:00",
+     "note_en": "Opens 09:00; closed Mondays. Tickets sold until 16:00."
+    },
+    {
+     "time": "11:25",
+     "poi": "kh-0098",
+     "minutes": 40,
+     "name_en": "Ermu Coffee",
+     "note": "07:00 至 18:00，上午咖啡",
+     "note_en": "Open 07:00 to 18:00. Morning coffee.",
+     "from": {
+      "mode": "walk",
+      "min": 20,
+      "meters": 1043
+     }
+    },
+    {
+     "time": "12:35",
+     "poi": "kh-0170",
+     "minutes": 50,
+     "name_en": "Luoying Ramen",
+     "note": "午餐，拉麵，11:30 至 14:30 供餐",
+     "note_en": "Lunch: ramen, served 11:30 to 14:30.",
+     "from": {
+      "mode": "walk",
+      "min": 22,
+      "meters": 1142
+     }
+    },
+    {
+     "time": "13:40",
+     "poi": "kh-0406",
+     "minutes": 60,
+     "name_en": "Heart of the Love River",
+     "note": "愛河旁的公園，全天開放",
+     "note_en": "A park beside the Love River. Open all day.",
+     "from": {
+      "mode": "walk",
+      "min": 11,
+      "meters": 559
+     }
+    },
+    {
+     "time": "15:00",
+     "poi": "kh-0415",
+     "minutes": 50,
+     "name_en": "Vigor Kobo Kaohsiung Golden Pineapple Castle",
+     "note": "每日 09:00 至 21:00，來源記載不一，未查到官方公告",
+     "note_en": "Open 09:00 to 21:00 daily; sources differ and no official announcement was found.",
+     "from": {
+      "mode": "walk",
+      "min": 15,
+      "meters": 794
+     }
+    },
+    {
+     "time": "16:10",
+     "poi": "kh-0209",
+     "minutes": 30,
+     "name_en": "Sanfeng Temple",
+     "note": "廟宇，每日 06:00 至 22:00",
+     "note_en": "A temple. Open 06:00 to 22:00 daily.",
+     "from": {
+      "mode": "drive",
+      "min": 9,
+      "meters": 1418,
+      "note": "計程車或公車（含候車 5 分鐘）",
+      "note_en": "Taxi or bus (including 5 min wait)"
+     }
+    },
+    {
+     "time": "17:30",
+     "poi": "kh-0176",
+     "minutes": 70,
+     "name_en": "Jiangtai Sushi",
+     "note": "晚餐，壽司，17:00 至 23:30，週一休",
+     "note_en": "Dinner: sushi, open 17:00 to 23:30. Closed Mondays.",
+     "from": {
+      "mode": "walk",
+      "min": 6,
+      "meters": 278
+     }
+    }
+   ]
+  },
+  {
+   "id": "route-lingya-art-harbor",
+   "name": "苓雅藝文到港邊一日",
+   "name_en": "Lingya Arts to the Harbor Day",
+   "intro": "由東向西、午後收在港邊：上午從衛武迷迷村到高雄市文化中心，中午吃餐廳，下午嘗白糖粿、在光榮碼頭看港景，最後到鹽埕喝奶茶。",
+   "intro_en": "East to west, ending at the harbor: an art village and the Kaohsiung Cultural Center in the morning, lunch at a local restaurant, a traditional rice-cake snack and the harbor view at Glory Pier in the afternoon, and milk tea in Yancheng to finish.",
+   "color": "#d0709a",
+   "weekdays": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "weekdays_note": "週二至週日（高雄市文化中心週一休、波記食堂週一休）",
+   "weekdays_note_en": "Tuesday to Sunday (Kaohsiung Cultural Center and Bo Ji Shitang close Monday)",
+   "notes": [
+    "營業時間未查證的站有 2 個：高雄市文化中心、光榮碼頭，都只排白天。",
+    "文化中心的時間參考至高館（週二、三、四、日 10:30 至 17:30，週五、六 10:30 至 20:00，週一休），不是文化中心園區的官方公告，出發前請先查證。",
+    "衛武迷迷村到文化中心、文化中心到波記食堂兩段建議搭計程車或公車，其餘步行。",
+    "高雄市文化中心自 2026 年 3 月起進行耐震補強暨修繕工程，施工可能影響部分區域與下半年展演，出發前請先確認開放狀況。",
+    "光榮碼頭一帶的舊十三號碼頭腹地已於 2026 年 5 月 8 日轉為 FOCUS 13 珊瑚廣場商場，開放時間依商場與各店，以現場為準。"
+   ],
+   "notes_en": [
+    "Two stops have unverified opening hours: Kaohsiung Cultural Center and Glory Pier. Both are scheduled in daytime only.",
+    "The Cultural Center times follow the Zhigao Hall (Tue, Wed, Thu and Sun 10:30 to 17:30, Fri and Sat 10:30 to 20:00, closed Monday). This is not an official announcement for the Cultural Center grounds, so check before you go.",
+    "Take a taxi or bus for the legs from the Weiwu Mimi Village to the Kaohsiung Cultural Center and on to Bo Ji Shitang; the rest is on foot.",
+    "The Kaohsiung Cultural Center has been undergoing seismic retrofit and repair work since March 2026, which may affect some areas and second-half programming; confirm what is open before you go.",
+    "The former Pier 13 site near Glory Pier became the FOCUS 13 Coral Plaza shopping mall on May 8, 2026; hours follow the mall and its shops, so go by what is posted on site."
+   ],
+   "schedule": [
+    {
+     "time": "09:00",
+     "poi": "kh-0364",
+     "minutes": 60,
+     "name_en": "Weiwu Mimi Village",
+     "note": "衛武營旁的藝文空間，全天開放",
+     "note_en": "An art space next to Weiwuying. Open all day."
+    },
+    {
+     "time": "10:40",
+     "poi": "kh-0057",
+     "minutes": 90,
+     "name_en": "Kaohsiung Cultural Center",
+     "note": "2026 年 3 月起進行耐震補強暨修繕工程，部分區域與下半年展演可能受影響，出發前請確認開放狀況；營業時間未查證；參考至高館時間：週二、三、四、日 10:30 至 17:30，週五、六 10:30 至 20:00，週一休（這是至高館的時間，不是文化中心園區的公告）",
+     "note_en": "Seismic retrofit and repair work has been under way since March 2026; some areas and second-half programming may be affected, so confirm what is open before you go. Opening hours unverified. Reference times from the Zhigao Hall: Tue, Wed, Thu, Sun 10:30 to 17:30; Fri, Sat 10:30 to 20:00; closed Mondays (these are the Zhigao Hall times, not an announcement for the Cultural Center grounds).",
+     "from": {
+      "mode": "drive",
+      "min": 13,
+      "meters": 2583,
+      "note": "計程車或公車（含候車 5 分鐘）",
+      "note_en": "Taxi or bus (including 5 min wait)"
+     }
+    },
+    {
+     "time": "12:40",
+     "poi": "kh-0070",
+     "minutes": 70,
+     "name_en": "Bo Ji Shitang",
+     "note": "午餐，11:30 至 14:00 供餐，週一休",
+     "note_en": "Lunch, served 11:30 to 14:00. Closed Mondays.",
+     "from": {
+      "mode": "drive",
+      "min": 11,
+      "meters": 1830,
+      "note": "計程車或公車（含候車 5 分鐘）",
+      "note_en": "Taxi or bus (including 5 min wait)"
+     }
+    },
+    {
+     "time": "14:30",
+     "poi": "kh-0158",
+     "minutes": 20,
+     "name_en": "Chen's 50-Year-Old White Sugar Fried Rice Cake",
+     "note": "14:30 開賣，傳統白糖粿",
+     "note_en": "Opens 14:30. Traditional white sugar rice cake.",
+     "from": {
+      "mode": "walk",
+      "min": 9,
+      "meters": 451
+     }
+    },
+    {
+     "time": "15:10",
+     "poi": "kh-0207",
+     "minutes": 60,
+     "name_en": "Glory Pier",
+     "note": "戶外觀景點，營業時間未查證，只排白天，17:00 前離開；舊稱十三號碼頭的腹地已於 2026 年 5 月轉為 FOCUS 13 珊瑚廣場商場，開放範圍與時間以現場為準",
+     "note_en": "An outdoor viewpoint. Opening hours unverified; scheduled for daytime, leave before 17:00. The former Pier 13 site became the FOCUS 13 Coral Plaza shopping mall in May 2026, so the open areas and hours are as posted on site.",
+     "from": {
+      "mode": "walk",
+      "min": 11,
+      "meters": 588
+     }
+    },
+    {
+     "time": "16:40",
+     "poi": "kh-0197",
+     "minutes": 30,
+     "name_en": "Shuangfei Milk Tea (Yancheng Main Branch)",
+     "note": "奶茶收尾，每日 09:00 至 21:00，位於鹽埕",
+     "note_en": "Milk tea to finish, open 09:00 to 21:00 daily. Located in Yancheng.",
+     "from": {
+      "mode": "walk",
+      "min": 17,
+      "meters": 901
+     }
+    }
+   ]
+  }
+ ]
+}

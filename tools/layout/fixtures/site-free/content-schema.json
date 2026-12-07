@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "pack": "policy",
+  "fieldTypes": ["text", "longtext", "link", "tag", "date", "level", "image", "flag"],
+  "types": {
+    "policy": { "label": { "zh": "細項", "en": "Item" }, "card": ["summary", "facts", "timeline", "owner", "featured", "updated", "sources"], "filters": ["timeline", "region"] }
+  },
+  "fields": {
+    "summary":  { "type": "longtext", "in": "items", "required": true, "i18n": "summary_en", "label": { "zh": "說明", "en": "Summary" } },
+    "facts":    { "type": "longtext", "in": "items", "list": true, "label": { "zh": "重點事實", "en": "Key facts" } },
+    "timeline": { "type": "tag", "in": "items", "required": true, "values": ["y1", "y2-3", "y4"], "valueLabels": { "y1": { "zh": "第 1 年", "en": "Year 1" }, "y2-3": { "zh": "第 2 至 3 年", "en": "Years 2–3" }, "y4": { "zh": "第 4 年", "en": "Year 4" } }, "label": { "zh": "時程", "en": "Timeline" } },
+    "owner":    { "type": "text", "in": "items", "label": { "zh": "負責小組", "en": "Owner" } },
+    "featured": { "type": "flag", "in": "items", "label": { "zh": "精選", "en": "Featured" } },
+    "updated":  { "type": "date", "in": "items", "label": { "zh": "更新日期", "en": "Updated" } },
+    "sources":  { "type": "link", "in": "items", "list": true, "label": { "zh": "參考連結", "en": "Links" } }
+  }
+}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fffaf2">
+<title data-en="Life Hacker Isles (Demo)">生活黑客群島（示範）</title>
+<meta name="description" data-en-content="A cute pastel clay 3D archipelago that maps policy items as islands. All content is a fictional demo." content="可愛粉彩黏土風的 3D 群島，把政策項目畫成一座座島。內容皆為虛構示範。">
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./islands.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<main id="app">
+  <div id="stage" role="img" data-en-label="3D archipelago map: drag to rotate and pan, scroll to zoom, double-click to zoom in; arrow keys pan, plus and minus zoom, square brackets switch islands" aria-label="3D 群島地圖：拖曳旋轉與平移、滾輪縮放、雙擊拉近；方向鍵平移，加減號縮放，中括號切換上一島與下一島"></div>
+
+  <header class="brand">
+    <div>
+      <h1 data-en="Life Hacker Isles (Demo)">生活黑客群島（示範）</h1>
+      <p class="brand-sub">LIFE HACKER ISLES · DEMO</p>
+    </div>
+  </header>
+
+  <nav class="tools" data-open="0" aria-label="地圖工具" data-en-label="Map tools">
+    <button type="button" id="btn-tools-toggle" class="tools-toggle" aria-expanded="false" aria-controls="tools-body" aria-label="地圖工具選單" data-en-label="Map tools menu" title="地圖工具選單" data-en-title="Map tools menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+    </button>
+    <div class="tools-body" id="tools-body">
+    <button type="button" id="btn-zoom-in" aria-label="放大" data-en-label="Zoom in" title="放大" data-en-title="Zoom in">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>
+    </button>
+    <button type="button" id="btn-zoom-out" aria-label="縮小" data-en-label="Zoom out" title="縮小" data-en-title="Zoom out">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12h13" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>
+    </button>
+    <button type="button" id="btn-compass" aria-label="指北針：回到預設方位" data-en-label="Compass: reset to default heading">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.8" opacity="0.35"/><g class="needle"><path d="M12 3.6 15 12h-6z" fill="#ff6f93"/><path d="M12 20.4 9 12h6z" fill="currentColor" opacity="0.55"/></g></svg>
+    </button>
+    <button type="button" id="btn-home" aria-label="飛回全景" data-en-label="Fly back to overview">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7V19a1.5 1.5 0 0 1-1.5 1.5H15v-5.5H9v5.5H5.5A1.5 1.5 0 0 1 4 19z" fill="currentColor"/></svg>
+      <span data-en="Overview">全景</span>
+    </button>
+    <button type="button" id="btn-links" aria-pressed="false" aria-label="顯示全部協作線" data-en-label="Show all collaboration links"></button>
+    <a id="btn-lang" class="lang" href="?lang=en" hreflang="en" aria-label="Switch to English" data-en-label="Switch to Chinese"><b class="lang-on">中</b><i aria-hidden="true">/</i><b>EN</b></a>
+    <button type="button" id="btn-help" aria-label="操作說明" data-en-label="How to use" title="操作說明" data-en-title="How to use"></button>
+    </div>
+  </nav>
+  <button type="button" id="btn-compass-mini" class="tools-compass" aria-label="指北針：回到預設方位" data-en-label="Compass: reset to default heading">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.8" opacity="0.35"/><g class="needle"><path d="M12 3.6 15 12h-6z" fill="#ff6f93"/><path d="M12 20.4 9 12h6z" fill="currentColor" opacity="0.55"/></g></svg>
+  </button>
+
+  <section class="hud" aria-label="時段" data-en-label="Time of day">
+    <button type="button" id="btn-time" class="time-toggle" aria-label="選擇時段" data-en-label="Choose time of day" aria-expanded="false" aria-controls="time-seg">時間</button>
+    <div class="seg" id="time-seg" role="group" aria-label="時段切換" data-en-label="Time presets"></div>
+  </section>
+
+  <footer class="foot">
+    <span data-en="All demo content is fictional">示範內容皆為虛構</span>
+  </footer>
+
+  <div class="loading" id="loading" role="status">
+    <div class="loading-blob" aria-hidden="true"><i></i><i></i><i></i></div>
+    <h2 data-en="Shaping the isles…">正在捏群島…</h2>
+    <p id="loading-text" data-en="Preparing the clay">準備黏土中</p>
+  </div>
+</main>
+<script type="module" src="./js/main-islands.js" onerror="document.getElementById('loading').classList.add('error');document.getElementById('loading-text').textContent='程式載入失敗，請確認網路連線後重新整理。';"></script>
+</body>
+</html>

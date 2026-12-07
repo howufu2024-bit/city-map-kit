@@ -1,0 +1,1 @@
+{ "version": 1, "id": "cityB", "url": "", "api": "", "name": { "zh": "乙城地圖" }, "city": { "zh": "乙城" }, "modules": ["real-terrain", "travel"] }

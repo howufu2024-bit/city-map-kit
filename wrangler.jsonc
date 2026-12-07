@@ -1,0 +1,14 @@
+// Cloudflare 部署設定範本：靜態網站以 Workers 靜態資產部署。
+// 本檔只給根目錄的範例站使用。新城市請用 npm run setup 與 tools/setup/cloud.mjs，不要直接改這個檔來部署。
+// 先執行 node tools/deploy/build_dist.mjs 產生 dist/，再執行 npx wrangler@4.153.0 deploy。
+{
+  // 必須改成你自己的名稱（小寫英文、數字、連字號）。保留 REPLACE_ME 開頭時，wrangler 會拒絕部署，這是刻意的防呆。
+  "name": "REPLACE_ME_site_name",
+  "compatibility_date": "2026-10-01",
+  "assets": { "directory": "./dist" },
+  "workers_dev": true
+  // 要綁自己的網域時，加上下列 routes（網域須已在你的 Cloudflare 帳號內）：
+  // "routes": [
+  //   { "pattern": "your-domain.example", "custom_domain": true }
+  // ]
+}

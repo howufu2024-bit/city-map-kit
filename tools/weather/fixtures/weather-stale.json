@@ -1,0 +1,18 @@
+{
+ "district": "新興區",
+ "state": "rain",
+ "temp": 24.1,
+ "pop": 70,
+ "desc": "陰時多雲短暫陣雨",
+ "code": 13,
+ "obs": {
+  "station": "新興",
+  "temp": 24.1,
+  "weather": "陰有雨",
+  "time": "2026-10-27T18:43:00+08:00",
+  "nearby": false
+ },
+ "updated": "2026-10-28T00:00:00.000Z",
+ "source": "cwa",
+ "cache": "miss"
+}

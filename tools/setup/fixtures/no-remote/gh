@@ -1,0 +1,6 @@
+#!/bin/sh
+# 遠端指令攔截腳本（第 6 階段計畫 3.5 節）：放在 PATH 最前面，任何 gh 呼叫只寫一行紀錄並以 97 結束，不連網、不啟動任何程式。
+log="${NO_REMOTE_LOG:-${TMPDIR:-/tmp}/khmap-no-remote.log}"
+echo "gh $*" >> "$log"
+echo "遠端指令被攔截（no-remote）：gh $*" >&2
+exit 97

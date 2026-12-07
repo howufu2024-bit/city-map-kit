@@ -1,0 +1,13 @@
+{
+  "protocol": "khmap-visit/1",
+  "site_url": "https://example-user.github.io",
+  "api_url": "https://example-user.github.io",
+  "name": { "zh": "我的網站", "en": "My Site" },
+  "city": { "zh": "高雄", "en": "Kaohsiung" },
+  "lat": 22.63,
+  "lng": 120.3,
+  "color": "#ff8fab",
+  "kind": "portfolio",
+  "item_count": 12,
+  "item_label": { "zh": "件作品", "en": "works" }
+}

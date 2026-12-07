@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "id": "lite",
+  "url": "https://lite.invalid/",
+  "api": "",
+  "endpoints": {},
+  "name": {
+    "zh": "降級測試地圖",
+    "zhShort": "降級測試",
+    "en": "Lite Test Map",
+    "enHeading": "Lite Test Map",
+    "enCert": "Lite Test Travel Map",
+    "sub": "LITE TEST MAP"
+  },
+  "city": {
+    "zh": "測試市",
+    "en": "Testville"
+  },
+  "brand": {
+    "color": "#ff8fab",
+    "logo": "/img/logo.png",
+    "ogImage": "/og-image.png"
+  },
+  "card": {
+    "center": {
+      "lat": 22.63,
+      "lng": 120.3
+    }
+  },
+  "footer": [
+    {
+      "zh": "文字版目錄",
+      "en": "Text directory",
+      "href": "/list/",
+      "hrefEn": "/en/list/"
+    },
+    {
+      "zh": "隱私權政策",
+      "en": "Privacy Policy",
+      "href": "/privacy/",
+      "hrefEn": "/en/privacy/"
+    },
+    {
+      "zh": "服務條款",
+      "en": "Terms of Service",
+      "href": "/terms/",
+      "hrefEn": "/en/terms/"
+    },
+    {
+      "zh": "©2026 降級測試",
+      "href": "https://lite.invalid/",
+      "external": true
+    },
+    {
+      "zh": "地圖資料 © OpenStreetMap 貢獻者",
+      "en": "Map data © OpenStreetMap contributors",
+      "href": "https://www.openstreetmap.org/copyright",
+      "external": true
+    }
+  ],
+  "modules": [
+    "real-terrain",
+    "travel"
+  ]
+}

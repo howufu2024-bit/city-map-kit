@@ -1,0 +1,54 @@
+/* 第二型（抽象群島）專用樣式：內容卡（ccard-）與協作線圖例（links-）。共用變數取自 style.css 的 :root。 */
+
+/* 內容卡：桌機在左側，手機改成 bottom sheet（sheet.js 以 --sh 控制高度） */
+.ccard { position: absolute; left: 16px; top: 100px; z-index: 8; width: min(340px, calc(100vw - 32px)); max-height: calc(100% - 100px - 112px); display: flex; flex-direction: column; border-radius: 22px; background: #fffaf2; color: #4a3b35; box-shadow: 0 18px 40px rgba(110, 72, 60, 0.16), 0 6px 14px rgba(110, 72, 60, 0.08), 0 1px 3px rgba(110, 72, 60, 0.08); opacity: 0; visibility: hidden; transform: translateX(-16px); transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s; }
+.ccard.open { opacity: 1; visibility: visible; transform: none; }
+.ccard-body { overflow-y: auto; padding: 16px 18px; overscroll-behavior: contain; scrollbar-width: thin; }
+.ccard-close { position: absolute; top: 10px; right: 10px; z-index: 2; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(255, 250, 242, 0.9); color: #76655c; transition: background 0.2s; }
+.ccard-close:hover { background: #ffe1e8; color: #4a3b35; }
+.ccard-close svg { width: 18px; height: 18px; }
+.ccard-head { padding-right: 34px; }
+.ccard-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 6px; font-size: 12px; font-weight: 800; letter-spacing: 0.04em; }
+.ccard-type, .ccard-island { display: inline-block; padding: 2px 9px; border-radius: 999px; }
+.ccard-type { background: #ffe1e8; color: #b8305a; }
+.ccard-island { background: #dcf4ee; color: #1f7a68; }
+.ccard-title { margin: 0 0 10px; font-size: 20px; font-weight: 900; line-height: 1.3; letter-spacing: 0.02em; outline: none; }
+.ccard-rows { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.ccard-row { display: flex; flex-direction: column; gap: 4px; }
+.ccard-label { font-size: 12px; font-weight: 800; letter-spacing: 0.06em; color: #76655c; }
+.ccard-value { margin: 0; font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+.ccard-text { white-space: pre-line; }
+.ccard-bullets, .ccard-links, .ccard-chips { margin: 0; padding: 0; list-style: none; }
+.ccard-bullets li { position: relative; padding-left: 16px; }
+.ccard-bullets li::before { content: ""; position: absolute; left: 3px; top: 0.72em; width: 6px; height: 6px; border-radius: 50%; background: #ff8fab; }
+.ccard-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.ccard-chip, .ccard-chips li { display: inline-block; padding: 2px 10px; border-radius: 999px; background: #ffe1e8; color: #b8305a; font-size: 13px; font-weight: 800; }
+.ccard-badge { display: inline-block; padding: 2px 10px; border-radius: 999px; background: #ffe08a; color: #6d4c12; font-size: 12px; font-weight: 900; letter-spacing: 0.06em; }
+.ccard-links li + li { margin-top: 4px; }
+.ccard-links a { color: #b8305a; font-weight: 700; text-underline-offset: 3px; }
+.ccard-img { display: block; max-width: 100%; border-radius: 14px; }
+:root[data-theme="dark"] .ccard { background: rgba(52, 46, 72, 0.96); color: #fff3ea; }
+:root[data-theme="dark"] .ccard-label { color: #cbbfd6; }
+:root[data-theme="dark"] .ccard-close { background: rgba(52, 46, 72, 0.9); color: #cbbfd6; }
+:root[data-theme="dark"] .ccard-links a { color: #ff8fab; }
+@media (max-width: 800px) {
+  .ccard, .ccard.open { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: none; height: var(--sh, 18%); border-radius: 22px 22px 0 0; transition: height 0.28s cubic-bezier(0.3, 1.1, 0.5, 1), opacity 0.25s, visibility 0.25s, transform 0.25s; box-shadow: 0 -8px 28px rgba(110, 72, 60, 0.2); }
+  .ccard { z-index: 9; transform: translateY(24px); }
+  .ccard.open { transform: none; }
+  .ccard.dragging { transition: none; }
+  .ccard-body { flex: 1; min-height: 0; padding: 4px 16px calc(16px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ccard { transition: none; }
+}
+
+/* 協作線圖例：有線可見時顯示，三種線型對應證據等級（實線、虛線、點線） */
+.links-legend { position: absolute; left: 16px; bottom: 16px; z-index: 6; display: flex; flex-direction: column; gap: 4px; padding: 8px 12px; border-radius: var(--r-md); background: var(--paper); backdrop-filter: blur(12px) saturate(1.2); -webkit-backdrop-filter: blur(12px) saturate(1.2); border: 1.5px solid rgba(255, 255, 255, 0.75); box-shadow: var(--shadow); font-size: 12.5px; font-weight: 700; color: var(--ink); }
+.links-legend[hidden] { display: none; }
+.links-key { display: flex; align-items: center; gap: 8px; }
+.links-key svg { width: 36px; height: 8px; flex: none; color: #ff8a7a; }
+#btn-links svg { width: 20px; height: 8px; }
+#btn-links[aria-pressed="true"] { background: var(--peach-soft); }
+@media (max-width: 800px) {
+  .links-legend { bottom: auto; top: 64px; }
+}

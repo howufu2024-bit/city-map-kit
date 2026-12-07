@@ -1,0 +1,5 @@
+{
+  "note": "doctor 讀取的設定檔：flag 為命令列參數名稱、default 為預設路徑（相對專案根目錄）。字樣放資料檔，tools/setup 其餘程式不含雲端工具名稱（第 6 階段計畫 3.5 節第 5 點靜態斷言）。doctor 只讀這些檔的鍵名，不輸出任何值。",
+  "worker_config": { "flag": "--wrangler", "default": "worker/wrangler.toml", "required_when_explicit": true },
+  "dev_vars": { "flag": "--dev-vars", "default": "worker/.dev.vars", "required_when_explicit": true }
+}

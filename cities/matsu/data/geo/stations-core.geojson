@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","metadata":{"crs":"local-meters","origin":{"lat0":26.1281,"lng0":119.9414},"x":"(lng-lng0)*cos(lat0)*111320","z":"-(lat-lat0)*110574","license":"© OpenStreetMap contributors, ODbL"},"features":[]}

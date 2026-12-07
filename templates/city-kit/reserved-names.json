@@ -1,0 +1,5 @@
+{
+  "note": "保留名稱：新城市的代號與衍生資源名稱（代號-cache、-db、-api、-map）不得等於這些名稱，避免與上游正式站的 Cloudflare 資源撞名。setup 與 cloud.mjs preflight 另會讀 config_files 列出的雲端設定檔的 name 與 database_name 一併比對。",
+  "names": ["khmap", "khmap-api", "khmap-db", "khmap-directory", "kh-travel", "kh-travel-map", "kaohsiung"],
+  "config_files": ["worker/wrangler.toml", "worker/wrangler.dev.toml", "worker/wrangler.directory.toml", "worker/wrangler.toml.example", "kits/visit-worker/wrangler.toml", "wrangler.jsonc"]
+}

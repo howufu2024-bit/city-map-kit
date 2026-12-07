@@ -1,0 +1,4004 @@
+[
+ {
+  "osm": "r19803481",
+  "name": "午沙沙灘",
+  "name_en": "Wusha Beach",
+  "kind": "spot",
+  "category": "beach",
+  "lat": 26.218287,
+  "lng": 119.988335,
+  "township": "北竿鄉",
+  "tags": {
+   "natural": "beach"
+  }
+ },
+ {
+  "osm": "w238452375",
+  "name": "坂里沙灘",
+  "name_en": "",
+  "kind": "spot",
+  "category": "beach",
+  "lat": 26.213778,
+  "lng": 119.97462,
+  "township": "北竿鄉",
+  "tags": {
+   "natural": "beach"
+  }
+ },
+ {
+  "osm": "w237173509",
+  "name": "塘后沙灘",
+  "name_en": "",
+  "kind": "spot",
+  "category": "beach",
+  "lat": 26.222875,
+  "lng": 120.004903,
+  "township": "北竿鄉",
+  "tags": {
+   "natural": "beach"
+  }
+ },
+ {
+  "osm": "w237173510",
+  "name": "塘后沙灘",
+  "name_en": "",
+  "kind": "spot",
+  "category": "beach",
+  "lat": 26.223692,
+  "lng": 120.00481,
+  "township": "北竿鄉",
+  "tags": {
+   "natural": "beach"
+  }
+ },
+ {
+  "osm": "n6052576985",
+  "name": "Sharetea 歇腳亭",
+  "name_en": "Sharetea",
+  "kind": "food",
+  "category": "cafe",
+  "lat": 26.223264,
+  "lng": 119.99821,
+  "township": "北竿鄉",
+  "tags": {
+   "amenity": "cafe"
+  }
+ },
+ {
+  "osm": "n4195522294",
+  "name": "家適咖啡",
+  "name_en": "Just Cafe",
+  "kind": "food",
+  "category": "cafe",
+  "lat": 26.22421,
+  "lng": 119.981994,
+  "township": "北竿鄉",
+  "tags": {
+   "amenity": "cafe"
+  }
+ },
+ {
+  "osm": "n9201824118",
+  "name": "橋仔阿婆",
+  "name_en": "",
+  "kind": "food",
+  "category": "cafe",
+  "lat": 26.235275,
+  "lng": 119.993637,
+  "township": "北竿鄉",
+  "tags": {
+   "amenity": "cafe"
+  }
+ },
+ {
+  "osm": "n9202046817",
+  "name": "百分幸福咖啡廳",
+  "name_en": "",
+  "kind": "food",
+  "category": "cafe",
+  "lat": 26.220516,
+  "lng": 120.008656,
+  "township": "北竿鄉",
+  "tags": {
+   "amenity": "cafe"
+  }
+ },
+ {
+  "osm": "n7543116185",
+  "name": "芹沃",
+  "name_en": "",
+  "kind": "food",
+  "category": "cafe",
+  "lat": 26.224148,
+  "lng": 119.982384,
+  "township": "北竿鄉",
+  "tags": {
+   "amenity": "cafe"
+  }
+ },
+ {
+  "osm": "n9204138917",
+  "name": "雲記冰店",
+  "name_en": "",
+  "kind": "food",
+  "category": "cafe",
+  "lat": 26.224146,
+  "lng": 119.982051,
+  "township": "北竿鄉",
+  "tags": {
+   "amenity": "cafe"
+  }
+ },
+ {
+  "osm": "w1362546005",
+  "name": "06據點",
+  "name_en": "Outpost 06",
+  "kind": "spot",
+  "category": "historic",
+  "lat": 26.227784,
+  "lng": 120.014318,
+  "township": "北竿鄉",
+  "tags": {
+   "historic": "bunker"
+  }
+ },
+ {
+  "osm": "n12570841237",
+  "name": "亮島島尾考古遺址",
+  "name_en": "",
+  "kind": "spot",
+  "category": "historic",
+  "lat": 26.345235,
+  "lng": 120.2277,
+  "township": "北竿鄉",
+  "tags": {
+   "historic": "archaeological_site"
+  }
+ },
+ {
+  "osm": "w225425413",
+  "name": "北海坑道",
+  "name_en": "Beihai Tunnel",
+  "kind": "spot",
+  "category": "historic",
+  "lat": 26.217128,
+  "lng": 119.981119,
+  "township": "北竿鄉",
+  "tags": {
+   "historic": "bunker"
+  }
+ },
+ {
+  "osm": "n2451212562",
+  "name": "午沙北海坑道",
+  "name_en": "Wusha Beihai Tunnel",
+  "kind": "spot",
+  "category": "historic",
+  "lat": 26.216153,
+  "lng": 119.97847,
+  "township": "北竿鄉",
+  "tags": {
+   "tourism": "attraction",
+   "historic": "bunker"
+  }
+ },
+ {
+  "osm": "w237174216",
+  "name": "坂里大宅古厝",
+  "name_en": "",
+  "kind": "spot",
+  "category": "historic",
+  "lat": 26.216138,
+  "lng": 119.974139,
+  "township": "北竿鄉",
+  "tags": {
+   "tourism": "attraction",
+   "historic": "building"
+  }
+ },
+ {
+  "osm": "w1179637447",
+  "name": "大坵堡",
+  "name_en": "",
+  "kind": "spot",
+  "category": "historic",
+  "lat": 26.244645,
+  "lng": 119.997843,
+  "township": "北竿鄉",
+  "tags": {
+   "historic": "castle"
+  }
+ },
+ {
+  "osm": "n2463960484",
+  "name": "06據點",
+  "name_en": "Outpost 06",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.228,
+  "lng": 120.014159,
+  "township": "北竿鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "w238455441",
+  "name": "08據點",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.223333,
+  "lng": 120.012743,
+  "township": "北竿鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "n13288202339",
+  "name": "「精誠團結、擁護政府、自力更生、奮發圖強」精神標語",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.221967,
+  "lng": 119.983288,
+  "township": "北竿鄉",
+  "tags": {
+   "tourism": "artwork"
+  }
+ },
+ {
+  "osm": "n2342030439",
+  "name": "一柱擎天碑",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.226678,
+  "lng": 119.997159,
+  "township": "北竿鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "n5159887395",
+  "name": "中沃",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.279176,
+  "lng": 119.984726,
+  "township": "北竿鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "n13285298772",
+  "name": "中華民國萬歲",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.225019,
+  "lng": 119.99738,
+  "township": "北竿鄉",
+  "tags": {
+   "tourism": "artwork"
+  }
+ },
+ {
+  "osm": "n5159887396",
+  "name": "仁坡",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.27823,
+  "lng": 119.982153,
+  "township": "北竿鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "n5159887400",
+  "name": "信坡",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.26966,
+  "lng": 119.979826,
+  "township": "北竿鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "n5159887398",
+  "name": "南沃",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.2758,
+  "lng": 119.985518,
+  "township": "北竿鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "n13288058299",
+  "name": "同島一命",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.220647,
+  "lng": 119.995588,
+  "township": "北竿鄉",
+  "tags": {
+   "tourism": "artwork"
+  }
+ },
+ {
+  "osm": "n5159887404",
+  "name": "和坡",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.269845,
+  "lng": 119.987831,
+  "township": "北竿鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "w238574867",
+  "name": "壁山觀景台",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.225186,
+  "lng": 119.992608,
+  "township": "北竿鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "w1179954648",
+  "name": "大坵入口意象 - 梅花鹿",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.244347,
+  "lng": 119.996094,
+  "township": "北竿鄉",
+  "tags": {
+   "tourism": "artwork"
+  }
+ },
+ {
+  "osm": "n9201675818",
+  "name": "大坵堡",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.244671,
+  "lng": 119.997872,
+  "township": "北竿鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "n8783921763",
+  "name": "大胆據點",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.221206,
+  "lng": 120.008835,
+  "township": "北竿鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "n5159887392",
+  "name": "忠坡",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.28291,
+  "lng": 119.988763,
+  "township": "北竿鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "n5159887401",
+  "name": "愛坡",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.273156,
+  "lng": 119.981501,
+  "township": "北竿鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "n5159887405",
+  "name": "東沃",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.272882,
+  "lng": 119.987444,
+  "township": "北竿鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "n4573410306",
+  "name": "海上孔子像",
+  "name_en": "Confucius Rock",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.213911,
+  "lng": 120.011955,
+  "township": "北竿鄉",
+  "tags": {
+   "tourism": "artwork"
+  }
+ },
+ {
+  "osm": "n10956404877",
+  "name": "白石嶺烽火台",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.246315,
+  "lng": 120.001595,
+  "township": "北竿鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "n2463913412",
+  "name": "碧園",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.220324,
+  "lng": 119.988288,
+  "township": "北竿鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "n5159887403",
+  "name": "義坡",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.268304,
+  "lng": 119.982855,
+  "township": "北竿鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "n5159887391",
+  "name": "英雄坡",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.27864,
+  "lng": 119.99025,
+  "township": "北竿鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "n2463980776",
+  "name": "莒光堡",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.23035,
+  "lng": 119.99498,
+  "township": "北竿鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "n13288140731",
+  "name": "蔣公塑像",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.221855,
+  "lng": 119.983294,
+  "township": "北竿鄉",
+  "tags": {
+   "tourism": "artwork"
+  }
+ },
+ {
+  "osm": "n13288083985",
+  "name": "蔣公銅像",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.220732,
+  "lng": 119.992274,
+  "township": "北竿鄉",
+  "tags": {
+   "tourism": "artwork"
+  }
+ },
+ {
+  "osm": "n10081057617",
+  "name": "蛤蠣島",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.195022,
+  "lng": 119.972698,
+  "township": "北竿鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "n12552455347",
+  "name": "還我河山",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.22387,
+  "lng": 119.998572,
+  "township": "北竿鄉",
+  "tags": {
+   "tourism": "artwork"
+  }
+ },
+ {
+  "osm": "n5159887399",
+  "name": "鐵尖",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.272143,
+  "lng": 119.978914,
+  "township": "北竿鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "n2463941408",
+  "name": "馬鼻灣",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.221847,
+  "lng": 120.0005,
+  "township": "北竿鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "w1442885809",
+  "name": "高登之光 汪喜田紀念雕像",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.276777,
+  "lng": 119.987314,
+  "township": "北竿鄉",
+  "tags": {
+   "tourism": "artwork"
+  }
+ },
+ {
+  "osm": "w238455440",
+  "name": "戰爭和平紀念館",
+  "name_en": "",
+  "kind": "spot",
+  "category": "museum",
+  "lat": 26.220612,
+  "lng": 120.008665,
+  "township": "北竿鄉",
+  "tags": {
+   "tourism": "museum"
+  }
+ },
+ {
+  "osm": "n2463980807",
+  "name": "橋仔漁村展示館",
+  "name_en": "",
+  "kind": "spot",
+  "category": "museum",
+  "lat": 26.235009,
+  "lng": 119.993559,
+  "township": "北竿鄉",
+  "tags": {
+   "tourism": "museum"
+  }
+ },
+ {
+  "osm": "n7091576825",
+  "name": "依嬤小吃店",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.224088,
+  "lng": 119.998162,
+  "township": "北竿鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n6052525690",
+  "name": "假日小館",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.223076,
+  "lng": 119.997933,
+  "township": "北竿鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n10956444108",
+  "name": "冰涼茶",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.243659,
+  "lng": 119.996053,
+  "township": "北竿鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n7091524766",
+  "name": "大雄海之宴",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.234182,
+  "lng": 119.993593,
+  "township": "北竿鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n7091576819",
+  "name": "好口味風味小吃",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.223104,
+  "lng": 119.997551,
+  "township": "北竿鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n7091524765",
+  "name": "忠漁原味海鮮碳烤",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.22569,
+  "lng": 119.999208,
+  "township": "北竿鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n7091524767",
+  "name": "橋仔漁村小吃",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.234707,
+  "lng": 119.993977,
+  "township": "北竿鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n7091524768",
+  "name": "海龍客棧",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.235306,
+  "lng": 119.995067,
+  "township": "北竿鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n6687931037",
+  "name": "芹壁食屋",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.224353,
+  "lng": 119.981926,
+  "township": "北竿鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n7091576820",
+  "name": "金魚水手作坊",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.22312,
+  "lng": 119.997085,
+  "township": "北竿鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n7091382496",
+  "name": "鏡沃小吃",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.2242,
+  "lng": 119.981879,
+  "township": "北竿鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n7091576824",
+  "name": "韓上樓",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.223868,
+  "lng": 119.998162,
+  "township": "北竿鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n7091576821",
+  "name": "饌食小吃館",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.223717,
+  "lng": 119.997729,
+  "township": "北竿鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n7091576826",
+  "name": "馬祖淡菜",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.224012,
+  "lng": 119.998369,
+  "township": "北竿鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n4195511458",
+  "name": "魚之鄉魚麵行",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.222958,
+  "lng": 119.997343,
+  "township": "北竿鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n7543088986",
+  "name": "黃金地瓜餃",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.216702,
+  "lng": 119.974218,
+  "township": "北竿鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n7091576822",
+  "name": "龍和閩東風味館",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.223804,
+  "lng": 119.997855,
+  "township": "北竿鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "w238452362",
+  "name": "中澳境 白馬尊王廟",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 26.213281,
+  "lng": 119.97073,
+  "township": "北竿鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "w238454291",
+  "name": "午沙五福天仙府",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 26.218929,
+  "lng": 119.990038,
+  "township": "北竿鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "w572516811",
+  "name": "大王爺廟",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 26.279808,
+  "lng": 119.987011,
+  "township": "北竿鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "w238448759",
+  "name": "平水尊王廟",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 26.206557,
+  "lng": 119.968993,
+  "township": "北竿鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "w237174567",
+  "name": "李哪吒廟",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 26.214478,
+  "lng": 119.972863,
+  "township": "北竿鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "w237173598",
+  "name": "楊公八使廟",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 26.223653,
+  "lng": 120.006967,
+  "township": "北竿鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "w238455444",
+  "name": "水部尚書公府",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 26.224896,
+  "lng": 119.999794,
+  "township": "北竿鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "n2341881671",
+  "name": "白馬大王/大坵大王",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 26.244123,
+  "lng": 119.996554,
+  "township": "北竿鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "w1179637430",
+  "name": "白馬大王廟",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 26.244112,
+  "lng": 119.996586,
+  "township": "北竿鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "w1180065797",
+  "name": "白馬大王廟",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 26.235564,
+  "lng": 119.993767,
+  "township": "北竿鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "w238459202",
+  "name": "芹壁天后宮",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 26.224058,
+  "lng": 119.98255,
+  "township": "北竿鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "w237173176",
+  "name": "蕭王府",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 26.224232,
+  "lng": 119.997592,
+  "township": "北竿鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "w238454285",
+  "name": "趙元帥府",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 26.22168,
+  "lng": 119.984134,
+  "township": "北竿鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "n13288064905",
+  "name": "八吋砲陣地",
+  "name_en": "",
+  "kind": "spot",
+  "category": "viewpoint",
+  "lat": 26.220227,
+  "lng": 119.99575,
+  "township": "北竿鄉",
+  "tags": {
+   "tourism": "viewpoint"
+  }
+ },
+ {
+  "osm": "n5159887394",
+  "name": "北山",
+  "name_en": "Beishan",
+  "kind": "spot",
+  "category": "viewpoint",
+  "lat": 26.280826,
+  "lng": 119.988169,
+  "township": "北竿鄉",
+  "tags": {
+   "natural": "peak"
+  }
+ },
+ {
+  "osm": "n5159887389",
+  "name": "南山",
+  "name_en": "Nanshan",
+  "kind": "spot",
+  "category": "viewpoint",
+  "lat": 26.277742,
+  "lng": 119.986892,
+  "township": "北竿鄉",
+  "tags": {
+   "natural": "peak"
+  }
+ },
+ {
+  "osm": "n2450839283",
+  "name": "坂山",
+  "name_en": "Banshan",
+  "kind": "spot",
+  "category": "viewpoint",
+  "lat": 26.217725,
+  "lng": 119.970997,
+  "township": "北竿鄉",
+  "tags": {
+   "natural": "peak"
+  }
+ },
+ {
+  "osm": "n2463960493",
+  "name": "壁山",
+  "name_en": "Bishan",
+  "kind": "spot",
+  "category": "viewpoint",
+  "lat": 26.225662,
+  "lng": 119.990547,
+  "township": "北竿鄉",
+  "tags": {
+   "natural": "peak"
+  }
+ },
+ {
+  "osm": "n2342030441",
+  "name": "壁山觀景台",
+  "name_en": "",
+  "kind": "spot",
+  "category": "viewpoint",
+  "lat": 26.225188,
+  "lng": 119.992612,
+  "township": "北竿鄉",
+  "tags": {
+   "tourism": "viewpoint"
+  }
+ },
+ {
+  "osm": "n2451204633",
+  "name": "大澳山",
+  "name_en": "Daaoshan",
+  "kind": "spot",
+  "category": "viewpoint",
+  "lat": 26.225703,
+  "lng": 120.009463,
+  "township": "北竿鄉",
+  "tags": {
+   "natural": "peak"
+  }
+ },
+ {
+  "osm": "n2342030443",
+  "name": "尼姑山",
+  "name_en": "Nigushan",
+  "kind": "spot",
+  "category": "viewpoint",
+  "lat": 26.197578,
+  "lng": 119.969325,
+  "township": "北竿鄉",
+  "tags": {
+   "natural": "peak"
+  }
+ },
+ {
+  "osm": "n10960196444",
+  "name": "白石嶺",
+  "name_en": "",
+  "kind": "spot",
+  "category": "viewpoint",
+  "lat": 26.246325,
+  "lng": 120.001569,
+  "township": "北竿鄉",
+  "tags": {
+   "natural": "peak"
+  }
+ },
+ {
+  "osm": "n13288064987",
+  "name": "短坡山觀景臺",
+  "name_en": "",
+  "kind": "spot",
+  "category": "viewpoint",
+  "lat": 26.220437,
+  "lng": 119.996285,
+  "township": "北竿鄉",
+  "tags": {
+   "tourism": "viewpoint"
+  }
+ },
+ {
+  "osm": "n2450844366",
+  "name": "芹山",
+  "name_en": "Qinshan",
+  "kind": "spot",
+  "category": "viewpoint",
+  "lat": 26.221568,
+  "lng": 119.979094,
+  "township": "北竿鄉",
+  "tags": {
+   "natural": "peak"
+  }
+ },
+ {
+  "osm": "n2463960483",
+  "name": "蚌山",
+  "name_en": "Bangshan",
+  "kind": "spot",
+  "category": "viewpoint",
+  "lat": 26.210747,
+  "lng": 120.012487,
+  "township": "北竿鄉",
+  "tags": {
+   "natural": "peak"
+  }
+ },
+ {
+  "osm": "n2463945745",
+  "name": "螺山",
+  "name_en": "Luoshan",
+  "kind": "spot",
+  "category": "viewpoint",
+  "lat": 26.213458,
+  "lng": 120.012614,
+  "township": "北竿鄉",
+  "tags": {
+   "natural": "peak"
+  }
+ },
+ {
+  "osm": "n2450837671",
+  "name": "里山",
+  "name_en": "Lishan",
+  "kind": "spot",
+  "category": "viewpoint",
+  "lat": 26.209135,
+  "lng": 119.970557,
+  "township": "北竿鄉",
+  "tags": {
+   "natural": "peak"
+  }
+ },
+ {
+  "osm": "n2451198520",
+  "name": "風山",
+  "name_en": "Fengshan",
+  "kind": "spot",
+  "category": "viewpoint",
+  "lat": 26.232584,
+  "lng": 120.002511,
+  "township": "北竿鄉",
+  "tags": {
+   "natural": "peak"
+  }
+ },
+ {
+  "osm": "n4195531759",
+  "name": "馬祖播音站",
+  "name_en": "",
+  "kind": "spot",
+  "category": "viewpoint",
+  "lat": 26.225023,
+  "lng": 119.979084,
+  "township": "北竿鄉",
+  "tags": {
+   "tourism": "viewpoint"
+  }
+ },
+ {
+  "osm": "w1137959296",
+  "name": "津沙海灘",
+  "name_en": "",
+  "kind": "spot",
+  "category": "beach",
+  "lat": 26.145305,
+  "lng": 119.912747,
+  "township": "南竿鄉",
+  "tags": {
+   "natural": "beach"
+  }
+ },
+ {
+  "osm": "n10699118206",
+  "name": "85度C",
+  "name_en": "85°C Bakery Cafe",
+  "kind": "food",
+  "category": "cafe",
+  "lat": 26.146671,
+  "lng": 119.939804,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "cafe"
+  }
+ },
+ {
+  "osm": "n10699121305",
+  "name": "南萌咖啡廳",
+  "name_en": "",
+  "kind": "food",
+  "category": "cafe",
+  "lat": 26.142175,
+  "lng": 119.924325,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "cafe"
+  }
+ },
+ {
+  "osm": "n1952647580",
+  "name": "夫人咖啡館",
+  "name_en": "Furen Cafe",
+  "kind": "food",
+  "category": "cafe",
+  "lat": 26.170617,
+  "lng": 119.925829,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "cafe"
+  }
+ },
+ {
+  "osm": "w1359350619",
+  "name": "小島宇宙",
+  "name_en": "",
+  "kind": "food",
+  "category": "cafe",
+  "lat": 26.163205,
+  "lng": 119.95384,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "cafe"
+  }
+ },
+ {
+  "osm": "n6059234785",
+  "name": "星巴克",
+  "name_en": "Starbucks",
+  "kind": "food",
+  "category": "cafe",
+  "lat": 26.157857,
+  "lng": 119.943102,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "cafe"
+  }
+ },
+ {
+  "osm": "n4047381217",
+  "name": "藝想咖啡社",
+  "name_en": "",
+  "kind": "food",
+  "category": "cafe",
+  "lat": 26.160205,
+  "lng": 119.91914,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "cafe"
+  }
+ },
+ {
+  "osm": "n9199267517",
+  "name": "西尾半島物產館",
+  "name_en": "",
+  "kind": "food",
+  "category": "cafe",
+  "lat": 26.16752,
+  "lng": 119.919378,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "cafe"
+  }
+ },
+ {
+  "osm": "w1138033706",
+  "name": "360度觀景平台",
+  "name_en": "",
+  "kind": "spot",
+  "category": "historic",
+  "lat": 26.140169,
+  "lng": 119.925471,
+  "township": "南竿鄉",
+  "tags": {
+   "historic": "castle"
+  }
+ },
+ {
+  "osm": "w1138033694",
+  "name": "46據點 (銅門據點)",
+  "name_en": "",
+  "kind": "spot",
+  "category": "historic",
+  "lat": 26.138622,
+  "lng": 119.923911,
+  "township": "南竿鄉",
+  "tags": {
+   "historic": "castle"
+  }
+ },
+ {
+  "osm": "w1138020020",
+  "name": "55據點",
+  "name_en": "",
+  "kind": "spot",
+  "category": "historic",
+  "lat": 26.14288,
+  "lng": 119.913098,
+  "township": "南竿鄉",
+  "tags": {
+   "historic": "castle"
+  }
+ },
+ {
+  "osm": "n1952682995",
+  "name": "北海坑道",
+  "name_en": "Beihai Tunnel",
+  "kind": "spot",
+  "category": "historic",
+  "lat": 26.142497,
+  "lng": 119.929021,
+  "township": "南竿鄉",
+  "tags": {
+   "tourism": "attraction",
+   "historic": "fort"
+  }
+ },
+ {
+  "osm": "n7745736464",
+  "name": "北海坑道",
+  "name_en": "",
+  "kind": "spot",
+  "category": "historic",
+  "lat": 26.142294,
+  "lng": 119.928886,
+  "township": "南竿鄉",
+  "tags": {
+   "historic": "memorial"
+  }
+ },
+ {
+  "osm": "n4720530110",
+  "name": "大漢據點",
+  "name_en": "Dahan Strongpoint",
+  "kind": "spot",
+  "category": "historic",
+  "lat": 26.140831,
+  "lng": 119.92887,
+  "township": "南竿鄉",
+  "tags": {
+   "tourism": "attraction",
+   "historic": "fort"
+  }
+ },
+ {
+  "osm": "n12567055070",
+  "name": "正氣千秋",
+  "name_en": "",
+  "kind": "spot",
+  "category": "historic",
+  "lat": 26.156298,
+  "lng": 119.927002,
+  "township": "南竿鄉",
+  "tags": {
+   "historic": "monument"
+  }
+ },
+ {
+  "osm": "w1138033692",
+  "name": "砲座",
+  "name_en": "",
+  "kind": "spot",
+  "category": "historic",
+  "lat": 26.13839,
+  "lng": 119.923617,
+  "township": "南竿鄉",
+  "tags": {
+   "historic": "castle"
+  }
+ },
+ {
+  "osm": "w466390899",
+  "name": "福山照壁",
+  "name_en": "Fushan Illuminated Wall",
+  "kind": "spot",
+  "category": "historic",
+  "lat": 26.155945,
+  "lng": 119.940144,
+  "township": "南竿鄉",
+  "tags": {
+   "historic": "monument"
+  }
+ },
+ {
+  "osm": "w1358290595",
+  "name": "金板境天后宮",
+  "name_en": "",
+  "kind": "spot",
+  "category": "historic",
+  "lat": 26.141968,
+  "lng": 119.924581,
+  "township": "南竿鄉",
+  "tags": {
+   "historic": "yes",
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "n3291847985",
+  "name": "鐵堡",
+  "name_en": "Iron Fort",
+  "kind": "spot",
+  "category": "historic",
+  "lat": 26.141866,
+  "lng": 119.920917,
+  "township": "南竿鄉",
+  "tags": {
+   "tourism": "attraction",
+   "historic": "ruins"
+  }
+ },
+ {
+  "osm": "n13396891240",
+  "name": "雲台山",
+  "name_en": "",
+  "kind": "spot",
+  "category": "historic",
+  "lat": 26.150505,
+  "lng": 119.922644,
+  "township": "南竿鄉",
+  "tags": {
+   "historic": "memorial"
+  }
+ },
+ {
+  "osm": "n7745736465",
+  "name": "高角砲",
+  "name_en": "",
+  "kind": "spot",
+  "category": "historic",
+  "lat": 26.142185,
+  "lng": 119.928862,
+  "township": "南竿鄉",
+  "tags": {
+   "historic": "cannon"
+  }
+ },
+ {
+  "osm": "n7745736466",
+  "name": "高角砲",
+  "name_en": "",
+  "kind": "spot",
+  "category": "historic",
+  "lat": 26.142244,
+  "lng": 119.928772,
+  "township": "南竿鄉",
+  "tags": {
+   "historic": "cannon"
+  }
+ },
+ {
+  "osm": "w493519728",
+  "name": "八八坑道",
+  "name_en": "Tunnel 88",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.160326,
+  "lng": 119.95343,
+  "township": "南竿鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "n10201933172",
+  "name": "勝利山莊",
+  "name_en": "Victory Lodge",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.153104,
+  "lng": 119.935178,
+  "township": "南竿鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "n12578274554",
+  "name": "南竿福澳蔣公銅像",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.156792,
+  "lng": 119.939744,
+  "township": "南竿鄉",
+  "tags": {
+   "tourism": "artwork"
+  }
+ },
+ {
+  "osm": "w236254216",
+  "name": "媽祖巨神像",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.160768,
+  "lng": 119.916935,
+  "township": "南竿鄉",
+  "tags": {
+   "tourism": "artwork"
+  }
+ },
+ {
+  "osm": "n10607880104",
+  "name": "官帽山步道",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.140401,
+  "lng": 119.924265,
+  "township": "南竿鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "n13710647976",
+  "name": "海天之丘",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.151352,
+  "lng": 119.954907,
+  "township": "南竿鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "n1952647596",
+  "name": "秋桂亭",
+  "name_en": "Qiugui Pavilion",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.167683,
+  "lng": 119.925393,
+  "township": "南竿鄉",
+  "tags": {
+   "tourism": "attraction",
+   "amenity": "shelter"
+  }
+ },
+ {
+  "osm": "n10608000722",
+  "name": "綠色隧道",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.139693,
+  "lng": 119.926643,
+  "township": "南竿鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "n13463740384",
+  "name": "腰山遊憩區（規劃中）",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.148752,
+  "lng": 119.932868,
+  "township": "南竿鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "n13710647980",
+  "name": "觀夕平台",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.151217,
+  "lng": 119.954619,
+  "township": "南竿鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "n5566659158",
+  "name": "觀夕平台",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.160595,
+  "lng": 119.914553,
+  "township": "南竿鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "n10608000735",
+  "name": "銅門據點石碑",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.139067,
+  "lng": 119.924574,
+  "township": "南竿鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "n10608000747",
+  "name": "青蛙石 (俯看)",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.139653,
+  "lng": 119.926284,
+  "township": "南竿鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "n10583792605",
+  "name": "馬祖劍碑",
+  "name_en": "Sword of Matsu Monument",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.158831,
+  "lng": 119.918631,
+  "township": "南竿鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "n10608000748",
+  "name": "馬祖地質公園展示館",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.141191,
+  "lng": 119.927548,
+  "township": "南竿鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "w1115505227",
+  "name": "經國先生紀念堂",
+  "name_en": "Ching-kuo Memorial Hall",
+  "kind": "spot",
+  "category": "museum",
+  "lat": 26.150396,
+  "lng": 119.934191,
+  "township": "南竿鄉",
+  "tags": {
+   "tourism": "museum"
+  }
+ },
+ {
+  "osm": "n10201933163",
+  "name": "藍眼淚生態館",
+  "name_en": "Blue Tears Ecological Museum",
+  "kind": "spot",
+  "category": "museum",
+  "lat": 26.167876,
+  "lng": 119.919233,
+  "township": "南竿鄉",
+  "tags": {
+   "tourism": "museum"
+  }
+ },
+ {
+  "osm": "n10201933177",
+  "name": "雲台山軍情館",
+  "name_en": "",
+  "kind": "spot",
+  "category": "museum",
+  "lat": 26.15039,
+  "lng": 119.922877,
+  "township": "南竿鄉",
+  "tags": {
+   "tourism": "museum"
+  }
+ },
+ {
+  "osm": "w1565046243",
+  "name": "馬祖戰地文化博物館",
+  "name_en": "Matsu Battlefield Culture Museum",
+  "kind": "spot",
+  "category": "museum",
+  "lat": 26.158964,
+  "lng": 119.934706,
+  "township": "南竿鄉",
+  "tags": {
+   "tourism": "museum"
+  }
+ },
+ {
+  "osm": "w478868210",
+  "name": "馬祖民俗文物館",
+  "name_en": "Matsu Folklore Culture Museum",
+  "kind": "spot",
+  "category": "museum",
+  "lat": 26.150357,
+  "lng": 119.935477,
+  "township": "南竿鄉",
+  "tags": {
+   "tourism": "museum"
+  }
+ },
+ {
+  "osm": "n6465921185",
+  "name": "Lan cam",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.159013,
+  "lng": 119.929802,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n4722087227",
+  "name": "三六九小館",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.158202,
+  "lng": 119.952299,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n13408424297",
+  "name": "三加一燒烤",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.16678,
+  "lng": 119.960903,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n7091524769",
+  "name": "九榕閣",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.158067,
+  "lng": 119.944989,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n10724674905",
+  "name": "亞米早餐",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.156771,
+  "lng": 119.952424,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n7091576816",
+  "name": "佳佳小吃",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.156724,
+  "lng": 119.952404,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "w1358564287",
+  "name": "依嬤的店",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.163541,
+  "lng": 119.952922,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "w1138045015",
+  "name": "儷儐餐廳",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.152856,
+  "lng": 119.938168,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n8385313324",
+  "name": "八方雲集",
+  "name_en": "Bafang Dumpling",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.156269,
+  "lng": 119.952008,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "fast_food"
+  }
+ },
+ {
+  "osm": "n7106031127",
+  "name": "味芳小館",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.156074,
+  "lng": 119.951536,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "w1355633377",
+  "name": "呷壹鼎臭臭鍋",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.152572,
+  "lng": 119.938097,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n9198759017",
+  "name": "四川麻辣店",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.157859,
+  "lng": 119.95242,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n7106031128",
+  "name": "四號義廚坊",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.159939,
+  "lng": 119.919002,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n7091576815",
+  "name": "坊廂玉餐廳",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.156583,
+  "lng": 119.952462,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n10583787105",
+  "name": "大眾飲食店",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.159951,
+  "lng": 119.919101,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n7091576818",
+  "name": "弘爺漢堡",
+  "name_en": "Hong Ya Hambuger",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.155785,
+  "lng": 119.951727,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "fast_food"
+  }
+ },
+ {
+  "osm": "n7475452986",
+  "name": "津沙小館",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.145687,
+  "lng": 119.912887,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n13086925266",
+  "name": "津津休閒小站",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.160369,
+  "lng": 119.919102,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n7091576813",
+  "name": "第一餐廳",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.156478,
+  "lng": 119.951013,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n4234673289",
+  "name": "素食園早餐",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.15745,
+  "lng": 119.943872,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "w1180349208",
+  "name": "萬家香2店",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.155585,
+  "lng": 119.952255,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n7091576809",
+  "name": "蝦寮食堂",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.163209,
+  "lng": 119.952451,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n10583801305",
+  "name": "鄉村風味餐廳",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.158949,
+  "lng": 119.918652,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n12320220598",
+  "name": "醉仙樓",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.155389,
+  "lng": 119.95141,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n10578016041",
+  "name": "阿妹的店",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.155524,
+  "lng": 119.951407,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n10699130205",
+  "name": "阿里巴巴",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.156421,
+  "lng": 119.951692,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n10270783209",
+  "name": "香林小館",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.159813,
+  "lng": 119.918889,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n9207260017",
+  "name": "馬祖小吃",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.156452,
+  "lng": 119.952098,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "w541811608",
+  "name": "黑丸嫩仙草-馬祖南竿",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.157502,
+  "lng": 119.952564,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n11056102803",
+  "name": "天主教南竿耶穌聖心堂",
+  "name_en": "Church of the Sacred Heart of Jesus, Nangan Islands",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 26.160987,
+  "lng": 119.918461,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "n7491507985",
+  "name": "天后宮",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 26.168816,
+  "lng": 119.917543,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "w1177457386",
+  "name": "山隴境白馬尊王廟",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 26.156324,
+  "lng": 119.953067,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "w1177457408",
+  "name": "山隴境白馬尊王舊廟",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 26.154123,
+  "lng": 119.952576,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "w1357939696",
+  "name": "忠靈祠",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 26.15684,
+  "lng": 119.927608,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "w1138044998",
+  "name": "梅石境高王爺廟",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 26.146375,
+  "lng": 119.937157,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "w827804558",
+  "name": "津沙境天后宮",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 26.145871,
+  "lng": 119.913749,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "w1358355489",
+  "name": "牛峰境五靈公廟",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 26.16512,
+  "lng": 119.952652,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "w1359567486",
+  "name": "玄天宮",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 26.155113,
+  "lng": 119.951072,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "w1191273632",
+  "name": "白馬文武大王廟",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 26.162083,
+  "lng": 119.917917,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "w1501010539",
+  "name": "福沃境白馬尊王廟",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 26.158161,
+  "lng": 119.944795,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "w804509921",
+  "name": "福澳境華光大帝廟",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 26.157035,
+  "lng": 119.944559,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "n10789791205",
+  "name": "道祖廟",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 26.151367,
+  "lng": 119.945269,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "w236061171",
+  "name": "馬祖境天后宮",
+  "name_en": "Matsu Mazu Temple",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 26.158342,
+  "lng": 119.918333,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "w1353163689",
+  "name": "馬祖衛理堂",
+  "name_en": "Ma-Tsu Methodist Church",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 26.15202,
+  "lng": 119.93771,
+  "township": "南竿鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "n478669633",
+  "name": "牛背嶺",
+  "name_en": "Niubeiling",
+  "kind": "spot",
+  "category": "viewpoint",
+  "lat": 26.163211,
+  "lng": 119.947609,
+  "township": "南竿鄉",
+  "tags": {
+   "natural": "peak"
+  }
+ },
+ {
+  "osm": "n1954727565",
+  "name": "牛角嶺",
+  "name_en": "Niujiaoling",
+  "kind": "spot",
+  "category": "viewpoint",
+  "lat": 26.162656,
+  "lng": 119.956886,
+  "township": "南竿鄉",
+  "tags": {
+   "natural": "peak"
+  }
+ },
+ {
+  "osm": "n4722106545",
+  "name": "牛角聚落",
+  "name_en": "",
+  "kind": "spot",
+  "category": "viewpoint",
+  "lat": 26.16376,
+  "lng": 119.952751,
+  "township": "南竿鄉",
+  "tags": {
+   "tourism": "viewpoint"
+  }
+ },
+ {
+  "osm": "n3947428325",
+  "name": "雲台山",
+  "name_en": "Yuntaishan",
+  "kind": "spot",
+  "category": "viewpoint",
+  "lat": 26.150148,
+  "lng": 119.923451,
+  "township": "南竿鄉",
+  "tags": {
+   "natural": "peak"
+  }
+ },
+ {
+  "osm": "n5566659159",
+  "name": "雲台山觀景點",
+  "name_en": "",
+  "kind": "spot",
+  "category": "viewpoint",
+  "lat": 26.150606,
+  "lng": 119.923057,
+  "township": "南竿鄉",
+  "tags": {
+   "tourism": "viewpoint"
+  }
+ },
+ {
+  "osm": "n10718309605",
+  "name": "懂飲",
+  "name_en": "",
+  "kind": "food",
+  "category": "cafe",
+  "lat": 26.36697,
+  "lng": 120.489067,
+  "township": "東引鄉",
+  "tags": {
+   "amenity": "cafe"
+  }
+ },
+ {
+  "osm": "n10718111005",
+  "name": "鹹味島合作社",
+  "name_en": "",
+  "kind": "food",
+  "category": "cafe",
+  "lat": 26.367012,
+  "lng": 120.487038,
+  "township": "東引鄉",
+  "tags": {
+   "amenity": "cafe"
+  }
+ },
+ {
+  "osm": "n10573926909",
+  "name": "三山據點",
+  "name_en": "",
+  "kind": "spot",
+  "category": "historic",
+  "lat": 26.372387,
+  "lng": 120.470224,
+  "township": "東引鄉",
+  "tags": {
+   "historic": "monument"
+  }
+ },
+ {
+  "osm": "n5146218652",
+  "name": "其介如石",
+  "name_en": "",
+  "kind": "spot",
+  "category": "historic",
+  "lat": 26.367898,
+  "lng": 120.485496,
+  "township": "東引鄉",
+  "tags": {
+   "historic": "memorial"
+  }
+ },
+ {
+  "osm": "n10718192105",
+  "name": "南僑據點",
+  "name_en": "Nanqiao Outpost",
+  "kind": "spot",
+  "category": "historic",
+  "lat": 26.357125,
+  "lng": 120.484538,
+  "township": "東引鄉",
+  "tags": {
+   "historic": "castle"
+  }
+ },
+ {
+  "osm": "n2303381771",
+  "name": "國之北疆",
+  "name_en": "Northernmost Frontier",
+  "kind": "spot",
+  "category": "historic",
+  "lat": 26.383074,
+  "lng": 120.476087,
+  "township": "東引鄉",
+  "tags": {
+   "tourism": "attraction",
+   "historic": "monument"
+  }
+ },
+ {
+  "osm": "n10715997605",
+  "name": "天王澳據點",
+  "name_en": "Tianwang'ao Outpost",
+  "kind": "spot",
+  "category": "historic",
+  "lat": 26.366336,
+  "lng": 120.504897,
+  "township": "東引鄉",
+  "tags": {
+   "historic": "castle"
+  }
+ },
+ {
+  "osm": "n5146233083",
+  "name": "太白天聲",
+  "name_en": "",
+  "kind": "spot",
+  "category": "historic",
+  "lat": 26.365507,
+  "lng": 120.509612,
+  "township": "東引鄉",
+  "tags": {
+   "historic": "memorial"
+  }
+ },
+ {
+  "osm": "n13869888117",
+  "name": "小蔣坐像",
+  "name_en": "",
+  "kind": "spot",
+  "category": "historic",
+  "lat": 26.370483,
+  "lng": 120.484088,
+  "township": "東引鄉",
+  "tags": {
+   "historic": "memorial"
+  }
+ },
+ {
+  "osm": "w1546487537",
+  "name": "忠誠門",
+  "name_en": "",
+  "kind": "spot",
+  "category": "historic",
+  "lat": 26.366927,
+  "lng": 120.48677,
+  "township": "東引鄉",
+  "tags": {
+   "historic": "city_gate"
+  }
+ },
+ {
+  "osm": "n5146902569",
+  "name": "東引島",
+  "name_en": "",
+  "kind": "spot",
+  "category": "historic",
+  "lat": 26.367694,
+  "lng": 120.485772,
+  "township": "東引鄉",
+  "tags": {
+   "historic": "memorial"
+  }
+ },
+ {
+  "osm": "n5146218651",
+  "name": "狀元府第",
+  "name_en": "",
+  "kind": "spot",
+  "category": "historic",
+  "lat": 26.367476,
+  "lng": 120.485744,
+  "township": "東引鄉",
+  "tags": {
+   "historic": "memorial"
+  }
+ },
+ {
+  "osm": "w897345332",
+  "name": "藍帶黑鯛",
+  "name_en": "",
+  "kind": "spot",
+  "category": "historic",
+  "lat": 26.362907,
+  "lng": 120.484327,
+  "township": "東引鄉",
+  "tags": {
+   "historic": "memorial"
+  }
+ },
+ {
+  "osm": "n5146218650",
+  "name": "西引島-人定勝天",
+  "name_en": "",
+  "kind": "spot",
+  "category": "historic",
+  "lat": 26.369996,
+  "lng": 120.479369,
+  "township": "東引鄉",
+  "tags": {
+   "historic": "memorial"
+  }
+ },
+ {
+  "osm": "n5146218682",
+  "name": "飲水思源",
+  "name_en": "",
+  "kind": "spot",
+  "category": "historic",
+  "lat": 26.369848,
+  "lng": 120.492934,
+  "township": "東引鄉",
+  "tags": {
+   "historic": "memorial"
+  }
+ },
+ {
+  "osm": "n4741522221",
+  "name": "33據點",
+  "name_en": "Outpost 33",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.372201,
+  "lng": 120.469843,
+  "township": "東引鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "n2303382607",
+  "name": "一線天",
+  "name_en": "Yixiantian",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.365892,
+  "lng": 120.505139,
+  "township": "東引鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "n5146902580",
+  "name": "北海坑道",
+  "name_en": "Beihai Tunnel",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.35879,
+  "lng": 120.485344,
+  "township": "東引鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "n10715997705",
+  "name": "安東坑道",
+  "name_en": "Andong Tunnel",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.365085,
+  "lng": 120.496177,
+  "township": "東引鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "w531426590",
+  "name": "安東坑道",
+  "name_en": "Andong Tunnel",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.363572,
+  "lng": 120.497289,
+  "township": "東引鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "n7492657485",
+  "name": "海龍現闕",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.370925,
+  "lng": 120.488025,
+  "township": "東引鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "n4721922736",
+  "name": "烈女義坑",
+  "name_en": "Lienyuyikeng Cave",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.368644,
+  "lng": 120.507637,
+  "township": "東引鄉",
+  "tags": {
+   "tourism": "attraction",
+   "natural": "cave_entrance"
+  }
+ },
+ {
+  "osm": "n2303382610",
+  "name": "燕秀潮音",
+  "name_en": "Yanxiuchaoyin Cave",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.358224,
+  "lng": 120.489402,
+  "township": "東引鄉",
+  "tags": {
+   "tourism": "attraction",
+   "natural": "cave_entrance"
+  }
+ },
+ {
+  "osm": "n2303381770",
+  "name": "羅漢坪",
+  "name_en": "Luohanping",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.382952,
+  "lng": 120.474408,
+  "township": "東引鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "n5146233084",
+  "name": "霧砲",
+  "name_en": "Fog Signal Cannon",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 26.365292,
+  "lng": 120.510582,
+  "township": "東引鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "n10718248806",
+  "name": "祥記商店 (東引中路故事館)",
+  "name_en": "",
+  "kind": "spot",
+  "category": "museum",
+  "lat": 26.36709,
+  "lng": 120.487222,
+  "township": "東引鄉",
+  "tags": {
+   "tourism": "museum"
+  }
+ },
+ {
+  "osm": "n7091418244",
+  "name": "今友緣餐廳",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.367063,
+  "lng": 120.489613,
+  "township": "東引鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n4308191639",
+  "name": "劉家麵店",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.367086,
+  "lng": 120.487954,
+  "township": "東引鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n7091418241",
+  "name": "呷尚寶",
+  "name_en": "JSP",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.366922,
+  "lng": 120.488544,
+  "township": "東引鄉",
+  "tags": {
+   "amenity": "fast_food"
+  }
+ },
+ {
+  "osm": "n10716216605",
+  "name": "國利豆花店",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.366903,
+  "lng": 120.488371,
+  "township": "東引鄉",
+  "tags": {
+   "amenity": "fast_food"
+  }
+ },
+ {
+  "osm": "n7091524764",
+  "name": "好列豆漿",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.367585,
+  "lng": 120.488146,
+  "township": "東引鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n7091418245",
+  "name": "山猴的店",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.367009,
+  "lng": 120.488297,
+  "township": "東引鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n4308191638",
+  "name": "承春小館",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.367541,
+  "lng": 120.488251,
+  "township": "東引鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n7091418238",
+  "name": "朝露麵，邂麵囉",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.367492,
+  "lng": 120.48854,
+  "township": "東引鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n7091418243",
+  "name": "泰利食堂",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.367034,
+  "lng": 120.488993,
+  "township": "東引鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n7091418246",
+  "name": "烹小鮮餐廳",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.367453,
+  "lng": 120.488256,
+  "township": "東引鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n7091418242",
+  "name": "珍膳美餐廳",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.366956,
+  "lng": 120.488903,
+  "township": "東引鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n4234978196",
+  "name": "碼頭的麵",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.367456,
+  "lng": 120.488677,
+  "township": "東引鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n4234978199",
+  "name": "福哥麵館",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.367513,
+  "lng": 120.488372,
+  "township": "東引鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n7091418234",
+  "name": "莒興雞排",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.367833,
+  "lng": 120.487546,
+  "township": "東引鄉",
+  "tags": {
+   "amenity": "fast_food"
+  }
+ },
+ {
+  "osm": "n7091418239",
+  "name": "長堤－荇菜",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.367596,
+  "lng": 120.488553,
+  "township": "東引鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n7091418240",
+  "name": "青葉餐廳",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.367638,
+  "lng": 120.48883,
+  "township": "東引鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n7091418237",
+  "name": "頂紅風味小火鍋",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.367442,
+  "lng": 120.488546,
+  "township": "東引鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n7091418233",
+  "name": "香記小吃店",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.367045,
+  "lng": 120.488692,
+  "township": "東引鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n7091418232",
+  "name": "魚多多海鮮快炒",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 26.366968,
+  "lng": 120.488823,
+  "township": "東引鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "w529910269",
+  "name": "南澳代天府",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 26.367558,
+  "lng": 120.485951,
+  "township": "東引鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "w529816024",
+  "name": "安寧廟",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 26.368736,
+  "lng": 120.485751,
+  "township": "東引鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "w529897514",
+  "name": "忠義廟",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 26.379682,
+  "lng": 120.476838,
+  "township": "東引鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "w529813039",
+  "name": "東引中柳天后宮",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 26.367037,
+  "lng": 120.486746,
+  "township": "東引鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "w1569305132",
+  "name": "東引張將軍廟",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 26.369477,
+  "lng": 120.503588,
+  "township": "東引鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "w529813036",
+  "name": "東引禮拜堂",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 26.365853,
+  "lng": 120.487391,
+  "township": "東引鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "n14065693234",
+  "name": "泰山府蕭大王廟",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 26.36552,
+  "lng": 120.48757,
+  "township": "東引鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "w529813034",
+  "name": "白馬尊王廟",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 26.365661,
+  "lng": 120.486584,
+  "township": "東引鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "w529816031",
+  "name": "關帝廟",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 26.368171,
+  "lng": 120.485985,
+  "township": "東引鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "w1546487524",
+  "name": "鳳凰宮",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 26.366077,
+  "lng": 120.487773,
+  "township": "東引鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "n2654116994",
+  "name": "世尾山",
+  "name_en": "Shiweishan",
+  "kind": "spot",
+  "category": "viewpoint",
+  "lat": 26.366927,
+  "lng": 120.509258,
+  "township": "東引鄉",
+  "tags": {
+   "natural": "peak"
+  }
+ },
+ {
+  "osm": "n2654116997",
+  "name": "中柱島",
+  "name_en": "Zhongzhu Island",
+  "kind": "spot",
+  "category": "viewpoint",
+  "lat": 26.369998,
+  "lng": 120.483712,
+  "township": "東引鄉",
+  "tags": {
+   "tourism": "viewpoint"
+  }
+ },
+ {
+  "osm": "n2654117000",
+  "name": "二重山",
+  "name_en": "Erchongshan",
+  "kind": "spot",
+  "category": "viewpoint",
+  "lat": 26.365306,
+  "lng": 120.497377,
+  "township": "東引鄉",
+  "tags": {
+   "natural": "peak"
+  }
+ },
+ {
+  "osm": "n2654117006",
+  "name": "后澳山",
+  "name_en": "Houaoshan",
+  "kind": "spot",
+  "category": "viewpoint",
+  "lat": 26.378824,
+  "lng": 120.480733,
+  "township": "東引鄉",
+  "tags": {
+   "natural": "peak"
+  }
+ },
+ {
+  "osm": "n5146902582",
+  "name": "和尚看經",
+  "name_en": "",
+  "kind": "spot",
+  "category": "viewpoint",
+  "lat": 26.369131,
+  "lng": 120.478235,
+  "township": "東引鄉",
+  "tags": {
+   "tourism": "viewpoint"
+  }
+ },
+ {
+  "osm": "n2654117013",
+  "name": "恩愛尾山",
+  "name_en": "Enaiweishan",
+  "kind": "spot",
+  "category": "viewpoint",
+  "lat": 26.376023,
+  "lng": 120.496061,
+  "township": "東引鄉",
+  "tags": {
+   "natural": "peak"
+  }
+ },
+ {
+  "osm": "n5146218653",
+  "name": "梅台",
+  "name_en": "",
+  "kind": "spot",
+  "category": "viewpoint",
+  "lat": 26.368104,
+  "lng": 120.485504,
+  "township": "東引鄉",
+  "tags": {
+   "tourism": "viewpoint"
+  }
+ },
+ {
+  "osm": "n10724674605",
+  "name": "老鼠沙石林",
+  "name_en": "",
+  "kind": "spot",
+  "category": "viewpoint",
+  "lat": 26.358126,
+  "lng": 120.489157,
+  "township": "東引鄉",
+  "tags": {
+   "tourism": "viewpoint"
+  }
+ },
+ {
+  "osm": "n2654117018",
+  "name": "蓮花園山",
+  "name_en": "Lianhuayuanshan",
+  "kind": "spot",
+  "category": "viewpoint",
+  "lat": 26.375101,
+  "lng": 120.480115,
+  "township": "東引鄉",
+  "tags": {
+   "natural": "peak"
+  }
+ },
+ {
+  "osm": "w1576329413",
+  "name": "鐵騎堡",
+  "name_en": "",
+  "kind": "spot",
+  "category": "viewpoint",
+  "lat": 26.36809,
+  "lng": 120.486214,
+  "township": "東引鄉",
+  "tags": {
+   "tourism": "viewpoint"
+  }
+ },
+ {
+  "osm": "n10821203835",
+  "name": "靜伏鱷魚",
+  "name_en": "",
+  "kind": "spot",
+  "category": "viewpoint",
+  "lat": 26.375689,
+  "lng": 120.477969,
+  "township": "東引鄉",
+  "tags": {
+   "tourism": "viewpoint"
+  }
+ },
+ {
+  "osm": "n5146902581",
+  "name": "鱷魚島",
+  "name_en": "",
+  "kind": "spot",
+  "category": "viewpoint",
+  "lat": 26.376167,
+  "lng": 120.472139,
+  "township": "東引鄉",
+  "tags": {
+   "tourism": "viewpoint"
+  }
+ },
+ {
+  "osm": "w1138371382",
+  "name": "猛澳沙灘",
+  "name_en": "",
+  "kind": "spot",
+  "category": "beach",
+  "lat": 25.957344,
+  "lng": 119.965258,
+  "township": "莒光鄉",
+  "tags": {
+   "natural": "beach"
+  }
+ },
+ {
+  "osm": "w1138175188",
+  "name": "福正沙灘",
+  "name_en": "",
+  "kind": "spot",
+  "category": "beach",
+  "lat": 25.966478,
+  "lng": 119.980958,
+  "township": "莒光鄉",
+  "tags": {
+   "natural": "beach"
+  }
+ },
+ {
+  "osm": "n4943319322",
+  "name": "卡蹓嘎逼 (歇業中)",
+  "name_en": "PlayCafe",
+  "kind": "food",
+  "category": "cafe",
+  "lat": 25.96025,
+  "lng": 119.973056,
+  "township": "莒光鄉",
+  "tags": {
+   "amenity": "cafe"
+  }
+ },
+ {
+  "osm": "n9206620817",
+  "name": "找茶",
+  "name_en": "",
+  "kind": "food",
+  "category": "cafe",
+  "lat": 25.9605,
+  "lng": 119.973098,
+  "township": "莒光鄉",
+  "tags": {
+   "amenity": "cafe"
+  }
+ },
+ {
+  "osm": "w1138170929",
+  "name": "213觀測所",
+  "name_en": "",
+  "kind": "spot",
+  "category": "historic",
+  "lat": 25.969969,
+  "lng": 119.985825,
+  "township": "莒光鄉",
+  "tags": {
+   "historic": "castle"
+  }
+ },
+ {
+  "osm": "n9206734017",
+  "name": "中正門",
+  "name_en": "",
+  "kind": "spot",
+  "category": "historic",
+  "lat": 25.971574,
+  "lng": 119.931924,
+  "township": "莒光鄉",
+  "tags": {
+   "historic": "monument"
+  }
+ },
+ {
+  "osm": "w1372642785",
+  "name": "升官進爵屋",
+  "name_en": "",
+  "kind": "spot",
+  "category": "historic",
+  "lat": 25.955635,
+  "lng": 119.972812,
+  "township": "莒光鄉",
+  "tags": {
+   "historic": "ruins"
+  }
+ },
+ {
+  "osm": "n9206813318",
+  "name": "毋忘在莒",
+  "name_en": "",
+  "kind": "spot",
+  "category": "historic",
+  "lat": 25.977944,
+  "lng": 119.933559,
+  "township": "莒光鄉",
+  "tags": {
+   "historic": "yes"
+  }
+ },
+ {
+  "osm": "w1179978571",
+  "name": "猛虎堡",
+  "name_en": "",
+  "kind": "spot",
+  "category": "historic",
+  "lat": 25.971682,
+  "lng": 119.929129,
+  "township": "莒光鄉",
+  "tags": {
+   "historic": "castle"
+  }
+ },
+ {
+  "osm": "w1177508157",
+  "name": "菜埔沃據點",
+  "name_en": "",
+  "kind": "spot",
+  "category": "historic",
+  "lat": 25.982224,
+  "lng": 119.944216,
+  "township": "莒光鄉",
+  "tags": {
+   "historic": "castle"
+  }
+ },
+ {
+  "osm": "n9206899218",
+  "name": "14哨景觀步道",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 25.976054,
+  "lng": 119.94235,
+  "township": "莒光鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "n13444827950",
+  "name": "18哨-新芽",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 25.972154,
+  "lng": 119.937205,
+  "township": "莒光鄉",
+  "tags": {
+   "tourism": "artwork"
+  }
+ },
+ {
+  "osm": "n7512686685",
+  "name": "64據點",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 25.954095,
+  "lng": 119.97396,
+  "township": "莒光鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "w804510505",
+  "name": "坤坵沙灘",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 25.978815,
+  "lng": 119.92465,
+  "township": "莒光鄉",
+  "tags": {
+   "tourism": "attraction",
+   "natural": "sand"
+  }
+ },
+ {
+  "osm": "n4943417325",
+  "name": "大埔石刻",
+  "name_en": "Dapu Inscription",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 25.950262,
+  "lng": 119.962912,
+  "township": "莒光鄉",
+  "tags": {
+   "tourism": "artwork"
+  }
+ },
+ {
+  "osm": "n10939525802",
+  "name": "威鎮閩疆",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 25.979273,
+  "lng": 119.924697,
+  "township": "莒光鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "w1138106436",
+  "name": "東莒島燈塔",
+  "name_en": "Dongquan Lighthouse",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 25.96769,
+  "lng": 119.985754,
+  "township": "莒光鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "n9206963617",
+  "name": "田沃老街",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 25.976422,
+  "lng": 119.940519,
+  "township": "莒光鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "n4943372821",
+  "name": "神秘小海灣",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 25.959489,
+  "lng": 119.977632,
+  "township": "莒光鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "n7513733885",
+  "name": "神秘小海灣",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 25.959898,
+  "lng": 119.979176,
+  "township": "莒光鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "n9206813117",
+  "name": "綠色隧道",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 25.974193,
+  "lng": 119.93306,
+  "township": "莒光鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "n10581034974",
+  "name": "魚路古道",
+  "name_en": "",
+  "kind": "spot",
+  "category": "landmark",
+  "lat": 25.955508,
+  "lng": 119.972636,
+  "township": "莒光鄉",
+  "tags": {
+   "tourism": "attraction"
+  }
+ },
+ {
+  "osm": "n10580892441",
+  "name": "東犬燈塔展示館",
+  "name_en": "",
+  "kind": "spot",
+  "category": "museum",
+  "lat": 25.967224,
+  "lng": 119.985548,
+  "township": "莒光鄉",
+  "tags": {
+   "tourism": "museum"
+  }
+ },
+ {
+  "osm": "n9206594317",
+  "name": "國利豆腐店",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 25.960099,
+  "lng": 119.972384,
+  "township": "莒光鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n10580727641",
+  "name": "山海一家",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 25.972317,
+  "lng": 119.93158,
+  "township": "莒光鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n4943359221",
+  "name": "御膳坊餐廳",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 25.960374,
+  "lng": 119.973534,
+  "township": "莒光鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n4943319321",
+  "name": "楓樹林小吃",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 25.960223,
+  "lng": 119.973036,
+  "township": "莒光鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n4943333621",
+  "name": "華美美食",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 25.96026,
+  "lng": 119.973065,
+  "township": "莒光鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "n10945556918",
+  "name": "隆順小吃店",
+  "name_en": "",
+  "kind": "food",
+  "category": "restaurant",
+  "lat": 25.977078,
+  "lng": 119.940078,
+  "township": "莒光鄉",
+  "tags": {
+   "amenity": "restaurant"
+  }
+ },
+ {
+  "osm": "w1177635242",
+  "name": "周大王廟",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 25.976514,
+  "lng": 119.940579,
+  "township": "莒光鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "w1177544133",
+  "name": "坤坵境趙大王廟",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 25.977843,
+  "lng": 119.92557,
+  "township": "莒光鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "w1138379219",
+  "name": "大坪境保安宮",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 25.959524,
+  "lng": 119.972773,
+  "township": "莒光鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "w1138075271",
+  "name": "大埔境白馬尊王廟",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 25.955387,
+  "lng": 119.972513,
+  "township": "莒光鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "n10945556910",
+  "name": "天仙府靈官大帝",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 25.976941,
+  "lng": 119.94008,
+  "township": "莒光鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "n9206734117",
+  "name": "威武陳元帥廟",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 25.97127,
+  "lng": 119.932069,
+  "township": "莒光鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "w1178252784",
+  "name": "威武陳元帥廟",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 25.971408,
+  "lng": 119.93235,
+  "township": "莒光鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "w1177635229",
+  "name": "彣大王廟",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 25.974633,
+  "lng": 119.930325,
+  "township": "莒光鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "w1178252832",
+  "name": "有求必應廟",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 25.971911,
+  "lng": 119.932122,
+  "township": "莒光鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "w1138085006",
+  "name": "熾坪境福德宮",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 25.960141,
+  "lng": 119.973369,
+  "township": "莒光鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "w1177551482",
+  "name": "田沃境天后宮",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 25.97758,
+  "lng": 119.940803,
+  "township": "莒光鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "w1138106438",
+  "name": "福正境天上聖母",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 25.969212,
+  "lng": 119.984749,
+  "township": "莒光鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "w1138170915",
+  "name": "福正境白馬尊王廟",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 25.966707,
+  "lng": 119.982491,
+  "township": "莒光鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "w1178252838",
+  "name": "胡將軍廟",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 25.972116,
+  "lng": 119.931458,
+  "township": "莒光鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "w1178481146",
+  "name": "蕭隍爺廟",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 25.973724,
+  "lng": 119.940492,
+  "township": "莒光鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "w1178252818",
+  "name": "青蕃境天后宮",
+  "name_en": "",
+  "kind": "spot",
+  "category": "temple",
+  "lat": 25.972296,
+  "lng": 119.932347,
+  "township": "莒光鄉",
+  "tags": {
+   "amenity": "place_of_worship"
+  }
+ },
+ {
+  "osm": "n7543088985",
+  "name": "47哨觀景台",
+  "name_en": "",
+  "kind": "spot",
+  "category": "viewpoint",
+  "lat": 25.96809,
+  "lng": 119.974424,
+  "township": "莒光鄉",
+  "tags": {
+   "tourism": "viewpoint"
+  }
+ },
+ {
+  "osm": "n10940184565",
+  "name": "望遠鏡",
+  "name_en": "",
+  "kind": "spot",
+  "category": "viewpoint",
+  "lat": 25.978041,
+  "lng": 119.925184,
+  "township": "莒光鄉",
+  "tags": {
+   "tourism": "viewpoint"
+  }
+ },
+ {
+  "osm": "w1138106420",
+  "name": "東洋山展望台",
+  "name_en": "",
+  "kind": "spot",
+  "category": "viewpoint",
+  "lat": 25.962615,
+  "lng": 119.983734,
+  "township": "莒光鄉",
+  "tags": {
+   "tourism": "viewpoint"
+  }
+ },
+ {
+  "osm": "n8399908963",
+  "name": "武士嶺",
+  "name_en": "Wushiling",
+  "kind": "spot",
+  "category": "viewpoint",
+  "lat": 25.977716,
+  "lng": 119.935975,
+  "township": "莒光鄉",
+  "tags": {
+   "natural": "peak"
+  }
+ },
+ {
+  "osm": "n12568386576",
+  "name": "燈塔山",
+  "name_en": "",
+  "kind": "spot",
+  "category": "viewpoint",
+  "lat": 25.969899,
+  "lng": 119.985841,
+  "township": "莒光鄉",
+  "tags": {
+   "natural": "peak"
+  }
+ },
+ {
+  "osm": "n8399928397",
+  "name": "田沃山",
+  "name_en": "Tianwoshan",
+  "kind": "spot",
+  "category": "viewpoint",
+  "lat": 25.977869,
+  "lng": 119.942694,
+  "township": "莒光鄉",
+  "tags": {
+   "natural": "peak"
+  }
+ },
+ {
+  "osm": "n10940184566",
+  "name": "蛇山",
+  "name_en": "",
+  "kind": "spot",
+  "category": "viewpoint",
+  "lat": 25.975024,
+  "lng": 119.919522,
+  "township": "莒光鄉",
+  "tags": {
+   "natural": "peak"
+  }
+ },
+ {
+  "osm": "n10940229613",
+  "name": "蛇島夕照",
+  "name_en": "",
+  "kind": "spot",
+  "category": "viewpoint",
+  "lat": 25.974556,
+  "lng": 119.930311,
+  "township": "莒光鄉",
+  "tags": {
+   "tourism": "viewpoint"
+  }
+ },
+ {
+  "osm": "n8399908964",
+  "name": "西路山",
+  "name_en": "Xilushan",
+  "kind": "spot",
+  "category": "viewpoint",
+  "lat": 25.976694,
+  "lng": 119.933236,
+  "township": "莒光鄉",
+  "tags": {
+   "natural": "peak"
+  }
+ }
+]

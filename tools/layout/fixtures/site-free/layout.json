@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "preset": "free",
+  "seed": 20261129,
+  "scale": 10,
+  "islands": [
+    { "id": "alpha", "name": "甲島", "en": "Alpha Isle", "color": 0, "pos": [0, 0] },
+    { "id": "bravo", "name": "乙島", "en": "Bravo Isle", "color": 1, "pos": [6, 0] },
+    { "id": "charlie", "name": "丙島", "en": "Charlie Isle", "color": 2, "pos": [3, 5.5] },
+    { "id": "delta", "name": "丁島", "en": "Delta Isle", "color": 3, "pos": [-3, 5.5] },
+    { "id": "echo", "name": "戊島", "en": "Echo Isle", "color": 4, "pos": [9, 5.5] }
+  ],
+  "bridges": [["alpha", "bravo"], ["alpha", "charlie"], ["bravo", "charlie"], ["charlie", "delta"], ["bravo", "echo"]]
+}

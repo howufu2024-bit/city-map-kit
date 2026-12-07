@@ -1,0 +1,33 @@
+# 串門子名冊 Worker 設定範本。多數站不需要自架名冊：各站預設登記在本專案作者營運的公開名冊，只有想要自己的獨立名冊時才使用本檔。
+# 使用方式：複製成 wrangler.directory.toml，把所有 REPLACE_ 開頭的值換成你自己帳號的資源。本檔不含任何真實帳號 ID。
+#   1. database_id：先執行 npx wrangler@4.153.0 d1 create <你的資料庫名稱>，把輸出的 database_id 填到下面。
+#   2. KV 的 id：先執行 npx wrangler@4.153.0 kv namespace create CACHE --config ./wrangler.directory.toml，把輸出的 id 填到下面。
+#   3. ACCESS_TEAM_DOMAIN：Cloudflare Zero Trust 的團隊網域，格式為 <團隊名>.cloudflareaccess.com（只填主機名稱，不含 https://）。
+#   4. ACCESS_AUD：Access 應用程式（保護 /admcenter、/admcenter/*、/api/admin/*）的 Application Audience (AUD) Tag。
+#   ACCESS_TEAM_DOMAIN 或 ACCESS_AUD 沒填或仍是 REPLACE_ 開頭時，後台一律回 503（fail closed）；公開的登記與列表不受影響。
+# 部署指令（在 worker/ 目錄）：npx wrangler@4.153.0 deploy --config ./wrangler.directory.toml。完整順序見 worker/README.md。
+# 公開頁 / 與 /register 不在 Access 保護範圍內；Access 只保護 /admcenter、/admcenter/*、/api/admin/*。
+name = "REPLACE_ME_directory_name"
+main = "src/directory-index.js"
+compatibility_date = "2026-10-01"
+# 關閉 *.workers.dev 與版本預覽網址：這兩種網址不經過網域上的 Access 規則，不關閉的話後台只剩 Worker 端驗證這一道防線。
+workers_dev = false
+preview_urls = false
+# 要綁自己的網域時，加上 routes，例如：
+# routes = [{ pattern = "directory.your-domain.example", custom_domain = true }]
+
+[[kv_namespaces]]
+binding = "CACHE"
+id = "REPLACE_WITH_KV_ID"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "REPLACE_ME_directory_db_name"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations-directory"
+
+[vars]
+# 公開列表與登記端點的 CORS 允許來源（逗號分隔；"*" 表示任何來源）。名冊資料本來就公開、不帶 credentials。
+ALLOW_ORIGIN = "*"
+ACCESS_TEAM_DOMAIN = "REPLACE_TEAM.cloudflareaccess.com"
+ACCESS_AUD = "REPLACE_ACCESS_AUD"

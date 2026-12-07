@@ -1,0 +1,12 @@
+{
+  "protocol": "khmap-visit/1",
+  "enabled": true,
+  "site_url": "https://me.example.org",
+  "joined": [
+    { "protocol": "khmap-visit/1", "site_url": "https://tainan.example.org", "api_url": "https://api.tainan.example.org", "name": { "zh": "台南散步地圖", "en": "Tainan Walks" }, "city": { "zh": "台南", "en": "Tainan" }, "color": "#d9822b" },
+    { "protocol": "khmap-visit/1", "site_url": "https://hualien.example.org", "api_url": "https://api.hualien.example.org", "name": { "zh": "花蓮山海誌", "en": "Hualien Notes" }, "city": { "zh": "花蓮", "en": "Hualien" }, "color": "#2f8f6b" },
+    { "protocol": "khmap-visit/1", "site_url": "https://taipei.example.org", "name": { "zh": "顏色不合法的站（使用預設色）", "en": "Bad color site" }, "city": { "zh": "台北", "en": "Taipei" }, "color": "red" },
+    { "protocol": "khmap-visit/1", "site_url": "javascript:alert(1)", "name": { "zh": "不合法網址（不會顯示）", "en": "Bad URL site" }, "color": "#ff0000" },
+    { "protocol": "khmap-visit/1", "site_url": "http://insecure.example.org", "name": { "zh": "http 網址（不會顯示）", "en": "HTTP site" }, "color": "#ff00ff" }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "generated_at": "2026-10-25",
+  "note": "推薦路線（docs/STAGE4-SPEC.md 第二節）。stops 依序排列：{poi} 為 data/poi/seed.json 的景點 id（必須已放上地圖，即 poi-scene.json 有），road 為該景點所在的數字路（取自 seed 的 address）；{ferry} 為鼓山與旗津之間的渡輪航段（data/geo/walknet.json 的 ferry）；{pass} 為沒有景點的路段，只在路線卡顯示「路過」。time 為適合時段（filter.js 的時段 id），minutes 為建議停留加步行的總時間。檢查：node tools/routes/check_routes.mjs",
+  "routes": [
+    {
+      "id": "number-roads",
+      "name": "數字路巡禮",
+      "name_en": "Number Roads Tour",
+      "intro": "從一心路一路吃到十全路，十條數字路各停一站，認識高雄最好記的路名。",
+      "intro_en": "Eat your way from Yisin Road to Shihcyuan Road, one stop on each of the ten number roads.",
+      "time": ["lunch", "afternoon", "dinner"],
+      "minutes": 360,
+      "color": "#ff7fa0",
+      "stops": [
+        { "poi": "kh-0092", "road": "一心路" },
+        { "poi": "kh-0091", "road": "二聖路" },
+        { "poi": "kh-0097", "road": "三多路" },
+        { "poi": "kh-0070", "road": "四維路" },
+        { "poi": "kh-0208", "road": "五福路" },
+        { "poi": "kh-0079", "road": "六合路" },
+        { "poi": "kh-0072", "road": "七賢路" },
+        { "poi": "kh-0074", "road": "八德路" },
+        { "poi": "kh-0069", "road": "九如路" },
+        { "poi": "kh-0088", "road": "十全路" }
+      ]
+    },
+    {
+      "id": "old-town",
+      "name": "鹽埕、哈瑪星老城美食散步",
+      "name_en": "Yancheng and Hamasen Old Town Walk",
+      "intro": "先在鹽埕老街區吃米粉湯、圓仔湯，逛完駁二再走到哈瑪星，傍晚在西子灣看夕陽。",
+      "intro_en": "Rice noodle soup and sweet dumplings in Yancheng, Pier-2, then Hamasen and a sunset at Sizihwan.",
+      "time": ["lunch", "afternoon", "dinner"],
+      "minutes": 300,
+      "color": "#f2a24e",
+      "stops": [
+        { "poi": "kh-0204" },
+        { "poi": "kh-0020" },
+        { "poi": "kh-0024" },
+        { "poi": "kh-0198" },
+        { "poi": "kh-0001" },
+        { "poi": "kh-0017" },
+        { "poi": "kh-0029" },
+        { "poi": "kh-0026" },
+        { "poi": "kh-0004" },
+        { "poi": "kh-0009" }
+      ]
+    },
+    {
+      "id": "late-night",
+      "name": "六合、新興宵夜路線",
+      "name_en": "Liuhe and Sinsing Late-Night Eats",
+      "intro": "從美麗島站出發，沿六合夜市一帶吃鱔魚麵、木瓜牛奶、胡椒餅，最後到前金喝綠豆湯收尾。",
+      "intro_en": "Start at Formosa Boulevard Station, snack through Liuhe Night Market, and finish with mung bean soup in Cianjin.",
+      "time": ["dinner", "night"],
+      "minutes": 180,
+      "color": "#9a86e6",
+      "stops": [
+        { "poi": "kh-0048" },
+        { "poi": "kh-0173" },
+        { "poi": "kh-0080" },
+        { "poi": "kh-0077" },
+        { "poi": "kh-0079" },
+        { "poi": "kh-0052" },
+        { "poi": "kh-0082" },
+        { "poi": "kh-0081" },
+        { "poi": "kh-0032" },
+        { "poi": "kh-0155" }
+      ]
+    },
+    {
+      "id": "qijin",
+      "name": "旗津半日遊（含渡輪）",
+      "name_en": "Cijin Half-Day Trip (with Ferry)",
+      "intro": "在哈瑪星吃魚丸、吃冰，搭渡輪到旗津，爬旗後燈塔、逛老街，走到彩虹教堂。",
+      "intro_en": "Fish balls and shaved ice in Hamasen, the ferry to Cijin, the lighthouse, the old street and the Rainbow Church.",
+      "time": ["afternoon", "dinner"],
+      "minutes": 240,
+      "color": "#3fb3c8",
+      "stops": [
+        { "poi": "kh-0017" },
+        { "poi": "kh-0026" },
+        { "poi": "kh-0040" },
+        { "ferry": "gushan-qijin" },
+        { "poi": "kh-0005" },
+        { "poi": "kh-0236" },
+        { "poi": "kh-0267" },
+        { "poi": "kh-0010" },
+        { "poi": "kh-0011" },
+        { "poi": "kh-0012" },
+        { "poi": "kh-0014" },
+        { "poi": "kh-0013" }
+      ]
+    },
+    {
+      "id": "lrt-loop",
+      "name": "輕軌環狀線一日遊",
+      "name_en": "Circular Light Rail Day Trip",
+      "intro": "沿著環狀輕軌從夢時代玩到科工館，每一站都在輕軌站步行 500 公尺以內。",
+      "intro_en": "Ride the Circular Light Rail from Dream Mall to the Science and Technology Museum; every stop is within 500 m of a station.",
+      "time": ["breakfast", "lunch", "afternoon", "dinner"],
+      "minutes": 540,
+      "color": "#7b9cf0",
+      "stops": [
+        { "poi": "kh-0049" },
+        { "poi": "kh-0050" },
+        { "poi": "kh-0051" },
+        { "poi": "kh-0047" },
+        { "poi": "kh-0207" },
+        { "poi": "kh-0002" },
+        { "poi": "kh-0001" },
+        { "poi": "kh-0017" },
+        { "poi": "kh-0006" },
+        { "poi": "kh-0036" },
+        { "poi": "kh-0085" },
+        { "poi": "kh-0056" }
+      ]
+    }
+  ]
+}

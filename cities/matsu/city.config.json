@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "id": "matsu",
+  "name": "連江縣",
+  "name_en": "Lienchiang County",
+  "data_dir": "data",
+  "osm": {
+    "area": "連江縣",
+    "city_level": 4,
+    "district_level": 8,
+    "bbox": [25.88, 119.84, 26.44, 120.58],
+    "road_classes": "^(primary|secondary|tertiary|unclassified)$",
+    "queries": ["county", "coastline", "water", "roads_main", "districts", "islands"],
+    "clip_land_to_districts": true
+  },
+  "origin": [26.1281, 119.9414],
+  "timezone": "Asia/Taipei",
+  "address_prefix": "連江縣",
+  "bounds": [25.83, 119.79, 26.49, 120.63],
+  "admin": {
+    "district_suffix": "鄉",
+    "district_suffix_en": "",
+    "districts": ["南竿鄉", "北竿鄉", "莒光鄉", "東引鄉"]
+  },
+  "camera": {
+    "homeMinDist": 245
+  },
+  "layout": {
+    "mode": "archipelago",
+    "anchor": "南竿鄉",
+    "sea_gap": 4.0,
+    "min_ratio": 0.15,
+    "min_piece_km2": 0.3,
+    "piece_en": {
+      "南竿": "Nangan",
+      "北竿": "Beigan",
+      "東莒": "Dongju",
+      "西莒": "Xiju",
+      "東引": "Dongyin",
+      "高登": "Gaodeng",
+      "大坵": "Daqiu",
+      "亮島": "Liangdao"
+    },
+    "piece_aliases": {
+      "東引": ["西引"]
+    }
+  },
+  "features": {
+    "transit": false,
+    "weather": false,
+    "theme_roads": false,
+    "vessels": false,
+    "landmarks": false,
+    "quiz": false,
+    "itineraries": false,
+    "stamp_routes": false,
+    "routes": false,
+    "stamps": false
+  }
+}

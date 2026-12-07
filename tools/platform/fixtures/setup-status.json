@@ -1,0 +1,162 @@
+{
+  "version": 1,
+  "checklist": [
+    {
+      "id": "admin",
+      "title": "已建立管理員帳號",
+      "group": "each",
+      "state": "done",
+      "note": ""
+    },
+    {
+      "id": "site_identity",
+      "title": "站名、網址、城市名稱確認",
+      "group": "each",
+      "state": "done",
+      "note": ""
+    },
+    {
+      "id": "map_preview",
+      "title": "地圖預覽看過（分島合理）",
+      "group": "3d",
+      "state": "todo",
+      "note": ""
+    },
+    {
+      "id": "poi10",
+      "title": "已上架至少 10 筆景點",
+      "group": "3d",
+      "state": "done",
+      "note": "目前 12 筆"
+    },
+    {
+      "id": "login",
+      "title": "登入方式與註冊模式已選",
+      "group": "login",
+      "state": "done",
+      "note": ""
+    },
+    {
+      "id": "keys",
+      "title": "選配：天氣、捷運金鑰",
+      "group": "travel",
+      "state": "todo",
+      "note": "缺：CWA_API_KEY"
+    },
+    {
+      "id": "visit",
+      "title": "選配：串門子",
+      "group": "visit",
+      "state": "todo",
+      "note": ""
+    },
+    {
+      "id": "legal",
+      "title": "法律條款已改成自己的資料",
+      "group": "each",
+      "state": "todo",
+      "note": ""
+    }
+  ],
+  "modules": [
+    {
+      "id": "api",
+      "title": "資料 API（Worker、資料庫、快取）",
+      "state": "on",
+      "missing": [],
+      "guide": "docs/setup/keys.md#cloudflare"
+    },
+    {
+      "id": "password",
+      "title": "帳號密碼登入",
+      "state": "on",
+      "missing": [],
+      "guide": "docs/setup/keys.md#password"
+    },
+    {
+      "id": "setup_code",
+      "title": "第一位管理員設定碼",
+      "state": "on",
+      "missing": [],
+      "guide": "docs/setup/keys.md#setup-code"
+    },
+    {
+      "id": "turnstile",
+      "title": "Turnstile 人機驗證",
+      "state": "on",
+      "missing": [],
+      "guide": "docs/setup/keys.md#turnstile"
+    },
+    {
+      "id": "line",
+      "title": "LINE 登入（選用）",
+      "state": "off",
+      "missing": [],
+      "guide": "docs/setup/keys.md#line"
+    },
+    {
+      "id": "google",
+      "title": "Google 登入（選用）",
+      "state": "off",
+      "missing": [],
+      "guide": "docs/setup/keys.md#google"
+    },
+    {
+      "id": "weather",
+      "title": "天氣（氣象署）",
+      "state": "missing",
+      "missing": [
+        "CWA_API_KEY"
+      ],
+      "guide": "docs/setup/keys.md#cwa"
+    },
+    {
+      "id": "transit",
+      "title": "捷運輕軌即時（TDX）",
+      "state": "on",
+      "missing": [],
+      "guide": "docs/setup/keys.md#tdx"
+    },
+    {
+      "id": "visit",
+      "title": "串門子",
+      "state": "on",
+      "missing": [],
+      "guide": "docs/setup/keys.md#visit"
+    },
+    {
+      "id": "publish",
+      "title": "自動上架（GitHub）",
+      "state": "on",
+      "missing": [],
+      "guide": "docs/setup/keys.md#publish"
+    }
+  ],
+  "features": [
+    {
+      "id": "feature:weather",
+      "title": "weather",
+      "state": "on",
+      "missing": [],
+      "guide": ""
+    },
+    {
+      "id": "feature:transit",
+      "title": "transit",
+      "state": "on",
+      "missing": [],
+      "guide": ""
+    },
+    {
+      "id": "feature:quiz",
+      "title": "quiz",
+      "state": "off",
+      "missing": [],
+      "guide": ""
+    }
+  ],
+  "setup": {
+    "code_open": true
+  },
+  "migration_needed": false
+}

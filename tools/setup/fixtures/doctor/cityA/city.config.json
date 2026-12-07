@@ -1,0 +1,1 @@
+{ "id": "cityA", "data_dir": "data", "features": { "weather": true, "transit": true, "quiz": true, "stamps": false } }

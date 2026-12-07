@@ -1,0 +1,1624 @@
+{
+ "config": {
+  "ANIMALS": {
+   "height": 0.9,
+   "scaleDist": 20,
+   "scaleMax": 1.45,
+   "hideDist": 160,
+   "cap": 120,
+   "perIsland": [
+    2,
+    8
+   ],
+   "speed": [
+    0.36,
+    0.5
+   ],
+   "stay": [
+    2,
+    4
+   ],
+   "away": 0.45,
+   "maxPath": 70,
+   "walkFreq": 9,
+   "bob": 0.035,
+   "ownerSpecies": {
+    "鼓山區": "macaque",
+    "旗津區": "turtle",
+    "岡山區": "goat",
+    "美濃區": "rabbit",
+    "茂林區": "butterfly"
+   },
+   "ownerPool": [
+    "spoonbill",
+    "leopardcat",
+    "shiba",
+    "cat",
+    "otter"
+   ],
+   "idle": [
+    4,
+    9
+   ],
+   "ownerTurn": 0.5,
+   "hop": 0.18,
+   "clothes": [
+    16752565,
+    16769162,
+    10475720,
+    11455986,
+    14074869,
+    16762270,
+    16777215,
+    9425291
+   ],
+   "shadow": {
+    "radius": 0.2,
+    "opacity": 0.22
+   },
+   "bubble": {
+    "size": 0.46,
+    "lift": 1.12,
+    "fade": 0.25
+   },
+   "ferry": {
+    "oneWay": 40,
+    "dwell": 6,
+    "scale": 1.2,
+    "riders": 3
+   },
+   "guideScale": 1.5,
+   "underRail": {
+    "top": 1.3,
+    "margin": 0.03,
+    "near": 0.52,
+    "ramp": 0.4
+   }
+  },
+  "AUTH": {
+   "api": "https://khmap-api.08009527.xyz",
+   "timeoutMs": 8000,
+   "tripColor": "#e0517a"
+  },
+  "CAMERA": {
+   "fov": 32,
+   "near": 0.5,
+   "far": 2400,
+   "minDist": 6,
+   "maxDist": 420,
+   "homeDir": [
+    0.262,
+    0.5,
+    0.825
+   ],
+   "homeFill": 0.85,
+   "homeSafe": {
+    "left": 24,
+    "right": 200,
+    "top": 96,
+    "bottom": 104
+   },
+   "homeFillMobile": 0.94,
+   "homeSafeMobile": {
+    "left": 14,
+    "right": 14,
+    "top": 64,
+    "bottom": 180
+   },
+   "overflowPad": 6,
+   "targetPad": 15,
+   "flyMs": 800
+  },
+  "CARD": {
+   "price": {
+    "1": "每人 100 元以下",
+    "2": "每人 100 至 300 元",
+    "3": "每人 300 至 800 元",
+    "4": "每人 800 元以上"
+   },
+   "priceEn": {
+    "1": "Under NT$100 per person",
+    "2": "NT$100 to 300 per person",
+    "3": "NT$300 to 800 per person",
+    "4": "Over NT$800 per person"
+   },
+   "lines": {
+    "R": "紅線",
+    "O": "橘線",
+    "C": "環狀輕軌"
+   },
+   "linesEn": {
+    "R": "Red Line",
+    "O": "Orange Line",
+    "C": "Circular LRT"
+   },
+   "lineColors": {
+    "R": "#ff5c6c",
+    "O": "#ff9f2e",
+    "C": "#4fd06a"
+   },
+   "note": "營業資訊可能變動，出發前請再確認",
+   "noteEn": "Hours and prices may change. Please check before you go.",
+   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=",
+   "thumb": {
+    "w": 160,
+    "h": 120,
+    "scale": 2,
+    "maxCache": 80
+   },
+   "width": 340,
+   "gap": 16
+  },
+  "CATEGORY_ICON": {
+   "landmark": "star",
+   "museum": "art",
+   "art": "art",
+   "park": "tree",
+   "temple": "temple",
+   "historic": "temple",
+   "beach": "beach",
+   "viewpoint": "camera",
+   "market": "bag",
+   "nightmarket": "bag",
+   "shopping": "bag",
+   "nature": "tree",
+   "breakfast": "dumpling",
+   "snack": "dumpling",
+   "noodle": "bowl",
+   "rice": "bowl",
+   "seafood": "fish",
+   "hotpot": "pot",
+   "dessert": "icecream",
+   "ice": "icecream",
+   "cafe": "coffee",
+   "drink": "boba",
+   "bakery": "bread",
+   "restaurant": "pot"
+  },
+  "CATEGORY_ZH": {
+   "landmark": "地標建築",
+   "museum": "博物館與美術館",
+   "art": "藝文園區",
+   "park": "公園綠地",
+   "temple": "廟宇",
+   "historic": "古蹟老街",
+   "beach": "海灘海岸",
+   "viewpoint": "觀景點",
+   "market": "市場商圈",
+   "nightmarket": "夜市",
+   "shopping": "百貨購物",
+   "nature": "自然景觀",
+   "breakfast": "早餐",
+   "snack": "小吃",
+   "noodle": "麵食",
+   "rice": "飯類便當",
+   "seafood": "海產",
+   "hotpot": "火鍋鍋物",
+   "dessert": "甜點豆花",
+   "ice": "冰品",
+   "cafe": "咖啡廳",
+   "drink": "飲料茶飲",
+   "bakery": "麵包糕餅",
+   "restaurant": "餐廳"
+  },
+  "CHUANMENZI": {
+   "center": {
+    "lat": 22.63,
+    "lng": 120.3
+   },
+   "timeoutMs": 5000,
+   "maxBytes": 1048576,
+   "neutral": "#d9d2c9",
+   "island": {
+    "radius": 4.5,
+    "spacing": 16,
+    "gap": 8,
+    "clear": 8,
+    "spread": 0.45,
+    "avoid": 8,
+    "hit": 7.5,
+    "hitPx": 22,
+    "bob": 0.15
+   },
+   "trip": {
+    "ms": 2000,
+    "plane": 2.5,
+    "boat": 2.8,
+    "overshoot": 120,
+    "side": 8
+   }
+  },
+  "CLAY": {
+   "white": 16775923,
+   "cream": 16510683,
+   "stone": 15327186,
+   "stone2": 14076603,
+   "sand": 16245429,
+   "ink": 5917252,
+   "metal": 12830668,
+   "wood": 14461820,
+   "woodLight": 15518623,
+   "darkwood": 10251086,
+   "trunk": 10975834,
+   "terracotta": 14916218,
+   "pink": 16763350,
+   "peach": 16752565,
+   "coral": 16747130,
+   "red": 15493726,
+   "brick": 14254698,
+   "brickDark": 12610648,
+   "butter": 16769162,
+   "gold": 15976030,
+   "orange": 16757355,
+   "mint": 11069135,
+   "teal": 6539186,
+   "sky": 11458802,
+   "blue": 8368869,
+   "lilac": 14207222,
+   "purple": 11902184,
+   "grass": 11920288,
+   "leaf": 9425291,
+   "leaf2": 11132303,
+   "leafDark": 7191936,
+   "water": 9427180,
+   "glass": 13625844,
+   "glassBlue": 10274532,
+   "roof": 15764074,
+   "roofDark": 13200981,
+   "roofGray": 9410984,
+   "steam": 16777215,
+   "mud": 14275788,
+   "mud2": 12894136
+  },
+  "DATA_FILES": {
+   "scene": "../data/geo/scene.json",
+   "roads": "../data/geo/scene-roads.json",
+   "meta": "../data/geo/meta.json",
+   "poi": "../data/poi/poi-scene.json",
+   "decor": "../data/geo/decor.json",
+   "walknet": "../data/geo/walknet.json",
+   "schedule": "../data/transit/schedule.json"
+  },
+  "DAY_KEYS": [
+   [
+    0,
+    1977432,
+    4149120,
+    11846399,
+    1.15,
+    9741016,
+    6575722,
+    1.85,
+    1,
+    5933234
+   ],
+   [
+    300,
+    2504287,
+    5002888,
+    12109055,
+    1,
+    9872602,
+    6707308,
+    1.85,
+    1,
+    6064820
+   ],
+   [
+    360,
+    9676256,
+    16174560,
+    16770740,
+    2,
+    14867706,
+    9078442,
+    1.3,
+    0.22,
+    10009830
+   ],
+   [
+    450,
+    11129322,
+    16508627,
+    16769732,
+    2.4,
+    15397622,
+    9075304,
+    1.25,
+    0,
+    10473430
+   ],
+   [
+    720,
+    10473708,
+    16051939,
+    16773598,
+    2.9,
+    15660794,
+    9405040,
+    1.35,
+    0,
+    11131099
+   ],
+   [
+    960,
+    10932198,
+    16312274,
+    16769984,
+    2.5,
+    15855592,
+    9075302,
+    1.25,
+    0,
+    10472402
+   ],
+   [
+    1080,
+    8026292,
+    16755328,
+    16744014,
+    1.9,
+    16762022,
+    10119772,
+    1.2,
+    0.2,
+    12888738
+   ],
+   [
+    1140,
+    5922462,
+    14260902,
+    16751226,
+    1.3,
+    12628704,
+    6641768,
+    1.35,
+    0.75,
+    6978731
+   ],
+   [
+    1260,
+    2241119,
+    4478088,
+    12635391,
+    1.2,
+    10004700,
+    6838894,
+    1.9,
+    1,
+    5933234
+   ],
+   [
+    1440,
+    1977432,
+    4149120,
+    11846399,
+    1.15,
+    9741016,
+    6575722,
+    1.85,
+    1,
+    5933234
+   ]
+  ],
+  "DAY_PRESET": "720",
+  "DECOR": {
+   "floorH": 0.15,
+   "brightness": 1.12,
+   "farKeep": 0.5,
+   "scaleFrom": 170,
+   "scaleMax": 2.2,
+   "propScale": 1,
+   "boatScale": 1.6,
+   "boatLift": 0.12,
+   "body": [
+    16775920,
+    16773600,
+    16770282,
+    16773316,
+    14676966,
+    14871803,
+    15721723,
+    16770002
+   ],
+   "roof": [
+    15764074,
+    15168348,
+    16162942,
+    14248536
+   ],
+   "leaf": [
+    8176762,
+    9818495,
+    6797706,
+    10934668
+   ],
+   "flower": [
+    16752565,
+    16769162,
+    16777215,
+    16757355
+   ],
+   "hull": [
+    16747130,
+    6539186
+   ],
+   "fixed": {
+    "door": 13209194,
+    "window": 13625844,
+    "tank": 15986664,
+    "arcade": 10191479,
+    "roofTop": 15656152,
+    "trunk": 10975834,
+    "palmTrunk": 13214330,
+    "coconut": 9069128,
+    "lampPost": 7166544,
+    "bulb": 16774096,
+    "planter": 14266508,
+    "cabin": 16775923,
+    "hullWhite": 16775923,
+    "containers": [
+     16765806,
+     8368869,
+     16752565,
+     11069135,
+     16757355,
+     14207222
+    ]
+   },
+   "glow": {
+    "color": 16762743,
+    "intensity": 2.6
+   }
+  },
+  "DISTRICT_ORDER": [
+   "鼓山區",
+   "左營區",
+   "楠梓區",
+   "梓官區",
+   "橋頭區",
+   "大社區",
+   "仁武區",
+   "鳥松區",
+   "鳳山區",
+   "大寮區",
+   "小港區",
+   "前鎮區",
+   "旗津區",
+   "鹽埕區",
+   "前金區",
+   "三民區",
+   "新興區",
+   "苓雅區",
+   "彌陀區",
+   "永安區",
+   "茄萣區",
+   "湖內區",
+   "路竹區",
+   "岡山區",
+   "阿蓮區",
+   "燕巢區",
+   "內門區",
+   "田寮區",
+   "甲仙區",
+   "六龜區",
+   "那瑪夏區",
+   "杉林區",
+   "美濃區",
+   "旗山區",
+   "大樹區",
+   "桃源區",
+   "茂林區",
+   "林園區"
+  ],
+  "DRAW": {
+   "ranges": [
+    500,
+    1000,
+    3000,
+    "__Infinity__"
+   ],
+   "relaxOrder": [
+    500,
+    1000,
+    3000,
+    "__Infinity__"
+   ],
+   "outsideKm": 30
+  },
+  "ENV": {
+   "skyRadius": 900,
+   "sunDistance": 320,
+   "sunQuantize": 10,
+   "fill": {
+    "color": 12572415,
+    "intensity": 0.35
+   },
+   "fog": {
+    "nearK": 1.25,
+    "nearAdd": 60,
+    "farK": 2.3,
+    "farAdd": 300
+   },
+   "shadow": {
+    "minHalf": 25,
+    "maxHalf": 260,
+    "distK": 0.62,
+    "bias": -0.0006,
+    "normalBias": 0.06,
+    "radius": 3
+   },
+   "glow": {
+    "road": 0.35,
+    "station": 1.6
+   },
+   "darkThemeNight": 0.6
+  },
+  "FLOAT": {
+   "lift": 12,
+   "vary": 1.2,
+   "amplitude": 0.15,
+   "period": [
+    6,
+    9
+   ],
+   "fps": 20,
+   "sink": {
+    "drop": 1.6,
+    "ms": 500,
+    "desat": 0.75,
+    "lighten": 0.15,
+    "labelOpacity": 0.4
+   }
+  },
+  "FORMOSA_DOME": {
+   "radius": 0.62,
+   "flat": 0.42,
+   "baseY": 0.035,
+   "opacity": 0.8,
+   "dayGlow": 0.22,
+   "nightGlow": 1.15,
+   "texture": 512,
+   "lead": "#27304d",
+   "rings": [
+    [
+     0.14,
+     6
+    ],
+    [
+     0.32,
+     12
+    ],
+    [
+     0.52,
+     20
+    ],
+    [
+     0.74,
+     28
+    ],
+    [
+     1,
+     36
+    ]
+   ],
+   "colors": [
+    "#3f7fe8",
+    "#5fb4ff",
+    "#2f5fb8",
+    "#ff5c6c",
+    "#3f7fe8",
+    "#ffd84a",
+    "#5fb4ff",
+    "#6fd36a",
+    "#2f5fb8",
+    "#b48cf2",
+    "#ff9f2e",
+    "#4fa8ff"
+   ]
+  },
+  "GEO_ORIGIN": {
+   "lat": 22.6313,
+   "lng": 120.3019
+  },
+  "HOURS": {
+   "soonMin": 30
+  },
+  "HOURS_FILE": "../data/poi/hours.json",
+  "ISLAND_ORDER": [
+   "港灣老城島",
+   "市中心島",
+   "北高島",
+   "鳳山島",
+   "南港島",
+   "旗津島",
+   "海線島",
+   "大岡山島",
+   "旗美島",
+   "山林原鄉島",
+   "高屏溪島"
+  ],
+  "ITINERARIES_FILE": "../data/itineraries.json",
+  "ITINERARY": {
+   "mealWindows": {
+    "breakfast": [
+     360,
+     600
+    ],
+    "lunch": [
+     660,
+     840
+    ],
+    "dinner": [
+     1020,
+     1230
+    ]
+   },
+   "modes": [
+    "walk",
+    "metro",
+    "lrt",
+    "ferry",
+    "drive",
+    "bus",
+    "hsr"
+   ]
+  },
+  "LABELS": {
+   "districtMinDist": 30,
+   "islandNear": 220,
+   "hysteresis": 8,
+   "maxVisible": 15,
+   "districtPx": 96,
+   "districtMin": 5,
+   "districtMax": 10,
+   "midK": 0.6,
+   "mobileWidth": 600,
+   "farCapMobile": 3,
+   "islandReach": 22,
+   "edgeStep": 6,
+   "islandSlack": 2,
+   "improveEvery": 500,
+   "improveBudget": 4,
+   "fullLooseBelow": 5,
+   "islandShortEn": {
+    "港灣老城島": "Harbor Old Town",
+    "市中心島": "Downtown",
+    "南港島": "South Harbor",
+    "北高島": "North Kaohsiung",
+    "鳳山島": "Fongshan",
+    "旗津島": "Cijin",
+    "海線島": "Coastal",
+    "大岡山島": "Gangshan",
+    "旗美島": "Cishan-Meinong",
+    "山林原鄉島": "Highlands",
+    "高屏溪島": "Gaoping River"
+   },
+   "districtShift": 64,
+   "hitMin": 44,
+   "hitSide": 8,
+   "touchGap": 12,
+   "countK": 40,
+   "priority": {
+    "always": 1000,
+    "district": 400,
+    "visit": 390,
+    "satellite": 380,
+    "landmark": 370,
+    "num": 300,
+    "poi": 250,
+    "station": 200,
+    "road": 100
+   },
+   "freezeMax": 700
+  },
+  "MEAL": {
+   "slots": [
+    {
+     "id": "breakfast",
+     "start": 300,
+     "end": 630
+    },
+    {
+     "id": "lunch",
+     "start": 630,
+     "end": 840
+    },
+    {
+     "id": "afternoon",
+     "start": 840,
+     "end": 1050
+    },
+    {
+     "id": "dinner",
+     "start": 1050,
+     "end": 1260
+    },
+    {
+     "id": "night",
+     "start": 1260,
+     "end": 120
+    }
+   ],
+   "litColor": 16769162,
+   "litMix": 0.22,
+   "dimColor": 15657186,
+   "dimMix": 0.62,
+   "dot": {
+    "radius": 0.1,
+    "lift": 0.2,
+    "bob": 0.07,
+    "period": 2.4,
+    "color": 16765007,
+    "emissive": 16758574,
+    "intensity": 0.75,
+    "scaleDist": 40,
+    "scaleMax": 2.6
+   }
+  },
+  "MINIMAP": {
+   "pad": 0.04,
+   "outline": "rgba(120, 90, 80, 0.55)",
+   "seam": "rgba(120, 90, 80, 0.32)",
+   "seamWidth": 0.6,
+   "here": "#ff6f93",
+   "hereFill": "rgba(255, 143, 171, 0.55)",
+   "view": "#4a3b35",
+   "viewFill": "rgba(255, 255, 255, 0.28)",
+   "viewBelow": 0.7
+  },
+  "NAV": {
+   "compassMs": 500,
+   "polarFar": 0.8377580409572782,
+   "polarNear": 1.0821041362364843,
+   "minPolar": 0.3141592653589793,
+   "maxPolar": 1.2915436464758039,
+   "manualResetZoom": 2.2,
+   "polarTau": 0.12,
+   "wheelStep": 0.07,
+   "wheelPx": 100,
+   "wheelLinePx": 33,
+   "wheelPagePx": 800,
+   "wheelMaxSteps": 4,
+   "pinchWheelK": 7,
+   "zoomTau": 0.08,
+   "dblZoom": 0.6,
+   "dragPx": 4,
+   "dragPxTouch": 10,
+   "rotateSpeed": 0.0075,
+   "polarSpeed": 0.006,
+   "buttonZoom": 0.8,
+   "buttonHoldMs": 350,
+   "buttonRepeatMs": 110,
+   "buttonRepeatZoom": 0.9,
+   "buttonRotate": 0.2617993877991494,
+   "buttonRepeatRotate": 0.08726646259971647,
+   "buttonTilt": 0.08726646259971647,
+   "buttonRepeatTilt": 0.03490658503988659,
+   "rotateTau": 0.08,
+   "inertiaTau": 0.13,
+   "inertiaSampleMs": 90,
+   "inertiaIdleMs": 70,
+   "inertiaGapN": 3,
+   "inertiaIdleK": 1.5,
+   "inertiaIdleMaxMs": 200,
+   "inertiaMinSpanMs": 40,
+   "inertiaLeadMs": 16,
+   "stampMaxAgeMs": 4000,
+   "inertiaMax": 1.6,
+   "keyPan": 0.12,
+   "keyRotate": 0.08726646259971647,
+   "keyZoom": 0.8,
+   "focusTau": 0.25,
+   "arrowsBelow": 0.45,
+   "districtFit": {
+    "x": 0.74,
+    "top": 0.6,
+    "bottom": -0.56
+   },
+   "districtFitMobile": {
+    "x": 0.68,
+    "top": 0.56,
+    "bottom": -0.5
+   }
+  },
+  "NIGHT_PRESET": "1260",
+  "NOON_WATER": 11131099,
+  "PANEL": {
+   "width": 318,
+   "debounceMs": 120,
+   "resortDist": 3,
+   "resortMs": 700,
+   "flipMs": 900,
+   "sheet": [
+    0.14,
+    0.52,
+    0.92
+   ],
+   "flingSpeed": 0.5
+  },
+  "POI": {
+   "modelSize": 1.3,
+   "modelSizeBy": {
+    "tower": 1.4,
+    "park": 1.45,
+    "market": 1.45,
+    "mountain": 1.6,
+    "beach": 1.45,
+    "oldstreet": 1.4
+   },
+   "pin": {
+    "size": 0.85,
+    "pick": 0.7,
+    "groupR": 0.5,
+    "groupArc": 0.45
+   },
+   "landmarkDesign": 2.4,
+   "lod": {
+    "far": 220,
+    "near": 70,
+    "names": 30,
+    "hysteresis": 0.08
+   },
+   "hoverMix": 0.25,
+   "selectMix": 0.18,
+   "highlight": 16748459,
+   "pickMovePx": 6,
+   "flyOffset": [
+    6,
+    9,
+    11
+   ],
+   "landmarkFlyScale": 1.9,
+   "roughness": 0.8,
+   "brightness": 1.15,
+   "glow": {
+    "color": 16762743,
+    "intensity": 1.5
+   },
+   "sign": {
+    "food": 16748459,
+    "spot": 6539186
+   },
+   "ring": {
+    "color": 16748459,
+    "opacity": 0.85
+   },
+   "mobileShift": 0.22,
+   "stressMax": 5000
+  },
+  "POI_EN_FILE": "../data/poi/poi-en.json",
+  "QUIZ_FILE": "../data/quiz/quiz.json",
+  "RAIL": {
+   "radius": 0.077,
+   "y": 1.15,
+   "colors": {
+    "R": 16735340,
+    "O": 16752430,
+    "C": 5230698
+   },
+   "pillar": {
+    "spacing": 1.6,
+    "radius": 0.045,
+    "color": 15984346
+   },
+   "bridge": {
+    "width": 0.72,
+    "thick": 0.12,
+    "flare": 1.5,
+    "clearance": 0.05,
+    "wide": {
+     "C:-9.32,22.59": [
+      0,
+      0.37
+     ],
+     "C:-33.48,11.74": [
+      0,
+      0.37
+     ]
+    }
+   },
+   "platform": {
+    "radius": 0.52,
+    "height": 0.12,
+    "tint": 0.35,
+    "color": 16777215,
+    "showDist": 220
+   },
+   "labelMaxDist": 40,
+   "labelY": 1.45,
+   "alwaysShow": [
+    "美麗島"
+   ],
+   "alwaysMaxDist": 220
+  },
+  "RENDER": {
+   "maxDt": 0.08,
+   "pixelRatio": 1.75,
+   "pixelRatioMobile": 1.4,
+   "mobileQuery": "(max-width: 800px)",
+   "shadowMap": 2048,
+   "exposure": 0.75,
+   "animFps": 30,
+   "shadowIntervalMs": 500,
+   "adaptWindowMs": 1500,
+   "adaptMinFrames": 20,
+   "adaptLowFps": 24,
+   "adaptHighFps": 50,
+   "adaptDownWindows": 2,
+   "adaptUpWindows": 4,
+   "adaptStep": 0.25,
+   "adaptCooldownMs": 3000,
+   "adaptHoldMs": 30000
+  },
+  "ROADS": {
+   "y": 0.6,
+   "widths": {
+    "motorway": 0.22,
+    "trunk": 0.2,
+    "primary": 0.16,
+    "secondary": 0.12,
+    "tertiary": 0.08,
+    "other": 0.06
+   },
+   "rank": {
+    "other": 0,
+    "tertiary": 1,
+    "secondary": 2,
+    "primary": 3,
+    "trunk": 4,
+    "motorway": 5
+   },
+   "tint": 0.42,
+   "opacity": 0.95,
+   "fade": {
+    "secondary": [
+     80,
+     66
+    ],
+    "tertiary": [
+     60,
+     46
+    ],
+    "other": [
+     60,
+     46
+    ]
+   },
+   "numFill": 16032694,
+   "numWidth": 0.22,
+   "numPrefixes": [
+    "一心",
+    "二聖",
+    "三多",
+    "四維",
+    "五福",
+    "六合",
+    "七賢",
+    "八德",
+    "九如",
+    "十全"
+   ],
+   "miterLimit": 2.2,
+   "labelMaxDist": 25,
+   "numLabelMaxDist": 220,
+   "labelClasses": [
+    "motorway",
+    "trunk",
+    "primary",
+    "secondary"
+   ],
+   "nightGlow": 16762743,
+   "bridge": {
+    "color": 16775920,
+    "width": 0.5,
+    "numWidth": 0.62,
+    "thick": 0.12
+   }
+  },
+  "ROAD_EN_FILE": "../data/geo/road-en.json",
+  "ROUTE": {
+   "radius": 0.075,
+   "lift": 0.16,
+   "scaleRef": 36,
+   "scaleMax": 5,
+   "radial": 6,
+   "perUnit": 3,
+   "maxSegments": 1600,
+   "dash": 2.2,
+   "flow": 1.4,
+   "gap": 0.6,
+   "gapColor": 16775922,
+   "dimScale": 0.6,
+   "dimMix": 0.55,
+   "ferryY": 0.25,
+   "guideTime": [
+    36,
+    80
+   ],
+   "stopPause": 1.4,
+   "endPause": 3,
+   "safe": {
+    "left": 72,
+    "right": 72,
+    "top": 104,
+    "bottom": 172
+   },
+   "safeMobile": {
+    "left": 16,
+    "right": 16,
+    "top": 108,
+    "bottom": 24
+   },
+   "frameMax": 0.95,
+   "avoid": [
+    ".brand",
+    ".tools",
+    ".here",
+    ".nav-arrow",
+    ".panel-head",
+    ".hud > *",
+    ".minimap"
+   ],
+   "avoidMobile": [
+    ".brand",
+    ".tools",
+    ".here",
+    ".nav-arrow"
+   ],
+   "avoidGap": 8,
+   "avoidKeep": 0.4,
+   "pinPad": 14
+  },
+  "ROUTES_FILE": "../data/routes.json",
+  "SEA": {
+   "level": -6,
+   "radius": 1500,
+   "shallow": 8378600,
+   "deep": 4037830,
+   "near": 160,
+   "far": 700,
+   "shadowOpacity": 0.3,
+   "idleFps": 8
+  },
+  "SEED": 20261024,
+  "SEED_FILE": "../data/poi/seed.json",
+  "SITE_URL": "https://khmap.08009527.xyz/",
+  "SPEECH": {
+   "margin": 8,
+   "gap": 6,
+   "tailInset": 16,
+   "maxDown": 180,
+   "tailMaxDy": 4,
+   "moveCost": 10,
+   "downCost": 100,
+   "majorK": 5,
+   "minor": ".here,.here-sub,.nav-arrow"
+  },
+  "STAMPS": {
+   "total": 38,
+   "palette": [
+    "#e0517a",
+    "#2f9e8a",
+    "#d9822b",
+    "#4f78d0",
+    "#8a62c9",
+    "#b8901c",
+    "#d1613b",
+    "#3f9a55"
+   ]
+  },
+  "STAMP_ROUTES_FILE": "../data/stamp-routes.json",
+  "STORAGE_KEYS": {
+   "favs": "khmap.favs",
+   "seenHelp": "khmap.help.v1",
+   "stamps": "khmap.stamps",
+   "tripDraft": "khmap.tripdraft",
+   "visits": "khmap.visits"
+  },
+  "TERRAIN": {
+   "top": 0.6,
+   "slab": 1,
+   "bevel": 0.14,
+   "seam": {
+    "color": 9071196,
+    "opacity": 0.45,
+    "nightColor": 16773600,
+    "nightOpacity": 0.35,
+    "halfWidth": 0.07
+   },
+   "bevelSegments": 3,
+   "landSide": 15255460,
+   "sideDarken": 0.8,
+   "grain": {
+    "size": 256,
+    "repeat": 0.11,
+    "dots": 2600,
+    "strength": 0.07
+   },
+   "nightTint": 0.16,
+   "palette": [
+    16764890,
+    16771501,
+    13037015,
+    13623033,
+    14668536,
+    16767170
+   ],
+   "neutral": 15130581,
+   "water": {
+    "top": 0.4,
+    "color": 8377324,
+    "foam": 16777215,
+    "foamHalfWidth": 0.045,
+    "foamY": 0.406,
+    "flow": {
+     "size": 128,
+     "base": 0.9,
+     "streaks": 26,
+     "repeat": 0.35,
+     "speed": [
+      0.018,
+      0.006
+     ]
+    }
+   },
+   "soil": {
+    "depth": 0.9,
+    "inset": 0.97,
+    "color": 13209183,
+    "dark": 11039050
+   },
+   "rock": {
+    "depthK": 0.6,
+    "minDepth": 3,
+    "maxDepth": 14,
+    "color": 12034190,
+    "dark": 9403244,
+    "spikes": [
+     2,
+     6
+    ],
+    "resample": 1.1
+   },
+   "shadow": {
+    "color": 2053478,
+    "opacity": 0.38,
+    "scale": 1.1
+   },
+   "hills": {
+    "min": 4,
+    "max": 6,
+    "colors": [
+     11920299,
+     10738592,
+     12904884
+    ],
+    "radius": [
+     0.11,
+     0.19
+    ],
+    "maxCover": 0.4
+   }
+  },
+  "TIMEZONE": "Asia/Taipei",
+  "TIME_PRESETS": [
+   {
+    "id": "live",
+    "label": "即時",
+    "en": "Live"
+   },
+   {
+    "id": "360",
+    "label": "清晨 06",
+    "en": "Dawn 06"
+   },
+   {
+    "id": "720",
+    "label": "白天 12",
+    "en": "Noon 12"
+   },
+   {
+    "id": "1080",
+    "label": "黃昏 18",
+    "en": "Dusk 18"
+   },
+   {
+    "id": "1260",
+    "label": "夜晚 21",
+    "en": "Night 21"
+   }
+  ],
+  "TRAINS": {
+   "cars": {
+    "R": 3,
+    "O": 3,
+    "C": 2
+   },
+   "carLen": 1.25,
+   "gap": 0.08,
+   "bogie": 0.5,
+   "overlapTol": 0.02,
+   "width": 0.56,
+   "height": 0.52,
+   "scaleRef": 60,
+   "scaleMax": 3,
+   "roof": {
+    "top": 0.99,
+    "deckW": 0.64,
+    "deckL": 0.76,
+    "deckColor": 16775923,
+    "cushion": 16767459,
+    "cushionR": 0.11,
+    "cushionH": 0.05,
+    "railH": 0.17,
+    "railX": 0.3,
+    "seatZ": [
+     0.2,
+     -0.2
+    ]
+   },
+   "riders": {
+    "perCar": {
+     "R": 2,
+     "O": 2,
+     "C": 2
+    },
+    "scale": 0.5,
+    "detail": 0.7,
+    "maxDist": 150,
+    "wave": 0.3,
+    "camera": 0.3,
+    "hat": 0.5,
+    "sway": 0.07,
+    "swaySpeed": 2.4,
+    "species": {
+     "R": [
+      "shiba",
+      "cat",
+      "rabbit",
+      "macaque"
+     ],
+     "O": [
+      "otter",
+      "turtle",
+      "spoonbill",
+      "goat"
+     ],
+     "C": [
+      "leopardcat",
+      "butterfly",
+      "macaque",
+      "cat"
+     ]
+    },
+    "clothes": {
+     "R": [
+      16761551,
+      16773288,
+      13625844
+     ],
+     "O": [
+      16766888,
+      12576982,
+      16773288
+     ],
+     "C": [
+      13495499,
+      14931199,
+      16773288
+     ]
+    }
+   },
+   "sceneDow": 3,
+   "stillStep": 10,
+   "windowGlow": 2.6,
+   "live": true,
+   "liveUrl": "https://khmap-api.08009527.xyz/api/transit",
+   "liveRefresh": 30
+  },
+  "UI_COLORS": {
+   "cream": "#fffaf2",
+   "ink": "#4a3b35",
+   "peach": "#ff8fab",
+   "mint": "#63c7b2",
+   "butter": "#ffe08a"
+  },
+  "UI_PANELS": ".brand,.tools,.view-pad,.panel,.hud .seg,.hud .clock,.hud .time-toggle,.wx-btn,.wx-menu,.meal-now,.minimap,.foot,.tools-compass,.here,.here-sub,.nav-arrow,.card,.vcard",
+  "VESSELS": {
+   "airport": {
+    "lat": 22.5764,
+    "lng": 120.3529,
+    "district": "小港區",
+    "runwayLen": 28,
+    "runwayWidth": 1.7,
+    "taxiOffset": 1.7,
+    "keepoutPad": 1.6
+   },
+   "plane": {
+    "scale": 1.1,
+    "planes": 2,
+    "dwell": 9,
+    "stagger": 0.5,
+    "groundLift": 0.04,
+    "hit": 1.9,
+    "bankGain": 2.2,
+    "bankMax": 0.5
+   },
+   "boat": {
+    "lift": 0.1,
+    "bob": 0.03,
+    "hit": 1.9,
+    "turnSec": 2.5,
+    "dwell": 4,
+    "far": {
+     "ref": 190,
+     "max": 4.2
+    },
+    "scale": {
+     "fishing": 1.35,
+     "ferry": 1.3,
+     "patrol": 1.35,
+     "cargo": 1.25,
+     "yacht": 1.35
+    }
+   },
+   "night": {
+    "glow": 2.4,
+    "halo": 46,
+    "haloAlpha": 1
+   }
+  },
+  "VISIT": {
+   "radiusM": 150,
+   "roadRadiusM": 400,
+   "maxAccuracyM": 200,
+   "timeoutMs": 15000,
+   "maxAgeMs": 0
+  },
+  "WEATHER": {
+   "cwa": true,
+   "url": "https://khmap-api.08009527.xyz/api/weather",
+   "district": "新興區",
+   "refresh": 600,
+   "timeout": 8,
+   "maxAge": 3600,
+   "states": [
+    "sunny",
+    "cloudy",
+    "overcast",
+    "rain",
+    "storm"
+   ],
+   "demo": {
+    "sunny": [
+     29,
+     10
+    ],
+    "cloudy": [
+     27,
+     20
+    ],
+    "overcast": [
+     25,
+     40
+    ],
+    "rain": [
+     23,
+     80
+    ],
+    "storm": [
+     24,
+     90
+    ]
+   },
+   "look": {
+    "sunny": {
+     "gray": 0,
+     "dim": 1,
+     "sea": 1,
+     "clouds": 3
+    },
+    "cloudy": {
+     "gray": 0.16,
+     "dim": 0.88,
+     "sea": 0.95,
+     "clouds": 8
+    },
+    "overcast": {
+     "gray": 0.62,
+     "dim": 0.66,
+     "sea": 0.82,
+     "clouds": 13
+    },
+    "rain": {
+     "gray": 0.66,
+     "dim": 0.58,
+     "sea": 0.72,
+     "clouds": 13
+    },
+    "storm": {
+     "gray": 0.74,
+     "dim": 0.5,
+     "sea": 0.64,
+     "clouds": 14
+    }
+   },
+   "grayColor": 12172484,
+   "cloudColor": 16777215,
+   "cloudDark": 13225174,
+   "maxClouds": 14,
+   "cloudLayer": {
+    "span": 0.85,
+    "near": 0.2,
+    "far": 0.6,
+    "height": [
+     0.05,
+     0.1
+    ],
+    "size": 0.036,
+    "drift": 0.004,
+    "hideBelow": 22
+   },
+   "drops": {
+    "count": 1400,
+    "stormCount": 2000,
+    "speed": 26,
+    "length": 0.9,
+    "width": 0.022,
+    "boxK": 0.9,
+    "boxMin": 30,
+    "boxMax": 380,
+    "height": 0.36,
+    "color": 14478591,
+    "opacity": 0.55
+   },
+   "flashMs": 120,
+   "flashGap": [
+    7,
+    16
+   ],
+   "flashBoost": 2.2
+  },
+  "WIDTH_SCALE": {
+   "refDist": 90,
+   "max": 1.8,
+   "numRefDist": 60,
+   "numMax": 3.2,
+   "railRefDist": 60,
+   "railMax": 4
+  }
+ },
+ "i18n": {
+  "CATEGORY_EN": {
+   "landmark": "Landmark",
+   "museum": "Museum",
+   "art": "Arts park",
+   "park": "Park",
+   "temple": "Temple",
+   "historic": "Historic site",
+   "beach": "Beach",
+   "viewpoint": "Viewpoint",
+   "market": "Market",
+   "nightmarket": "Night market",
+   "shopping": "Shopping",
+   "nature": "Nature",
+   "breakfast": "Breakfast",
+   "snack": "Snacks",
+   "noodle": "Noodles",
+   "rice": "Rice dishes",
+   "seafood": "Seafood",
+   "hotpot": "Hot pot",
+   "dessert": "Desserts",
+   "ice": "Shaved ice",
+   "cafe": "Cafe",
+   "drink": "Drinks",
+   "bakery": "Bakery",
+   "restaurant": "Restaurant"
+  },
+  "DAY_TEXT": {
+   "label": [
+    "星期",
+    "Day"
+   ],
+   "aria": [
+    "模擬星期：用來預覽週末或公休日的營業狀態",
+    "Simulated weekday: preview opening hours on weekends or closed days"
+   ],
+   "today": [
+    "（今天）",
+    " (today)"
+   ],
+   "sim": [
+    "模擬",
+    "simulated"
+   ]
+  },
+  "EN": false,
+  "FOOD_CATS": [
+   "breakfast",
+   "snack",
+   "noodle",
+   "rice",
+   "seafood",
+   "hotpot",
+   "dessert",
+   "ice",
+   "cafe",
+   "drink",
+   "bakery",
+   "restaurant"
+  ],
+  "LANG": "zh",
+  "SLOT_IDS": [
+   "breakfast",
+   "lunch",
+   "afternoon",
+   "dinner",
+   "night"
+  ],
+  "SPOT_CATS": [
+   "landmark",
+   "museum",
+   "art",
+   "park",
+   "temple",
+   "historic",
+   "beach",
+   "viewpoint",
+   "market",
+   "nightmarket",
+   "shopping",
+   "nature"
+  ],
+  "TRANSIT_TXT": {
+   "live": "即時到站資訊（交通部 TDX）",
+   "schedule": "依時刻表推算，非即時",
+   "mixed": "即時到站資訊（交通部 TDX），部分路線依時刻表",
+   "next": "下一班",
+   "scheduleTag": "（時刻表）",
+   "positions": "列車位置依官方班表推算"
+  },
+  "VISIT_TXT": {
+   "tag": "串門子",
+   "dialog": "串門子小島",
+   "close": "關閉串門子卡片",
+   "notice": "這是另一個網站，不是本站資料",
+   "depart": "出發串門子",
+   "departLabel": "__fn__",
+   "departing": "出發中…",
+   "byBoat": "坐船出發中…",
+   "byPlane": "搭飛機出發中…",
+   "arrived": "__fn__",
+   "enter": "__fn__",
+   "enterLabel": "__fn__",
+   "opensNew": "會在新分頁開啟對方網站。",
+   "islandLabel": "__fn__",
+   "islandTitle": "__fn__",
+   "nav": "串門子小島"
+  },
+  "WEATHER_TXT": {
+   "cwa": "中央氣象署",
+   "obsAt": "__fn__",
+   "station": "__fn__",
+   "note": "中央氣象署即時天氣；也可手動切換為示範天氣。"
+  }
+ },
+ "i18nFns": [
+  "applyStatic",
+  "catName",
+  "districtName",
+  "kindName",
+  "langUrl",
+  "openText",
+  "poiName",
+  "registerIslands",
+  "slotName",
+  "stText",
+  "stampLabel",
+  "summaryOf",
+  "tr",
+  "vText",
+  "weekdayName"
+ ]
+}

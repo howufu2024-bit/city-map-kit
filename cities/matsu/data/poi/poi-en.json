@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "items": {
+    "mz-0002": {
+      "name_en": "Jinsha Settlement",
+      "name_src": "official"
+    },
+    "mz-0003": {
+      "name_en": "Tiebao (Iron Fort)",
+      "name_src": "official"
+    },
+    "mz-0004": {
+      "name_en": "Yuntai Mountain",
+      "name_src": "official"
+    },
+    "mz-0005": {
+      "name_en": "Dahan Stronghold",
+      "name_src": "official"
+    },
+    "mz-0006": {
+      "name_en": "Qinbi Village",
+      "name_src": "official"
+    },
+    "mz-0007": {
+      "name_en": "Bishan Observation Deck",
+      "name_src": "official"
+    },
+    "mz-0009": {
+      "name_en": "Tanghoudao Beach",
+      "name_src": "official"
+    },
+    "mz-0010": {
+      "name_en": "Dongju Island Lighthouse",
+      "name_src": "official"
+    },
+    "mz-0011": {
+      "name_en": "Dapu Stone Inscription",
+      "name_src": "official"
+    },
+    "mz-0015": {
+      "name_en": "Caipu'ao",
+      "name_src": "official"
+    },
+    "mz-0016": {
+      "name_en": "Dongyong Lighthouse",
+      "name_src": "official"
+    },
+    "mz-0017": {
+      "name_en": "Lienyu Yikeng",
+      "name_src": "official"
+    },
+    "mz-0018": {
+      "name_en": "Yixiantian (One Thread of Sky)",
+      "name_src": "official"
+    },
+    "mz-0019": {
+      "name_en": "Northernmost Frontier",
+      "name_src": "official"
+    }
+  }
+}

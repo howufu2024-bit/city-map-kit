@@ -1,0 +1,10 @@
+{
+  "name": "khmap-worker",
+  "private": true,
+  "type": "module",
+  "main": "test/index.mjs",
+  "description": "高雄旅遊美食地圖資料代理（Cloudflare Workers）。Worker 進入點是 src/index.js（見 wrangler.toml）；main 指向測試入口，讓 node --test worker/ 可直接執行全部測試。",
+  "scripts": {
+    "test": "node --test test/"
+  }
+}

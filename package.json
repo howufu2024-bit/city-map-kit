@@ -1,0 +1,11 @@
+{
+  "name": "khmap-city-kit",
+  "private": true,
+  "type": "module",
+  "description": "城市套件根目錄。只放指令捷徑與 type module 設定：沒有任何相依套件，不需要 npm install。",
+  "scripts": {
+    "setup": "node tools/setup/setup.mjs",
+    "doctor": "node tools/setup/doctor.mjs",
+    "test:setup": "node --test tools/setup/test_*.mjs"
+  }
+}

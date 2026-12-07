@@ -1,0 +1,1 @@
+{ "version": 1, "id": "cityA", "url": "https://demo.example.invalid/", "api": "https://api.example.invalid", "name": { "zh": "甲城地圖" }, "city": { "zh": "甲城" }, "modules": ["real-terrain", "travel", "visit"] }
