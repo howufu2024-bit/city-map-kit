@@ -139,7 +139,7 @@ export const UI_PANELS = ".brand,.tools,.view-pad,.panel,.hud .seg,.hud .clock,.
 export const POI = {
   // 類別模型在單位空間設計（底面 ±0.5、高 0 至 1.2），放上島面時縮放到這個佔地寬度
   modelSize: 1.3,
-  modelSizeBy: { tower: 1.4, park: 1.45, market: 1.45, mountain: 1.6, beach: 1.45, oldstreet: 1.4 },
+  modelSizeBy: { tower: 1.4, park: 1.45, market: 1.45, mountain: 1.6, beach: 1.45, oldstreet: 1.4, tunnel: 1.6, fort: 1.3, village: 1.4, monument: 1.45, lighthouse: 1.4, pier: 1.45, airport: 1.3 },
   // 圖釘（poi-scene.json 的 pin）：縮放倍率 size、點選方塊寬度 pick；群組（group）成員展開時圍成一圈，圈半徑至少 groupR、每家至少占 groupArc 弧長
   pin: { size: 0.85, pick: 0.7, groupR: 0.5, groupArc: 0.45 },
   // 精選地標在 ±1.2 的空間設計，依 poi-scene.json 的 footprint 縮放

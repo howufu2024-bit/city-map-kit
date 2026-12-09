@@ -7,6 +7,7 @@ import { CITY } from "./city.js";
 import { renderAccounts } from "./admin-accounts.js";
 import { renderSetupChecklist } from "./admin-setup.js";
 import { isLocalHost } from "./transit-live-core.js";
+import { revealable } from "./pw-reveal.js";
 
 const base = resolveApi(location.search, location.hostname, AUTH.api);
 const local = isLocalHost(location.hostname);
@@ -58,8 +59,9 @@ function safeLink(url, label) {
   return el("a", { href: u.href, target: "_blank", rel: "noopener noreferrer", text: label || u.href });
 }
 
-async function api(method, path, body) {
-  const init = { method, credentials: "include" };
+// opts.publicGet：公開端點（例如 /api/visit/status）不帶 cookie、不用快取；這類端點的 CORS 不允許 credentials，帶 cookie 會被瀏覽器擋下
+async function api(method, path, body, opts = {}) {
+  const init = opts.publicGet ? { method, credentials: "omit", cache: "no-store" } : { method, credentials: "include" };
   if (method !== "GET") {
     init.headers = { "Content-Type": "application/json" };
     init.body = JSON.stringify(body ?? {});
@@ -135,7 +137,7 @@ function passwordForm() {
     }
   } },
   el("label", { class: "f" }, el("span", { text: "帳號名稱" }), u),
-  el("label", { class: "f" }, el("span", { text: "密碼" }), p),
+  el("label", { class: "f" }, el("span", { text: "密碼" }), revealable(p)),
   el("div", { class: "actions" }, el("button", { class: "primary", type: "submit", text: "登入" })), msg);
 }
 
@@ -169,11 +171,11 @@ function renderSetup() {
         fail(e.message);
       }
     } },
-    el("label", { class: "f" }, el("span", { text: "設定碼（架站時產生、存在 Worker 的 SETUP_CODE）" }), code),
+    el("label", { class: "f" }, el("span", { text: "設定碼（架站時產生、存在 Worker 的 SETUP_CODE）" }), revealable(code)),
     el("label", { class: "f" }, el("span", { text: "帳號名稱" }), u),
     el("label", { class: "f" }, el("span", { text: "顯示名稱" }), dn),
-    el("label", { class: "f" }, el("span", { text: "密碼" }), p1),
-    el("label", { class: "f" }, el("span", { text: "再輸入一次密碼" }), p2),
+    el("label", { class: "f" }, el("span", { text: "密碼" }), revealable(p1)),
+    el("label", { class: "f" }, el("span", { text: "再輸入一次密碼" }), revealable(p2)),
     el("div", { class: "actions" }, el("button", { class: "primary", type: "submit", text: "建立並登入" })), msg));
 }
 
@@ -578,7 +580,7 @@ function renderVisit() {
 async function loadVisit() {
   if (state.tab !== "visit") return;
   try {
-    const st = await api("GET", "/api/visit/status");
+    const st = await api("GET", "/api/visit/status", undefined, { publicGet: true });
     visit.enabled = st.enabled === true;
     visit.joined = Array.isArray(st.joined) ? st.joined : [];
   } catch (e) {

@@ -53,6 +53,8 @@ export const CATEGORY_EN = {
   breakfast: "Breakfast", snack: "Snacks", noodle: "Noodles", rice: "Rice dishes", seafood: "Seafood", hotpot: "Hot pot",
   dessert: "Desserts", ice: "Shaved ice", cafe: "Cafe", drink: "Drinks", bakery: "Bakery", restaurant: "Restaurant",
 };
+// 城市包另有的類別名 [中文, 英文]（港口與機場的 transport）。CATEGORY_ZH（config.js，後台的下拉選單會逐鍵列出）與 CATEGORY_EN 的鍵與值都不動，catName 在它們都沒有時才查這張表
+const CATEGORY_MORE = { transport: ["交通", "Transport"] };
 export const FOOD_CATS = ["breakfast", "snack", "noodle", "rice", "seafood", "hotpot", "dessert", "ice", "cafe", "drink", "bakery", "restaurant"];
 export const SPOT_CATS = ["landmark", "museum", "art", "park", "temple", "historic", "beach", "viewpoint", "market", "nightmarket", "shopping", "nature"];
 
@@ -67,7 +69,7 @@ export const SLOT_IDS = Object.keys(SLOT);
 
 // 區名英文一律讀 CITY.names_en.districts（城市包設定；基準城市採市政府英文網站的官方拼法，題庫與景點英文資料都用同一套）
 
-export const catName = (c) => (EN ? CATEGORY_EN[c] : CATEGORY_ZH[c]) ?? c;
+export const catName = (c) => (EN ? CATEGORY_EN[c] : CATEGORY_ZH[c]) ?? CATEGORY_MORE[c]?.[EN ? 1 : 0] ?? c;
 export const slotName = (s) => (SLOT[s] ? SLOT[s][EN ? 1 : 0] : s);
 export const kindName = (k) => (k === "food" ? tr("美食", "Food") : tr("景點", "Sights"));
 // 核心島的英文名取自 scene.json islands[].en（data/geo/groups.json），載入場景時登記

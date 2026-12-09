@@ -21,11 +21,13 @@ function pointInRing(p, ring) {
   return inside;
 }
 
-test("MODELS 與 poi-models.js 的 12 種模型相等", () => {
+test("MODELS 與 poi-models.js 的 12 種模型相等（另有 7 種歷史與交通類專用模型只給第三型城市的 subcategory 用）", () => {
   const src = readFileSync(new URL("../../web/js/poi-models.js", import.meta.url), "utf8");
   const found = [...src.matchAll(/^M\.(\w+) = /gm)].map((m) => m[1]);
+  const CITY_ONLY = ["tunnel", "fort", "village", "monument", "lighthouse", "pier", "airport"]; // 馬祖內容擴充步驟 7b
   assert.equal(MODELS.length, 12);
-  assert.deepEqual([...found].sort(), [...MODELS].sort());
+  assert.deepEqual([...found].filter((m) => !CITY_ONLY.includes(m)).sort(), [...MODELS].sort());
+  assert.deepEqual([...found].filter((m) => CITY_ONLY.includes(m)).sort(), [...CITY_ONLY].sort());
 });
 
 test("固定資料通過內容驗證", () => {

@@ -36,6 +36,12 @@ const i18nSrc = readFileSync(join(ROOT, "web/js/i18n.js"), "utf8");
 const CATEGORY_EN = Object.fromEntries([...i18nSrc.match(/export const CATEGORY_EN = \{([\s\S]*?)\};/)[1].matchAll(/(\w+): "([^"]+)"/g)].map((m) => [m[1], m[2]]));
 const cfgSrc = readFileSync(join(ROOT, "web/js/config.js"), "utf8");
 const CATEGORY_ZH = Object.fromEntries([...cfgSrc.match(/export const CATEGORY_ZH = \{([\s\S]*?)\};/)[1].matchAll(/(\w+): "([^"]+)"/g)].map((m) => [m[1], m[2]]));
+// i18n.js 的 CATEGORY_MORE：城市包另有的類別（transport）的 [中文, 英文] 名
+const catMore = i18nSrc.match(/const CATEGORY_MORE = \{([\s\S]*?)\};/);
+if (catMore) for (const m of catMore[1].matchAll(/(\w+): \["([^"]+)", "([^"]+)"\]/g)) {
+  CATEGORY_ZH[m[1]] ??= m[2];
+  CATEGORY_EN[m[1]] ??= m[3];
+}
 
 // ---------- 工具 ----------
 export const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");

@@ -19,7 +19,7 @@ from shapely.ops import nearest_points, unary_union
 import blocks as BL
 
 MODEL_SIZE = 1.3
-MODEL_SIZE_BY = {'tower': 1.4, 'park': 1.45, 'market': 1.45, 'mountain': 1.6, 'beach': 1.45, 'oldstreet': 1.4}  # 與 corridors.py、build_decor.py 一致
+MODEL_SIZE_BY = {'tower': 1.4, 'park': 1.45, 'market': 1.45, 'mountain': 1.6, 'beach': 1.45, 'oldstreet': 1.4, 'tunnel': 1.6, 'fort': 1.3, 'village': 1.4, 'monument': 1.45, 'lighthouse': 1.4, 'pier': 1.45, 'airport': 1.3}  # 與 corridors.py、build_decor.py 一致
 TIERS = [1.0, 0.7, 0.5]       # 模型縮放級距（完整、小、更小），之後是圖釘
 PIN_TIER = len(TIERS)
 PIN_SCALE = 0.2               # 圖釘寫進 poi-scene.json 的 scale（下游以 scale 估佔地半徑）

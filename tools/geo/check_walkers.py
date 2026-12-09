@@ -42,7 +42,7 @@ CROSS_PILLAR = 0.3
 BRIDGE_WIDTH = {0: 0.5, 1: 0.62}
 MAX_ISLAND_COMPS = 1         # 每座浮島路網的連通塊數上限
 WATCH_ISLANDS = ('港灣老城島', '市中心島', '旗津島')  # 固定印出連通塊明細的島
-MODEL_SIZE_BY = {'tower': 1.4, 'park': 1.45, 'market': 1.45, 'mountain': 1.6, 'beach': 1.45, 'oldstreet': 1.4}
+MODEL_SIZE_BY = {'tower': 1.4, 'park': 1.45, 'market': 1.45, 'mountain': 1.6, 'beach': 1.45, 'oldstreet': 1.4, 'tunnel': 1.6, 'fort': 1.3, 'village': 1.4, 'monument': 1.45, 'lighthouse': 1.4, 'pier': 1.45, 'airport': 1.3}
 
 
 def rect(cx, cz, w, d, ry):

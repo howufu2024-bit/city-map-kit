@@ -60,7 +60,10 @@ for (const lang of ["zh", "en"]) {
     const b = dump(ROOT, lang);
     assert.equal(a.nNames, 38);
     assert.deepStrictEqual(Object.keys(b.cfg), Object.keys(a.cfg));
-    for (const k of Object.keys(a.cfg)) assert.deepStrictEqual(b.cfg[k], a.cfg[k], `config.js 的 ${k}`);
+    // 有意的變更（馬祖步驟 10）：POI.modelSizeBy 補登步驟 7 新增的 7 種模型（沿用各自原替代模型的值），高雄不使用這些模型
+    const poiNew = { tunnel: 1.6, fort: 1.3, village: 1.4, monument: 1.45, lighthouse: 1.4, pier: 1.45, airport: 1.3 };
+    const want = { ...a.cfg, POI: { ...a.cfg.POI, modelSizeBy: { ...a.cfg.POI.modelSizeBy, ...poiNew } } };
+    for (const k of Object.keys(a.cfg)) assert.deepStrictEqual(b.cfg[k], want[k], `config.js 的 ${k}`);
     for (const k of Object.keys(a.i18n)) assert.deepStrictEqual(b.i18n[k], a.i18n[k], `i18n.js 的 ${k}`);
     assert.deepStrictEqual(b.stamp, a.stamp);
     assert.deepStrictEqual(b.dn, a.dn);
@@ -140,7 +143,9 @@ const probes = [...names, ...names.map((n) => n + "區"), ...names.map((n) => n 
 out.wsN = names.length;
 out.ws = probes.map((n) => ws.stationEn(n));
 out.acKeys = Object.keys(ac).filter((k) => k !== "districtOfAddress").sort();
-out.vd = { MARGIN: vd.MARGIN, ROUTES: norm(vd.ROUTES), BOATS: norm(vd.BOATS), keys: Object.keys(vd).sort() };
+// 步驟 7（馬祖內容擴充）新增的匯出：多機場、資料航線與船隻、裝飾清空；原有匯出的值與改前相同由 tools/geo/test_vessel_data.mjs 逐項比對
+const VD_ADDED = new Set(["airportConfigs", "airportLayouts", "buildBoats", "clearKeepout", "DESIGN_RUNWAY_LEN"]);
+out.vd = { MARGIN: vd.MARGIN, ROUTES: norm(vd.ROUTES), BOATS: norm(vd.BOATS), keys: Object.keys(vd).filter((k) => !VD_ADDED.has(k)).sort() };
 process.stdout.write(JSON.stringify(out));
 `;
 const script2 = join(tmp, "dump2.mjs");

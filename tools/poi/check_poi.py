@@ -23,7 +23,7 @@ from shapely.ops import unary_union
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 sys.path.insert(0, os.path.dirname(__file__))
-from place_poi import islands_from_scene, apply_xform, to_world, LANDMARK_FOOTPRINT as LANDMARK_FP, SHORE_LMS, SHORE_HUG  # noqa: E402
+from place_poi import islands_from_scene, apply_xform, to_world, pick_piece, ARCHIPELAGO, LANDMARK_FOOTPRINT as LANDMARK_FP, SHORE_LMS, SHORE_HUG  # noqa: E402
 import blocks as BL  # noqa: E402
 import layout as LY  # noqa: E402
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'geo'))
@@ -37,6 +37,15 @@ ORDER_TOL = 0.002   # 沿路順序比較的容許誤差
 def load(*p):
     with open(os.path.join(C.DATA, *p), encoding='utf-8') as f:
         return json.load(f)
+
+
+def resolve_district(s, lat, lng, scene, isl):
+    """seed 的 district 直接是島名（區）時原樣使用（非群島模式城市）；群島模式下 district 是鄉名，與 place_poi 相同，
+    依真實座標落在鄉內哪一塊決定區（pick_piece），回傳 district 改為塊名的 seed 副本（之後所有檢查以塊名當區名，與放置一致）"""
+    if s['district'] in isl or not ARCHIPELAGO:
+        return s
+    piece = pick_piece(s['district'], lat, lng, scene, isl)
+    return dict(s, district=piece) if piece else s
 
 
 def main():
@@ -60,6 +69,8 @@ def main():
         s = seed[p['id']]
         o = overrides.get(p['id'])
         lat, lng = (o['lat'], o['lng']) if o else (s['lat'], s['lng'])
+        s = resolve_district(s, lat, lng, scene, isl)
+        seed[p['id']] = s
         raw[p['id']] = apply_xform(isl[s['district']]['xform'], *to_world(lat, lng))
     for p in pois:
         p['_raw'] = raw[p['id']]
@@ -209,11 +220,16 @@ def main():
     xf_ids = {}
     for p in pois:
         xf_ids.setdefault(isl[seed[p['id']]['district']]['isl'], set()).add(json.dumps(isl[seed[p['id']]['district']]['xform'], sort_keys=True))
-    xf_mixed = [k for k, v in xf_ids.items() if len(v) > 1]
+    # 群島模式：同鄉的各塊是各自縮放平移的獨立浮島（xform 不同），真實座標換算後不在同一座標系，跨塊向量無法比方向；
+    # 只比 xform 完全相同的配對，xform 不同的配對略過（place_poi 的 C4x 總檢查在群島模式同樣只有 xform 相同者有意義），不算違規。
+    xf_mixed = [] if ARCHIPELAGO else [k for k, v in xf_ids.items() if len(v) > 1]
+    xf_of = {p['id']: json.dumps(isl[seed[p['id']]['district']]['xform'], sort_keys=True) for p in pois}
     n4x, n4xm, bad4x = 0, 0, []
     for i, a in enumerate(pois):
         for b in pois[i + 1:]:
             if a['isl'] != b['isl'] or a['district'] == b['district']:
+                continue
+            if ARCHIPELAGO and xf_of[a['id']] != xf_of[b['id']]:
                 continue
             rx, rz = b['_raw'][0] - a['_raw'][0], b['_raw'][1] - a['_raw'][1]
             rd = math.hypot(rx, rz)

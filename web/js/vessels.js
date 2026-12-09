@@ -8,7 +8,7 @@ import { VESSELS, TERRAIN, SEA, DECOR } from "./config.js";
 import { CITY } from "./city.js";
 import { applyFloat, MAX_ISLANDS } from "./engine/float.js";
 import { tr, EN } from "./i18n.js";
-import { airportLayout, buildPlanePath, buildRoutes, makeLand, BOATS } from "./vessel-data.js";
+import { airportConfigs, airportLayouts, buildPlanePath, buildRoutes, buildBoats, makeLand } from "./vessel-data.js";
 
 const PI = Math.PI;
 // 不浮動的物件（海上的船、空中的飛機）指到最後一個島編號：islandY 陣列裡沒用到的格子永遠是 0
@@ -187,36 +187,39 @@ const KINDS = {
 
 // ── 跑道、滑行道、停機坪、航廈與塔台（隨小港所在的浮島一起浮動） ──
 function airportGeometry(L) {
-  const A = VESSELS.airport;
   const top = TERRAIN.top;
   const [cx, cz] = [L.cx, L.cz];
+  // k：跑道長度與設計尺寸（28）的比值，滑行道、停機坪與航廈等建物依它等比縮放（基準城市 k 為 1，數值不變）
+  const k = L.k;
   const slab = (u0, u1, v0, v1, h, y, color) => part(BOX, box(cx + (u0 + u1) / 2, top + y + h / 2, cz + (v0 + v1) / 2, u1 - u0, h, v1 - v0), color);
-  const hw = A.runwayWidth / 2;
+  const hw = L.width / 2;
   const p = [];
   // 跑道、滑行道、停機坪與兩端的迴轉圈
   p.push(slab(-L.half, L.half, -hw, hw, 0.06, 0.0, C.asphalt));
-  p.push(slab(-13.6, 9.2, L.lane - 0.3, L.lane + 0.3, 0.05, 0.0, C.asphalt));
-  p.push(slab(-12, -4, L.lane - 0.7, L.lane + 1.5, 0.045, 0.0, C.apron));
-  for (const u of [-13.6, 9.2]) p.push(part(CYL, { x: cx + u, y: top + 0.0225, z: cz + L.lane / 2, sx: 2.3, sy: 0.045, sz: 2.3 }, C.asphalt));
+  p.push(slab(-13.6 * k, 9.2 * k, L.lane - 0.3, L.lane + 0.3, 0.05, 0.0, C.asphalt));
+  p.push(slab(-12 * k, -4 * k, L.lane - 0.7, L.lane + 1.5, 0.045, 0.0, C.apron));
+  for (const u of [-13.6, 9.2]) p.push(part(CYL, { x: cx + u * k, y: top + 0.0225, z: cz + L.lane / 2, sx: 2.3 * k, sy: 0.045, sz: 2.3 * k }, C.asphalt));
   // 標線：中線虛線、兩端的白色門檻條、邊線
   for (let u = -L.half + 2.2; u < L.half - 1.6; u += 2) p.push(slab(u, u + 1, -0.05, 0.05, 0.012, 0.06, C.mark));
   for (const s of [-1, 1]) {
-    for (let k = -3; k <= 3; k += 1) p.push(slab(s * (L.half - 0.9) - 0.4, s * (L.half - 0.9) + 0.4, k * 0.2 - 0.04, k * 0.2 + 0.04, 0.012, 0.06, C.mark));
+    for (let k2 = -3; k2 <= 3; k2 += 1) p.push(slab(s * (L.half - 0.9) - 0.4, s * (L.half - 0.9) + 0.4, k2 * 0.2 - 0.04, k2 * 0.2 + 0.04, 0.012, 0.06, C.mark));
     p.push(slab(-L.half, L.half, s * (hw - 0.07) - 0.025, s * (hw - 0.07) + 0.025, 0.012, 0.06, C.mark));
   }
   // 跑道邊燈：夜間發光
   for (let u = -L.half + 1; u < L.half; u += 2) for (const s of [-1, 1]) p.push(part(BALL, ball(cx + u, top + 0.09, cz + s * (hw + 0.1), 0.11), 0xfff0b0, 1));
   // 航廈（兩層、粉紅屋頂、整排窗）與塔台
-  const tz = cz + L.lane + 1.9;
-  const tx = cx - 8;
-  p.push(part(BOX, box(tx, top + 0.3, tz, 5, 0.6, 1.1), C.cream));
-  p.push(part(BOX, box(tx, top + 0.64, tz, 5.3, 0.08, 1.3), C.pink));
-  p.push(part(BOX, box(tx, top + 0.33, tz - 0.56, 4.4, 0.2, 0.03), C.glass, 1));
-  p.push(part(BOX, box(tx + 3.2, top + 0.45, tz, 1.4, 0.9, 0.9), C.cream));
-  p.push(part(BOX, box(tx + 3.2, top + 0.94, tz, 1.6, 0.07, 1.1), C.coral));
-  p.push(part(CYL, { x: tx + 5.2, y: top + 0.0, z: tz, sx: 0.34, sy: 1.5, sz: 0.34 }, C.cream));
-  p.push(part(CYL, { x: tx + 5.2, y: top + 1.5, z: tz, sx: 0.62, sy: 0.3, sz: 0.62 }, C.glass, 1));
-  p.push(part(CYL, { x: tx + 5.2, y: top + 1.8, z: tz, sx: 0.74, sy: 0.07, sz: 0.74 }, C.pink));
+  const tz = cz + L.lane + 1.9 * k;
+  const tx = cx - 8 * k;
+  p.push(part(BOX, box(tx, top + 0.3 * k, tz, 5 * k, 0.6 * k, 1.1 * k), C.cream));
+  p.push(part(BOX, box(tx, top + 0.64 * k, tz, 5.3 * k, 0.08 * k, 1.3 * k), C.pink));
+  p.push(part(BOX, box(tx, top + 0.33 * k, tz - 0.56 * k, 4.4 * k, 0.2 * k, 0.03 * k), C.glass, 1));
+  p.push(part(BOX, box(tx + 3.2 * k, top + 0.45 * k, tz, 1.4 * k, 0.9 * k, 0.9 * k), C.cream));
+  p.push(part(BOX, box(tx + 3.2 * k, top + 0.94 * k, tz, 1.6 * k, 0.07 * k, 1.1 * k), C.coral));
+  p.push(part(CYL, { x: tx + 5.2 * k, y: top + 0.0, z: tz, sx: 0.34 * k, sy: 1.5 * k, sz: 0.34 * k }, C.cream));
+  p.push(part(CYL, { x: tx + 5.2 * k, y: top + 1.5 * k, z: tz, sx: 0.62 * k, sy: 0.3 * k, sz: 0.62 * k }, C.glass, 1));
+  p.push(part(CYL, { x: tx + 5.2 * k, y: top + 1.8 * k, z: tz, sx: 0.74 * k, sy: 0.07 * k, sz: 0.74 * k }, C.pink));
+  // 跑道不是東西向時，整組繞跑道中心旋轉（方位 90 度的 yawOff 為 0，不做任何變換）
+  if (L.yawOff !== 0) for (const g of p) g.translate(-cx, 0, -cz).rotateY(L.yawOff).translate(cx, 0, cz);
   return finish(p, L.isl);
 }
 
@@ -291,46 +294,62 @@ const PLANE_PHASE = {
   landing: ["降落滾行", "Landing roll"],
 };
 
-export function buildVessels({ scene, data, float }) {
+// decor：城市裝飾資料（decor.json）；有 vessel_routes、vessel_boats 時航線與船隻讀資料，沒有時用 vessel-data.js 的內建清單
+export function buildVessels({ scene, data, float, decor = null }) {
   const group = new THREE.Group();
   group.name = "vessels";
   scene.add(group);
   const uniforms = { uNight: { value: 0 }, uTime: { value: 0 }, uGlowK: { value: VESSELS.night.glow }, uFar: { value: new THREE.Vector2(VESSELS.boat.far.ref, VESSELS.boat.far.max) } };
   const mat = vesselMaterial(uniforms);
-  const layout = airportLayout(data);
+  const cfgs = airportConfigs();
+  const layouts = airportLayouts(data, cfgs);
+  const layout = layouts[0];
   const land = makeLand(data);
-  const routes = buildRoutes();
+  const routes = buildRoutes(decor?.vessel_routes);
+  // 舊格式（單座機場、設定 vessels.airport）沿用原本的提示文字；新格式（airports 陣列）用不含地名的文字
+  const legacyAirport = !(Array.isArray(CITY.vessels?.airports) && CITY.vessels.airports.length);
+  const phaseText = legacyAirport ? PLANE_PHASE : { ...PLANE_PHASE, cruise: ["繞行機場上空", "Circling above the airport"] };
 
-  // 機場（靜態）
-  const airport = new THREE.Mesh(airportGeometry(layout), mat);
-  airport.name = "airport";
-  airport.receiveShadow = true;
-  airport.frustumCulled = false;
-  group.add(airport);
+  // 機場（靜態，每座一個）
+  const airportMeshes = layouts.map((L, a) => {
+    const m = new THREE.Mesh(airportGeometry(L), mat);
+    m.name = a === 0 ? "airport" : `airport-${a}`;
+    m.receiveShadow = true;
+    m.frustumCulled = false;
+    group.add(m);
+    return m;
+  });
 
-  // 飛機
-  const path = buildPlanePath();
+  // 飛機：每座機場各有一條路徑與自己的架數；全部飛機共用一個 InstancedMesh（編號依機場順序連續）
   const P = VESSELS.plane;
-  const stagger = pickStagger(path, P.planes, P.stagger);
-  const planeMesh = new THREE.InstancedMesh(planeGeometry(), mat, P.planes);
+  const paths = layouts.map((L, a) => buildPlanePath(18, cfgs[a]));
+  const path = paths[0];
+  const totalPlanes = layouts.reduce((n, L) => n + L.planes, 0);
+  const planeMesh = new THREE.InstancedMesh(planeGeometry(), mat, totalPlanes);
   planeMesh.name = "planes";
   planeMesh.frustumCulled = false;
-  planeMesh.setColorAt(0, new THREE.Color(1, 1, 1));
-  for (let i = 1; i < P.planes; i++) planeMesh.setColorAt(i, new THREE.Color(1, 1, 1));
+  for (let i = 0; i < totalPlanes; i++) planeMesh.setColorAt(i, new THREE.Color(1, 1, 1));
   group.add(planeMesh);
-  // 飛機在島面上的影子（飛到海上時縮到 0）
-  const shadowMat = new THREE.MeshBasicMaterial({ color: 0x3a2e40, transparent: true, opacity: 0.26, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
-  const shadowMesh = new THREE.InstancedMesh(new THREE.CircleGeometry(0.5, 16).rotateX(-PI / 2), applyFloat(shadowMat), P.planes);
-  shadowMesh.geometry.setAttribute("aFloat", new THREE.BufferAttribute(new Float32Array(shadowMesh.geometry.getAttribute("position").count * 3).fill(layout.isl), 3));
-  shadowMesh.frustumCulled = false;
-  shadowMesh.name = "plane-shadows";
-  group.add(shadowMesh);
-  const onLand = path.rows.map((r) => land.isLand(layout.rel(r.x, r.z)));
+  // 飛機在島面上的影子（飛到海上時縮到 0）；每座機場一個，因為浮島高度依機場所在的島而定
+  const shadowMat = () => new THREE.MeshBasicMaterial({ color: 0x3a2e40, transparent: true, opacity: 0.26, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  const shadowMeshes = layouts.map((L, a) => {
+    const m = new THREE.InstancedMesh(new THREE.CircleGeometry(0.5, 16).rotateX(-PI / 2), applyFloat(shadowMat()), L.planes);
+    m.geometry.setAttribute("aFloat", new THREE.BufferAttribute(new Float32Array(m.geometry.getAttribute("position").count * 3).fill(L.isl), 3));
+    m.frustumCulled = false;
+    m.name = a === 0 ? "plane-shadows" : `plane-shadows-${a}`;
+    group.add(m);
+    return m;
+  });
+  const onLands = layouts.map((L, a) => paths[a].rows.map((r) => land.isLand(L.rel(r.x, r.z))));
 
-  const planes = Array.from({ length: P.planes }, (_, i) => ({ i, offset: i * stagger * path.cycle, pos: new THREE.Vector3(), phase: "parked", row: 0, alt: 0 }));
+  const planes = [];
+  layouts.forEach((L, a) => {
+    const stagger = pickStagger(paths[a], L.planes, P.stagger);
+    for (let li = 0; li < L.planes; li++) planes.push({ i: planes.length, ap: a, li, offset: li * stagger * paths[a].cycle, pos: new THREE.Vector3(), phase: "parked", row: 0, alt: 0 });
+  });
 
   // 船
-  const boatList = BOATS.filter((b) => routes[b.route]);
+  const boatList = buildBoats(decor?.vessel_boats).filter((b) => routes[b.route]);
   const kinds = Object.keys(KINDS);
   const boatMeshes = {};
   const boatsByKind = {};
@@ -353,7 +372,7 @@ export function buildVessels({ scene, data, float }) {
     return { ...b, r, idx, slot: list.indexOf(b), mesh: boatMeshes[b.kind], scale: VESSELS.boat.scale[b.kind] ?? 1, pos: new THREE.Vector3(), yaw: 0, shuttleT: r.loop ? 0 : (2 * r.len) / b.speed + 2 * VESSELS.boat.dwell };
   });
 
-  const maxHalo = P.planes * PLANE_LIGHTS.length + boats.length;
+  const maxHalo = totalPlanes * PLANE_LIGHTS.length + boats.length;
   const halo = haloPoints(maxHalo, uniforms);
   group.add(halo);
 
@@ -365,6 +384,10 @@ export function buildVessels({ scene, data, float }) {
   const groundY = (isl) => TERRAIN.top + VESSELS.plane.groundLift + float.Y[isl];
 
   function placePlane(pl, time) {
+    const path = paths[pl.ap];
+    const layout = layouts[pl.ap];
+    const shadowMesh = shadowMeshes[pl.ap];
+    const onLand = onLands[pl.ap];
     let tau = (time + pl.offset) % path.cycle;
     let row;
     let phase;
@@ -395,7 +418,8 @@ export function buildVessels({ scene, data, float }) {
     }
     const [wx, wz] = layout.rel(row.x, row.z);
     const y = groundY(layout.isl) + row.y;
-    eul.set(-row.pitch, row.yaw, row.bank, "YXZ");
+    const yaw = row.yaw + layout.yawOff;
+    eul.set(-row.pitch, yaw, row.bank, "YXZ");
     quat.setFromEuler(eul);
     planeMesh.setMatrixAt(pl.i, m4.compose(pos.set(wx, y, wz), quat, scl.setScalar(P.scale)));
     pl.pos.set(wx, y, wz);
@@ -403,7 +427,7 @@ export function buildVessels({ scene, data, float }) {
     pl.alt = row.y;
     // 影子貼在島面（只在陸地上方顯示），高度越高越小越淡的效果以縮放表示
     const s = onLand[pl.row] ? P.scale * 1.7 * Math.max(0.45, 1 - row.y * 0.06) : 0;
-    shadowMesh.setMatrixAt(pl.i, m4.compose(pos.set(wx, groundY(layout.isl) - VESSELS.plane.groundLift + 0.02, wz), quat.setFromAxisAngle(UP, row.yaw), scl.set(s * 0.9, 1, s * 1.5)));
+    shadowMesh.setMatrixAt(pl.li, m4.compose(pos.set(wx, groundY(layout.isl) - VESSELS.plane.groundLift + 0.02, wz), quat.setFromAxisAngle(UP, yaw), scl.set(s * 0.9, 1, s * 1.5)));
   }
 
   // 船在航線上的位置與船頭方向
@@ -499,7 +523,7 @@ export function buildVessels({ scene, data, float }) {
     for (const pl of planes) placePlane(pl, time);
     for (const b of boats) placeBoat(b, time);
     planeMesh.instanceMatrix.needsUpdate = true;
-    shadowMesh.instanceMatrix.needsUpdate = true;
+    for (const m of shadowMeshes) m.instanceMatrix.needsUpdate = true;
     for (const m of Object.values(boatMeshes)) m.instanceMatrix.needsUpdate = true;
     if (halo.visible) placeHalo();
   }
@@ -522,12 +546,12 @@ export function buildVessels({ scene, data, float }) {
     }
     return best;
   };
-  const airportName = tr(...(CITY.vessels?.names?.airport ?? ["", ""]));
+  const airportNames = layouts.map((L) => tr(...(L.name ?? CITY.vessels?.names?.airport ?? ["", ""])));
   function planeContent(pl) {
-    const ph = PLANE_PHASE[pl.phase];
+    const ph = phaseText[pl.phase];
     return {
       title: tr(`粉彩航空 PA0${pl.i + 1}`, `Pastel Air PA0${pl.i + 1}`),
-      lines: [{ label: tr("狀態", "Status"), value: EN ? ph[1] : ph[0] }, { label: tr("機場", "Airport"), value: airportName }],
+      lines: [{ label: tr("狀態", "Status"), value: EN ? ph[1] : ph[0] }, { label: tr("機場", "Airport"), value: airportNames[pl.ap] }],
       note: tr("黏土風示意動畫，不是實際班機", "A clay-toy animation, not a real flight"),
     };
   }
@@ -548,11 +572,13 @@ export function buildVessels({ scene, data, float }) {
   const api = {
     group,
     layout,
+    layouts,
     path,
+    paths,
     routes,
     planes,
     boats,
-    meshes: [airport, planeMesh, shadowMesh, ...Object.values(boatMeshes), halo],
+    meshes: [...airportMeshes, planeMesh, ...shadowMeshes, ...Object.values(boatMeshes), halo],
     counts: { planes: planes.length, boats: boats.length, kinds: Object.keys(boatMeshes).length },
     tick,
     pick,

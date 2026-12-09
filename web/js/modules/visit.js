@@ -4,6 +4,8 @@
 import * as THREE from "three";
 import { registerModule } from "../engine/registry.js";
 import { CHUANMENZI } from "../config.js";
+import { CITY } from "../city.js";
+import { toWorld } from "../vessel-data.js";
 import { SITE } from "../site.js";
 
 registerModule({
@@ -35,11 +37,13 @@ function loadVisitIslands(ctx, svc) {
       const sites = core.parseStatus(st);
       if (!sites.length) return;
       const rings = [...scene0.islands.flatMap((d) => d.polys.map((p) => p[0])), ...satellites.map((s) => s.rings[0])];
+      // 群島版型：core.center 是各浮島外接框的中心（常在海上），方向卻是相對本站名片座標算的，所以改用本站名片座標所在浮島上的位置；其他版型維持 core.center
+      const center = (CITY.layout?.mode === "archipelago" ? core.archipelagoCenter(scene0.islands, CHUANMENZI.center, toWorld) : null) ?? scene0.core.center;
       const v = mod.createVisitIslands({
         scene,
         labels,
         sites,
-        center: scene0.core.center,
+        center,
         rings,
         avoid: svc.vesselRoutePoints(),
         groundY: GROUND_Y,

@@ -99,7 +99,8 @@ export function parseForecast(json, district, now) {
 }
 
 // 各行政區中心座標（WGS84，約略值，只用來挑最近的測站；假設：公里級誤差不影響選站）
-export const DISTRICT_CENTERS = {
+// 城市設定 weather.district_centers（{ 行政區: [緯度, 經度] }）優先；未設定時用下列後備表
+const FALLBACK_DISTRICT_CENTERS = {
   三民區: [22.647, 120.32], 仁武區: [22.7, 120.35], 內門區: [22.945, 120.463], 六龜區: [22.997, 120.634], 前金區: [22.627, 120.294],
   前鎮區: [22.595, 120.32], 大寮區: [22.605, 120.395], 大樹區: [22.693, 120.43], 大社區: [22.73, 120.348], 小港區: [22.565, 120.355],
   岡山區: [22.796, 120.296], 左營區: [22.676, 120.295], 彌陀區: [22.783, 120.245], 新興區: [22.631, 120.306], 旗山區: [22.888, 120.484],
@@ -109,6 +110,7 @@ export const DISTRICT_CENTERS = {
   茄萣區: [22.906, 120.182], 路竹區: [22.856, 120.263], 那瑪夏區: [23.25, 120.7], 阿蓮區: [22.884, 120.327], 鳥松區: [22.66, 120.363],
   鳳山區: [22.627, 120.358], 鹽埕區: [22.625, 120.283], 鼓山區: [22.65, 120.275],
 };
+export const DISTRICT_CENTERS = CITY.weather?.district_centers ?? FALLBACK_DISTRICT_CENTERS;
 
 // 離島測站：東沙島、南沙島（太平島）行政上屬旗津區，但距本島數百公里，不能代表本島天氣
 export const ISLAND_STATIONS = new Set(["東沙島", "南沙島", "太平島"]);
@@ -140,10 +142,11 @@ export function distKm(a, b) {
 
 // 觀測 JSON → 該區測站 { station, temp, weather, time, nearby, distanceKm }，沒有回傳 null
 // 規則：排除離島測站；優先選該區內的本島測站（多個時取離區中心最近者）；該區沒有就選離區中心最近的本島測站（nearby: true）
-export function parseObservation(json, district) {
+// centers 預設用本站的區中心表，測試可傳入其他表
+export function parseObservation(json, district, centers = DISTRICT_CENTERS) {
   const rec = json?.records ?? json?.Records ?? json;
   const stations = pick(rec, "Station", "station") || [];
-  const center = DISTRICT_CENTERS[district] ?? null;
+  const center = centers[district] ?? null;
   const own = [];
   const others = [];
   for (const s of stations) {

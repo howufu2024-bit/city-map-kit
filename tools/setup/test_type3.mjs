@@ -256,6 +256,39 @@ test("第三段：指令順序為 2.4 節第 3 點，寫出 expect.json（island
   }
 });
 
+test("第三段：features.vessels 開啟時 build_vessel_routes 緊接 build_decor 之後；關閉時不執行", async () => {
+  const root = tmpRoot();
+  try {
+    await prepared(root);
+    const cfgPath = join(root, "cities", "demo-county", "city.config.json");
+    const cfg = readJson(cfgPath);
+    cfg.features.vessels = true;
+    cfg.vessels = { airport: { lat: 1, lng: 1, district: "甲", runwayLen: 10, runwayWidth: 1, taxiOffset: 1, keepoutPad: 1 } }; // validateCity：vessels 開啟時需有 vessels.airport 或 vessels.airports[]，逐座檢查必要欄位
+    writeJson(cfgPath, cfg);
+    const runner = fakeRunner(root);
+    const r = await run(["--type", "city", "--city", "cities/demo-county", "--resume", "--python", "PYX"], { root, runner });
+    assert.equal(r.code, 0, r.err);
+    const want = [...TWO];
+    want.splice(want.indexOf("build_decor.py") + 1, 0, "build_vessel_routes.py");
+    assert.deepEqual(runner.calls.map((c) => c.text), want);
+    assert.equal(runner.calls.find((c) => c.text === "build_vessel_routes.py").env.CITY_DIR, "cities/demo-county");
+    // 第 k 條失敗時其後不執行（build_vessel_routes 失敗不得繼續到 build_walknet）
+    const k = want.indexOf("build_vessel_routes.py");
+    const rr = fakeRunner(root, { failAt: k });
+    const x = await run(["--type", "city", "--city", "cities/demo-county", "--resume", "--python", "PYX"], { root, runner: rr });
+    assert.equal(x.code, 1);
+    assert.equal(rr.calls.length, k + 1);
+    // 關閉：不執行
+    cfg.features.vessels = false;
+    writeJson(cfgPath, cfg);
+    const off = fakeRunner(root);
+    assert.equal((await run(["--type", "city", "--city", "cities/demo-county", "--resume", "--python", "PYX"], { root, runner: off })).code, 0);
+    assert.deepEqual(off.calls.map((c) => c.text), TWO);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test("第三段：--draft 傳給 check_research；第 k 條失敗時其後不執行且 exit 1", async () => {
   const root = tmpRoot();
   try {

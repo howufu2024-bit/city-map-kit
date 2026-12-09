@@ -4,7 +4,8 @@
   "url": "https://matsu.08009527.xyz/",
   "api": "https://matsu-api.08009527.xyz",
   "endpoints": {
-    "visitStatus": "/api/visit/status"
+    "visitStatus": "/api/visit/status",
+    "weather": "/api/weather"
   },
   "visit": {
     "directory": "https://directory.08009527.xyz"

@@ -3,7 +3,7 @@
 用法：CITY_DIR=cities/matsu python -X utf8 tools/poi/seed_from_research.py [研究檔.json]
 未給研究檔時取 <data>/poi/research/ 下唯一的 *.json。
 id 前綴：city.config.json 的 poi_id_prefix；未設時用 mz（計畫 2.10 節規定馬祖為 mz-0001 起）。
-island 只留在研究檔，不寫進 seed.json。不寫時間戳記，同輸入重跑逐位元組相同。
+island、subcategory 只留在研究檔，不寫進 seed.json；model 依 subcategory（優先）或 category 查 categories.py 寫入；featured 為 true 的筆寫 landmark_key（research.landmark_keys 的對應，沒有則取 slug）。不寫時間戳記，同輸入重跑逐位元組相同。
 """
 import glob
 import json
@@ -13,6 +13,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'geo'))
 import city as C  # noqa: E402
+sys.path.insert(0, HERE)
+from categories import model_for  # noqa: E402
 
 TIME_FORMAT = ('HH:MM 24 小時制；week[0] 為週一；跨午夜以單段加 24 小時表示'
                '（18:00-02:00 記為 18:00,26:00，歸屬開始那一天）；24:00 為當天午夜')
@@ -25,15 +27,19 @@ def write_json(path, obj):
         f.write('\n')
 
 
-def build(records, prefix, xy, tz):
+def build(records, prefix, xy, tz, landmark_keys=None):
     seed, en = [], {}
     for i, r in enumerate(records, 1):
         pid = '%s-%04d' % (prefix, i)
         out = {'id': pid}
         for k, v in r.items():
-            if k in ('island', 'name_en', 'name_en_source'):
+            if k in ('island', 'name_en', 'name_en_source', 'subcategory'):
                 continue
             out[k] = v
+        out['model'] = model_for(r['category'], r.get('subcategory'))
+        if r.get('featured'):
+            # 同 merge_poi.py 的規則：research.landmark_keys 有對應用對應，否則取 slug
+            out['landmark_key'] = (landmark_keys or {}).get(r['slug']) or r['slug']
         x, z = xy(r['lat'], r['lng'])
         out['x'] = round(x, 1)
         out['z'] = round(z, 1)
@@ -60,7 +66,8 @@ def main(argv):
     with open(src, encoding='utf-8') as f:
         records = json.load(f)
     prefix = C.CFG.get('poi_id_prefix', DEFAULT_PREFIX)
-    seed, en, hours = build(records, prefix, C.xy, C.CFG.get('timezone', 'Asia/Taipei'))
+    lm = (C.CFG.get('research') or {}).get('landmark_keys') or {}
+    seed, en, hours = build(records, prefix, C.xy, C.CFG.get('timezone', 'Asia/Taipei'), lm if isinstance(lm, dict) else {})
     os.makedirs(C.POI, exist_ok=True)
     write_json(os.path.join(C.POI, 'seed.json'), seed)
     write_json(os.path.join(C.POI, 'poi-en.json'), en)

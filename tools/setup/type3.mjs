@@ -1,7 +1,7 @@
 // 第三型（旅遊地圖換城市）本機流程（第 6 階段計畫 2.4 節）。
 //   生成：由答案產生 cities/<id>/（city.config.json、site.config.json、data/legal/），目錄已有設定時 exit 1，--force 才覆寫設定檔（不碰 data/）。
 //   第一段（--pipeline-only）：抓縣界 → 算 osm.bbox、bounds → 抓其餘 OSM → 算 origin、admin.districts → build_geo → propose_groups → build_scene → osm_candidates。
-//   第三段（--resume；手冊 type3-city.md 的三段：第一段 = 本檔 --pipeline-only，第二段 = 人工景點研究檔，第三段 = 本檔 --resume）：check_research（--draft 帶 --draft）→ seed_from_research → build_scene（重建，更新景點數）→ place_poi → build_decor → build_walknet → build_items --city → build_city → 寫 expect.json。
+//   第三段（--resume；手冊 type3-city.md 的三段：第一段 = 本檔 --pipeline-only，第二段 = 人工景點研究檔，第三段 = 本檔 --resume）：check_research（--draft 帶 --draft）→ seed_from_research → build_scene（重建，更新景點數）→ place_poi → build_decor → build_vessel_routes（features.vessels 開啟時）→ build_walknet → build_items --city → build_city → 寫 expect.json。
 //   缺研究檔時第三段不執行，exit 0，印出並（--status-out 時）寫入 research=false 與指引。
 // 所有子行程（Python、Node）經注入的 runner 啟動；本檔不直接啟動任何行程，也不執行任何雲端指令。
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
@@ -326,6 +326,8 @@ export function runStageTwo({ root, runner, values, flags, cityRel, write, err }
     { step: py("build_scene（依種子更新景點數）", "tools/geo/build_scene.py") },
     { step: py("place_poi", "tools/poi/place_poi.py") },
     { step: py("build_decor", "tools/geo/build_decor.py") },
+    // 船隻航線（vessel_routes、vessel_boats 寫進 decor.json）：vessels 關閉時略過，沿用內建航線的城市 decor.json 不得出現這兩鍵
+    ...(cfg.features?.vessels ? [{ step: py("build_vessel_routes", "tools/geo/build_vessel_routes.py") }] : []),
     { step: py("build_walknet", "tools/geo/build_walknet.py") },
     { hook: () => ensureRoadEn(cityDir) },
     { step: nodeStep("build_items", "tools/platform/build_items.mjs", "--city", cityRel) },

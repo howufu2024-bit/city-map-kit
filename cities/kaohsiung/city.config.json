@@ -352,6 +352,7 @@
     "roads-core 的 num_road 屬性標示十條數字路，這些路不受道路等級限制，但僅收「X路」「X一路至九路」形式的名稱，排除巷弄。"
   ],
   "placement": {
+    "decor_channel_island": "旗津區",
     "rail_exempt": [
       "formosa-boulevard-station",
       "kaohsiung-station"

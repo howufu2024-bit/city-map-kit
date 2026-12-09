@@ -136,15 +136,64 @@ export function distToRings(rings, x, z) {
   return best;
 }
 
+function inRing([x, z], ring) {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [ax, az] = ring[i];
+    const [bx, bz] = ring[j];
+    if (az > z !== bz > z && x < ((bx - ax) * (z - az)) / (bz - az) + ax) inside = !inside;
+  }
+  return inside;
+}
+
+// 群島版型（archipelago）的本站位置：群島的 core.center 是各浮島外接框的中心（常落在海上），不是本站的地理位置。
+// geo 是本站名片的經緯度；toWorld(lat, lng, xform) 把經緯度換成世界座標。各浮島用自己的 xform 換算一次，
+// 取落在自己那座島頂面內的那個點；都不在島內（名片座標在海邊）時取離自己那座島外框最近的點。沒有島時回 null
+export function archipelagoCenter(islands, geo, toWorld) {
+  let best = null;
+  for (const isl of islands) {
+    const p = toWorld(geo.lat, geo.lng, isl.xform);
+    if (isl.polys.some((poly) => inRing(p, poly[0]) && !poly.slice(1).some((h) => inRing(p, h)))) return p;
+    const d = distToRings(isl.polys.map((poly) => poly[0]), p[0], p[1]);
+    if (!best || d < best.d) best = { p, d };
+  }
+  return best ? best.p : null;
+}
+
+// 點集合的凸包（逆時針，單調鏈）；少於 3 個點時原樣回傳
+export function convexHull(points) {
+  const pts = points.map((p) => [p[0], p[1]]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  if (pts.length < 3) return pts;
+  const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const lower = [];
+  for (const p of pts) {
+    while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], p) <= 0) lower.pop();
+    lower.push(p);
+  }
+  const upper = [];
+  for (let i = pts.length - 1; i >= 0; i--) {
+    const p = pts[i];
+    while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], p) <= 0) upper.pop();
+    upper.push(p);
+  }
+  return lower.slice(0, -1).concat(upper.slice(0, -1));
+}
+
 // 小島配置。sites 依序放（先放的位置不受後放的影響，新增一站時既有小島不會搬家）：
 //   有經緯度：方向 = directionOf；沒有：放在目前已用方向最大的空檔中央。
-//   沿該方向從本站陸地的盡頭（rayExit，左右 spread 弧度內取最遠）外 gap 處起，每圈往外加 spacing，直到：離任何島外框至少 clear、離已放的小島至少 spacing、離每個航線取樣點至少 avoid。
+//   沿該方向從本站陸地的盡頭（rayExit，左右 spread 弧度內取最遠；整個扇形都沒碰到陸地時改取全部島外框凸包的外緣）外 gap 處起，每圈往外加 spacing，直到：離任何島外框至少 clear、離已放的小島至少 spacing、離每個航線取樣點至少 avoid。
 //   同方向的第二座以後自然排到更外圈（ring 1、2…）；同圈相鄰但方向只差一點的也因為 spacing 而往外排。
 // rings：各島外框 [x, z] 點列；avoid：船隻航線取樣點 [x, z]；center：群島中心 [x, z]。
 // 回傳每座島 { x, z, angle, ring, exit }：exit 為該方向上陸地的盡頭距離（出發動畫從 center + u × exit 起跑）
 export function layoutIslands(sites, { rings, center, avoid = [], island = CHUANMENZI.island, geo = CHUANMENZI.center }) {
   const used = [];
   const placed = [];
+  // 中心在群島外、射線沒碰到任何島外框（rayExit 回 0）時，改用全部島外框頂點的凸包，沿同一方向求凸包外緣的距離（第一次用到才計算）
+  let hull = null;
+  const hullExit = (ux, uz) => {
+    hull ??= [convexHull(rings.flat())];
+    return rayExit(hull, center, ux, uz);
+  };
   const free = (x, z) =>
     placed.every((p) => Math.hypot(p.x - x, p.z - z) >= island.spacing) &&
     avoid.every(([ax, az]) => Math.hypot(ax - x, az - z) >= island.avoid) &&
@@ -158,6 +207,7 @@ export function layoutIslands(sites, { rings, center, avoid = [], island = CHUAN
     // 外圈起點取「左右各 spread 弧度內各方向陸地盡頭的最遠者」：避免小島塞進兩座島之間的凹口（凹口在海灣裡，不算外圍）
     let reach = exit;
     for (let d = -3; d <= 3; d++) reach = Math.max(reach, rayExit(rings, center, Math.cos(angle + (d * island.spread) / 3), Math.sin(angle + (d * island.spread) / 3)));
+    if (reach === 0) for (let d = -3; d <= 3; d++) reach = Math.max(reach, hullExit(Math.cos(angle + (d * island.spread) / 3), Math.sin(angle + (d * island.spread) / 3)));
     const base = reach + island.gap;
     let ring = 0;
     let x = center[0] + ux * base;

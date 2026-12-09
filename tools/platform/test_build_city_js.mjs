@@ -82,6 +82,25 @@ test("features 其他區段缺少時丟錯（weather、theme_roads、vessels、a
   assert.throws(() => validateCity(arch), /city\.config：layout\.anchor/);
 });
 
+test("vessels：airport 與 airports[] 擇一即可，缺欄位或型別錯誤時丟錯", () => {
+  const one = { lat: 26.16, lng: 119.95, district: "南竿", runwayLen: 15.8, runwayWidth: 0.9, taxiOffset: 1, keepoutPad: 1, heading_deg: 30, planes: 1 };
+  const withAirports = (arr) => { const c = JSON.parse(JSON.stringify(cfg)); c.vessels = { names: {}, airports: arr }; return c; };
+  validateCity(withAirports([one, { ...one, district: "北竿" }]));
+  const noOld = JSON.parse(JSON.stringify(cfg)); noOld.vessels = { airport: one }; validateCity(noOld);
+  assert.throws(() => validateCity(withAirports([])), /vessels\.airports/);
+  assert.throws(() => validateCity(withAirports("x")), /vessels\.airports/);
+  const none = JSON.parse(JSON.stringify(cfg)); none.vessels = { names: {} };
+  assert.throws(() => validateCity(none), /vessels\.airport/);
+  const miss = { ...one }; delete miss.runwayLen;
+  assert.throws(() => validateCity(withAirports([one, miss])), /airports\[1\]\.runwayLen/);
+  assert.throws(() => validateCity(withAirports([{ ...one, lat: "26" }])), /airports\[0\]\.lat/);
+  assert.throws(() => validateCity(withAirports([{ ...one, heading_deg: "30" }])), /heading_deg/);
+  assert.throws(() => validateCity(withAirports([{ ...one, planes: -1 }])), /planes/);
+  assert.throws(() => validateCity(withAirports([{ ...one, district: "" }])), /district/);
+  const badOld = JSON.parse(JSON.stringify(cfg)); badOld.vessels = { airport: { lat: 1 } };
+  assert.throws(() => validateCity(badOld), /vessels\.airport\.district/);
+});
+
 test("features 全部關閉時不需要選配區段", () => {
   const lite = JSON.parse(JSON.stringify(cfg));
   for (const k of Object.keys(lite.features)) lite.features[k] = false;

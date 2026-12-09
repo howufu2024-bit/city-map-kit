@@ -10,7 +10,8 @@
   "districtsEn": {"南竿": "Nangan", "北竿": "Beigan", "高登": "Gaodeng", "大坵": "Daqiu", "亮島": "Liangdao", "東莒": "Dongju", "西莒": "Xiju", "東引": "Dongyin"},
   "poiEnCount": 14,
   "overviewIsles": 4,
-  "itemsMin": 20,
+  "vesselsEnabled": true,
+  "itemsMin": 101,
   "errors": 0,
   "badResponses": 0
 }

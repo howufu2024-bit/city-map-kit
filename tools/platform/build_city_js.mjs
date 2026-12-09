@@ -63,7 +63,18 @@ export function validateCity(cfg) {
   if (ft.vessels) {
     const v = cfg.vessels;
     if (!v || typeof v !== "object") fail("vessels", "features.vessels 為 true 時必填");
-    if (!v.airport || typeof v.airport !== "object") fail("vessels.airport", "必填");
+    const hasMany = Array.isArray(v.airports) && v.airports.length > 0;
+    if (v.airports !== undefined && !hasMany) fail("vessels.airports", "設定時必須是非空陣列");
+    if (!hasMany && (!v.airport || typeof v.airport !== "object")) fail("vessels.airport", "必填（或改設 vessels.airports 非空陣列）");
+    const chkAirport = (a, at) => {
+      if (!a || typeof a !== "object") fail(at, "必須是物件");
+      if (!isStr(a.district)) fail(`${at}.district`, "必須是非空字串");
+      for (const k of ["lat", "lng", "runwayLen", "runwayWidth", "taxiOffset", "keepoutPad"]) if (!isNum(a[k])) fail(`${at}.${k}`, "必須是數字");
+      if (a.heading_deg !== undefined && !isNum(a.heading_deg)) fail(`${at}.heading_deg`, "必須是數字");
+      if (a.planes !== undefined && !(Number.isInteger(a.planes) && a.planes >= 0)) fail(`${at}.planes`, "必須是非負整數");
+    };
+    if (hasMany) v.airports.forEach((a, i) => chkAirport(a, `vessels.airports[${i}]`));
+    else chkAirport(v.airport, "vessels.airport");
   }
 }
 

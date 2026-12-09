@@ -1,0 +1,11 @@
+{
+  "_note": "串門子名冊的現況（2026-12-08 讀取，兩頁合併；為公開版去識別化，兩個測試站與高雄站網址改為 example.com，其餘欄位原樣保留）。用來驗證小島配置在高雄與馬祖的結果；測試站沒有經緯度。",
+  "protocol": "khmap-visit/1",
+  "total": 4,
+  "sites": [
+    { "protocol": "khmap-visit/1", "site_url": "https://visit-test-a.example.com", "api_url": "https://visit-test-a.example.com", "name": { "zh": "串門子測試站 A", "en": "Visit Test Site A" }, "color": "#4f8cff", "kind": "other" },
+    { "protocol": "khmap-visit/1", "site_url": "https://visit-test-b.example.com", "api_url": "https://visit-test-b.example.com", "name": { "zh": "串門子測試站 B", "en": "Visit Test Site B" }, "color": "#ff8fab", "kind": "other" },
+    { "protocol": "khmap-visit/1", "site_url": "https://matsu.08009527.xyz", "api_url": "https://matsu-api.08009527.xyz", "name": { "zh": "馬祖旅遊美食地圖", "en": "Matsu Food & Travel Map" }, "city": { "zh": "馬祖", "en": "Matsu" }, "lat": 26.1281, "lng": 119.9414, "color": "#4fb3d9", "poi_count": 25, "kind": "travel-map" },
+    { "protocol": "khmap-visit/1", "site_url": "https://kaohsiung.example.com", "api_url": "https://kaohsiung-api.example.com", "name": { "zh": "高雄旅遊美食地圖", "en": "Kaohsiung Food & Travel Map" }, "city": { "zh": "高雄", "en": "Kaohsiung" }, "lat": 22.63, "lng": 120.3, "color": "#ff8fab", "poi_count": 493, "kind": "travel-map" }
+  ]
+}

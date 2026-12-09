@@ -126,6 +126,10 @@ node tools/setup/setup.mjs --foo
 | 請 AI 助理幫忙分島、研究景點 | [CITY-PLAYBOOK.md](CITY-PLAYBOOK.md) |
 | 維護者：基準站保護、截圖門檻 | [MAINTAINER.md](setup/MAINTAINER.md) |
 
+### 管理員帳號遺失或被盜時
+
+只用帳號密碼登入、唯一的管理員無法登入或帳號被盜時，用救援工具在站長本機重開首次設定流程：`node tools/setup/recover-admin.mjs plan --city cities/<代號>` 先預覽，確認後以 `apply --apply`、環境變數 `CLOUD_APPLY=1` 與新的 `SETUP_CODE` 執行。步驟、預防建議（至少兩位管理員、Cloudflare 與 GitHub 開兩步驟驗證）與 LINE、Google 登入的替代做法見 [keys.md](setup/keys.md#admin-recovery)。
+
 ## 四、常見問題
 
 | 現象 | 原因與處理 |

@@ -105,6 +105,36 @@ node tools/setup/cloud.mjs preflight --city cities/<代號>
    同時到 GitHub 刪除 `SETUP_CODE` secret。
 7. 防暴力嘗試：同一個 IP 每小時最多 5 次，且至少 16 字元；這是既有設計，不用另外設定。
 
+<a id="admin-recovery"></a>
+
+### 管理員帳號遺失或被盜時（救援）
+
+只用帳號密碼登入、又只有一位管理員時，密碼遺失或帳號被盜會鎖死後台。救援工具在站長本機重開首次設定流程：
+
+1. 先確認 `dist-city/<代號>/worker/wrangler.toml` 存在；不存在時執行 `node tools/setup/cloud.mjs plan --city cities/<代號> --write-local`。
+2. 預覽指令（只印出，不執行）：
+
+   ```
+   node tools/setup/recover-admin.mjs plan --city cities/<代號>
+   ```
+
+3. 產生新的設定碼（至少 16 字元，產生方式見本節第 1 點），放進環境變數後執行。已用 `npx wrangler@4.153.0 login` 登入時加 `--wrangler-login`，否則另設 `CLOUDFLARE_API_TOKEN`：
+
+   ```
+   CLOUD_APPLY=1 SETUP_CODE=<新設定碼> node tools/setup/recover-admin.mjs apply --apply --city cities/<代號> --wrangler-login
+   ```
+
+   Windows PowerShell 先用 `$env:CLOUD_APPLY = "1"` 與 `$env:SETUP_CODE = "<新設定碼>"` 設定環境變數，再執行 `node tools/setup/recover-admin.mjs apply --apply ...`。
+4. 工具依序執行：列出現有管理員（只顯示顯示名稱與登入方式）；清除這些管理員的登入狀態、把他們降為一般成員、重開首次設定；以標準輸入設定新的 `SETUP_CODE`。新設定碼不出現在指令列、輸出或檔案。
+5. 開啟 `https://<你的站>/admcenter/`，用新設定碼建立新管理員。建立後到後台「帳號管理」停用舊帳號，並刪除設定碼（指令見本節第 6 點）。
+
+兩項預防建議：
+
+- 至少建立兩位管理員，任一位遺失時由另一位在後台重設或停用。
+- Cloudflare 與 GitHub 帳號開啟兩步驟驗證；救援工具靠的是 Cloudflare 帳號權限，這個帳號被盜等於整個站被盜。
+
+有設定 LINE 或 Google 登入時，另有一條路：在 Worker 的環境變數設定 `ADMIN_IDS`，格式為 `<登入方式>:<該登入方式的使用者識別>`，多位以逗號分隔（例如 `line:Uxxxx,google:1234`），名單內的人就是管理員，不必動資料庫。登入方式的申請見 [LINE 登入](#line) 與 [Google 登入](#google) 兩節。
+
 <a id="turnstile"></a>
 
 ## Turnstile 人機驗證（turnstile）

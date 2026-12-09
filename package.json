@@ -6,6 +6,7 @@
   "scripts": {
     "setup": "node tools/setup/setup.mjs",
     "doctor": "node tools/setup/doctor.mjs",
+    "recover-admin": "node tools/setup/recover-admin.mjs",
     "test:setup": "node --test tools/setup/test_*.mjs"
   }
 }

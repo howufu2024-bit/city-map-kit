@@ -2,17 +2,17 @@
  "schema": "content-schema.json",
  "version": 1,
  "meta": {
-  "generated_at": "2026-12-03T08:02:42+0800",
+  "generated_at": "2026-12-09T05:41:49+0800",
   "source": "data/poi/seed.json + data/poi/overrides.json",
   "unit_m": 100,
   "counts": {
-   "seed": 25,
-   "placed": 25,
-   "snapped": 18,
+   "seed": 101,
+   "placed": 101,
+   "snapped": 57,
    "unplaced": 0,
-   "featured": 0,
+   "featured": 6,
    "A": 0,
-   "B": 25,
+   "B": 95,
    "demoted": 0,
    "pin": 0,
    "groups": 0
@@ -25,14 +25,14 @@
    "island_id": "core/南竿",
    "island": "南竿鄉",
    "isl": 0,
-   "count": 7,
+   "count": 32,
    "bubble": [
     -16.5,
     -25.48
    ],
    "countByType": {
-    "food": 2,
-    "spot": 5
+    "food": 13,
+    "spot": 19
    }
   },
   {
@@ -40,14 +40,14 @@
    "island_id": "core/北竿",
    "island": "北竿鄉",
    "isl": 1,
-   "count": 5,
+   "count": 23,
    "bubble": [
     35.54,
     -83.89
    ],
    "countByType": {
-    "food": 1,
-    "spot": 4
+    "food": 7,
+    "spot": 16
    }
   },
   {
@@ -70,14 +70,14 @@
    "island_id": "core/大坵",
    "island": "北竿鄉",
    "isl": 1,
-   "count": 0,
+   "count": 1,
    "bubble": [
     39.19,
     -102.11
    ],
    "countByType": {
     "food": 0,
-    "spot": 0
+    "spot": 1
    }
   },
   {
@@ -100,14 +100,14 @@
    "island_id": "core/東莒",
    "island": "莒光鄉",
    "isl": 2,
-   "count": 5,
+   "count": 12,
    "bubble": [
     2.76,
     10.03
    ],
    "countByType": {
-    "food": 1,
-    "spot": 4
+    "food": 3,
+    "spot": 9
    }
   },
   {
@@ -115,14 +115,14 @@
    "island_id": "core/西莒",
    "island": "莒光鄉",
    "isl": 2,
-   "count": 2,
+   "count": 8,
    "bubble": [
     -8.45,
     0.64
    ],
    "countByType": {
     "food": 0,
-    "spot": 2
+    "spot": 8
    }
   },
   {
@@ -130,14 +130,14 @@
    "island_id": "core/東引",
    "island": "東引鄉",
    "isl": 3,
-   "count": 6,
+   "count": 25,
    "bubble": [
     78.56,
     -60.82
    ],
    "countByType": {
-    "food": 2,
-    "spot": 4
+    "food": 7,
+    "spot": 18
    }
   }
  ],
@@ -147,17 +147,17 @@
    "id": "mz-0001",
    "title": "馬祖境天后宮",
    "type": "spot",
-   "model": null,
+   "model": "temple",
    "place": {
     "region": "南竿",
     "island_id": "core/南竿",
     "isl": 0,
-    "x": -22.209,
-    "z": -33.744,
+    "x": -22.059,
+    "z": -32.715,
     "rx": -23.237,
     "rz": -33.339,
     "snapped": true,
-    "moved_m": 110.5,
+    "moved_m": 133.3,
     "scale": 1,
     "cls": "B",
     "road": null,
@@ -174,18 +174,18 @@
    "id": "mz-0002",
    "title": "津沙聚落",
    "type": "spot",
-   "model": null,
+   "model": "village",
    "place": {
     "region": "南竿",
     "island_id": "core/南竿",
     "isl": 0,
-    "x": -27.609,
-    "z": -20.476,
+    "x": -27.307,
+    "z": -20.974,
     "rx": -28.174,
     "rz": -19.923,
     "snapped": true,
-    "moved_m": 79.1,
-    "scale": 1,
+    "moved_m": 136.2,
+    "scale": 0.7,
     "cls": "B",
     "road": null,
     "chain": null,
@@ -201,7 +201,7 @@
    "id": "mz-0003",
    "title": "鐵堡",
    "type": "spot",
-   "model": null,
+   "model": "fort",
    "place": {
     "region": "南竿",
     "island_id": "core/南竿",
@@ -228,7 +228,7 @@
    "id": "mz-0004",
    "title": "雲台山",
    "type": "spot",
-   "model": null,
+   "model": "mountain",
    "place": {
     "region": "南竿",
     "island_id": "core/南竿",
@@ -255,7 +255,7 @@
    "id": "mz-0005",
    "title": "大漢據點",
    "type": "spot",
-   "model": null,
+   "model": "fort",
    "place": {
     "region": "南竿",
     "island_id": "core/南竿",
@@ -282,34 +282,31 @@
    "id": "mz-0006",
    "title": "芹壁聚落",
    "type": "spot",
-   "model": null,
+   "model": "village",
    "place": {
     "region": "北竿",
     "island_id": "core/北竿",
     "isl": 1,
-    "x": 22.34,
-    "z": -78.543,
+    "x": 22.954,
+    "z": -77.871,
     "rx": 21.67,
     "rz": -79.278,
     "snapped": true,
-    "moved_m": 99.5,
+    "moved_m": 190.5,
     "scale": 1,
-    "cls": "B",
-    "road": null,
-    "chain": null,
-    "side": null
+    "footprint": 3.2
    },
    "content": {
     "category": "historic",
-    "featured": false,
-    "landmark_key": null
+    "featured": true,
+    "landmark_key": "qinbi-village"
    }
   },
   {
    "id": "mz-0007",
    "title": "壁山觀景台",
    "type": "spot",
-   "model": null,
+   "model": "mountain",
    "place": {
     "region": "北竿",
     "island_id": "core/北竿",
@@ -336,7 +333,7 @@
    "id": "mz-0008",
    "title": "戰爭和平紀念公園主題館",
    "type": "spot",
-   "model": null,
+   "model": "museum",
    "place": {
     "region": "北竿",
     "island_id": "core/北竿",
@@ -363,17 +360,17 @@
    "id": "mz-0009",
    "title": "塘后道沙灘",
    "type": "spot",
-   "model": null,
+   "model": "beach",
    "place": {
     "region": "北竿",
     "island_id": "core/北竿",
     "isl": 1,
-    "x": 45.817,
-    "z": -77.933,
+    "x": 46.332,
+    "z": -77.457,
     "rx": 42.758,
     "rz": -77.116,
     "snapped": true,
-    "moved_m": 316.6,
+    "moved_m": 359,
     "scale": 1,
     "cls": "B",
     "road": null,
@@ -390,44 +387,41 @@
    "id": "mz-0010",
    "title": "東莒島燈塔",
    "type": "spot",
-   "model": null,
+   "model": "lighthouse",
    "place": {
     "region": "東莒",
     "island_id": "core/東莒",
     "isl": 2,
-    "x": 11.617,
-    "z": 5.938,
+    "x": 11.986,
+    "z": 6.172,
     "rx": 17.319,
     "rz": 9.676,
     "snapped": true,
-    "moved_m": 681.8,
+    "moved_m": 638.1,
     "scale": 1,
-    "cls": "B",
-    "road": null,
-    "chain": null,
-    "side": null
+    "footprint": 2.6
    },
    "content": {
     "category": "landmark",
-    "featured": false,
-    "landmark_key": null
+    "featured": true,
+    "landmark_key": "dongju-lighthouse"
    }
   },
   {
    "id": "mz-0011",
    "title": "大埔石刻",
    "type": "spot",
-   "model": null,
+   "model": "monument",
    "place": {
     "region": "東莒",
     "island_id": "core/東莒",
     "isl": 2,
-    "x": -6.836,
-    "z": 21.562,
+    "x": -6.874,
+    "z": 21.489,
     "rx": -6.108,
     "rz": 29.125,
     "snapped": true,
-    "moved_m": 759.8,
+    "moved_m": 767.4,
     "scale": 1,
     "cls": "B",
     "road": null,
@@ -444,18 +438,18 @@
    "id": "mz-0012",
    "title": "福正聚落",
    "type": "spot",
-   "model": null,
+   "model": "village",
    "place": {
     "region": "東莒",
     "island_id": "core/東莒",
     "isl": 2,
-    "x": 8.52,
-    "z": 8.141,
+    "x": 9.074,
+    "z": 7.865,
     "rx": 8.893,
     "rz": 7.262,
     "snapped": true,
-    "moved_m": 95.4,
-    "scale": 0.7,
+    "moved_m": 63,
+    "scale": 0.5,
     "cls": "B",
     "road": null,
     "chain": null,
@@ -471,17 +465,17 @@
    "id": "mz-0013",
    "title": "東洋山步道",
    "type": "spot",
-   "model": null,
+   "model": "mountain",
    "place": {
     "region": "東莒",
     "island_id": "core/東莒",
     "isl": 2,
-    "x": 7.078,
-    "z": 11.566,
+    "x": 6.99,
+    "z": 11.444,
     "rx": 7.894,
     "rz": 12.709,
     "snapped": true,
-    "moved_m": 140.4,
+    "moved_m": 155.4,
     "scale": 1,
     "cls": "B",
     "road": null,
@@ -498,17 +492,17 @@
    "id": "mz-0014",
    "title": "坤坵沙灘",
    "type": "spot",
-   "model": null,
+   "model": "beach",
    "place": {
     "region": "西莒",
     "island_id": "core/西莒",
     "isl": 2,
-    "x": -16.202,
-    "z": -3.654,
+    "x": -16.025,
+    "z": -3.805,
     "rx": -17.763,
     "rz": -3.145,
     "snapped": true,
-    "moved_m": 164.2,
+    "moved_m": 186,
     "scale": 1,
     "cls": "B",
     "road": null,
@@ -525,17 +519,17 @@
    "id": "mz-0015",
    "title": "菜埔澳",
    "type": "spot",
-   "model": null,
+   "model": "park",
    "place": {
     "region": "西莒",
     "island_id": "core/西莒",
     "isl": 2,
-    "x": 3.269,
-    "z": -3.766,
-    "rx": 3.097,
-    "rz": -6.326,
+    "x": 0.739,
+    "z": -4.413,
+    "rx": 1.79,
+    "rz": -6.636,
     "snapped": true,
-    "moved_m": 256.6,
+    "moved_m": 245.9,
     "scale": 1,
     "cls": "B",
     "road": null,
@@ -552,45 +546,42 @@
    "id": "mz-0016",
    "title": "東湧燈塔",
    "type": "spot",
-   "model": null,
+   "model": "lighthouse",
    "place": {
     "region": "東引",
     "island_id": "core/東引",
     "isl": 3,
-    "x": 95.471,
-    "z": -62.26,
+    "x": 95.727,
+    "z": -61.958,
     "rx": 96.627,
     "rz": -61.158,
     "snapped": true,
-    "moved_m": 159.7,
+    "moved_m": 120.4,
     "scale": 1,
-    "cls": "B",
-    "road": null,
-    "chain": null,
-    "side": null
+    "footprint": 2.6
    },
    "content": {
     "category": "landmark",
-    "featured": false,
-    "landmark_key": null
+    "featured": true,
+    "landmark_key": "dongyong-lighthouse"
    }
   },
   {
    "id": "mz-0017",
    "title": "烈女義坑",
    "type": "spot",
-   "model": null,
+   "model": "mountain",
    "place": {
     "region": "東引",
     "island_id": "core/東引",
     "isl": 3,
-    "x": 93.439,
-    "z": -64.338,
+    "x": 92.439,
+    "z": -65.242,
     "rx": 93.439,
     "rz": -64.338,
     "snapped": false,
-    "moved_m": 0,
-    "scale": 1,
+    "moved_m": 134.7,
+    "scale": 0.7,
     "cls": "B",
     "road": null,
     "chain": null,
@@ -606,17 +597,17 @@
    "id": "mz-0018",
    "title": "一線天",
    "type": "spot",
-   "model": null,
+   "model": "park",
    "place": {
     "region": "東引",
     "island_id": "core/東引",
     "isl": 3,
-    "x": 91.42,
-    "z": -64.101,
+    "x": 91.297,
+    "z": -64.458,
     "rx": 91.28,
     "rz": -61.67,
     "snapped": true,
-    "moved_m": 243.6,
+    "moved_m": 278.9,
     "scale": 1,
     "cls": "B",
     "road": "鄉樂華村燈塔路",
@@ -633,17 +624,17 @@
    "id": "mz-0019",
    "title": "國之北疆",
    "type": "spot",
-   "model": null,
+   "model": "monument",
    "place": {
     "region": "東引",
     "island_id": "core/東引",
     "isl": 3,
-    "x": 64.093,
-    "z": -77.619,
+    "x": 64.974,
+    "z": -77.41,
     "rx": 62.244,
     "rz": -80.669,
     "snapped": true,
-    "moved_m": 356.7,
+    "moved_m": 425.2,
     "scale": 1,
     "cls": "B",
     "road": null,
@@ -660,18 +651,18 @@
    "id": "mz-0020",
    "title": "津沙小館",
    "type": "food",
-   "model": null,
+   "model": "shop",
    "place": {
     "region": "南竿",
     "island_id": "core/南竿",
     "isl": 0,
-    "x": -26.832,
-    "z": -19.311,
+    "x": -27.932,
+    "z": -20.137,
     "rx": -28.497,
     "rz": -19.446,
     "snapped": true,
-    "moved_m": 167,
-    "scale": 1,
+    "moved_m": 89.2,
+    "scale": 0.7,
     "cls": "B",
     "road": null,
     "chain": null,
@@ -687,17 +678,17 @@
    "id": "mz-0021",
    "title": "超群繼光餅",
    "type": "food",
-   "model": null,
+   "model": "shop",
    "place": {
     "region": "南竿",
     "island_id": "core/南竿",
     "isl": 0,
-    "x": -22.303,
-    "z": -35.648,
+    "x": -21.24,
+    "z": -35.01,
     "rx": -22.303,
     "rz": -35.648,
     "snapped": false,
-    "moved_m": 0,
+    "moved_m": 124,
     "scale": 1,
     "cls": "B",
     "road": null,
@@ -714,17 +705,17 @@
    "id": "mz-0022",
    "title": "鏡沃小吃",
    "type": "food",
-   "model": null,
+   "model": "stall",
    "place": {
     "region": "北竿",
     "island_id": "core/北竿",
     "isl": 1,
-    "x": 19.732,
-    "z": -77.804,
+    "x": 19.207,
+    "z": -77.844,
     "rx": 19.89,
     "rz": -78.635,
     "snapped": true,
-    "moved_m": 84.6,
+    "moved_m": 104.5,
     "scale": 1,
     "cls": "B",
     "road": null,
@@ -741,17 +732,17 @@
    "id": "mz-0023",
    "title": "楓樹林小吃",
    "type": "food",
-   "model": null,
+   "model": "stall",
    "place": {
     "region": "東莒",
     "island_id": "core/東莒",
     "isl": 2,
-    "x": -0.215,
-    "z": 13.906,
+    "x": -0.356,
+    "z": 14.841,
     "rx": -0.215,
     "rz": 13.906,
     "snapped": false,
-    "moved_m": 0,
+    "moved_m": 94.6,
     "scale": 1,
     "cls": "B",
     "road": "莒光鄉大坪村大浦魚路",
@@ -768,17 +759,17 @@
    "id": "mz-0024",
    "title": "朝露麵，邂麵囉",
    "type": "food",
-   "model": null,
+   "model": "stall",
    "place": {
     "region": "東引",
     "island_id": "core/東引",
     "isl": 3,
-    "x": 74.448,
-    "z": -63.707,
+    "x": 75.601,
+    "z": -64.477,
     "rx": 74.689,
     "rz": -63.439,
     "snapped": false,
-    "moved_m": 36.1,
+    "moved_m": 138.2,
     "scale": 1,
     "cls": "B",
     "road": null,
@@ -795,17 +786,17 @@
    "id": "mz-0025",
    "title": "泰利食堂",
    "type": "food",
-   "model": null,
+   "model": "shop",
    "place": {
     "region": "東引",
     "island_id": "core/東引",
     "isl": 3,
-    "x": 75.383,
-    "z": -62.665,
+    "x": 76.139,
+    "z": -62.72,
     "rx": 75.142,
     "rz": -62.933,
     "snapped": false,
-    "moved_m": 36.1,
+    "moved_m": 101.9,
     "scale": 1,
     "cls": "B",
     "road": null,
@@ -814,6 +805,2049 @@
    },
    "content": {
     "category": "restaurant",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0026",
+   "title": "南竿北海坑道",
+   "type": "spot",
+   "model": "tunnel",
+   "place": {
+    "region": "南竿",
+    "island_id": "core/南竿",
+    "isl": 0,
+    "x": -13.782,
+    "z": -17.112,
+    "rx": -12.44,
+    "rz": -15.917,
+    "snapped": true,
+    "moved_m": 179.7,
+    "scale": 1,
+    "footprint": 2.6
+   },
+   "content": {
+    "category": "historic",
+    "featured": true,
+    "landmark_key": "beihai-tunnel-nangan"
+   }
+  },
+  {
+   "id": "mz-0027",
+   "title": "八八坑道",
+   "type": "spot",
+   "model": "tunnel",
+   "place": {
+    "region": "南竿",
+    "island_id": "core/南竿",
+    "isl": 0,
+    "x": 11.841,
+    "z": -35.61,
+    "rx": 11.841,
+    "rz": -35.61,
+    "snapped": false,
+    "moved_m": 0,
+    "scale": 1,
+    "footprint": 2.2
+   },
+   "content": {
+    "category": "historic",
+    "featured": true,
+    "landmark_key": "tunnel-88"
+   }
+  },
+  {
+   "id": "mz-0028",
+   "title": "媽祖巨神像",
+   "type": "spot",
+   "model": "tower",
+   "place": {
+    "region": "南竿",
+    "island_id": "core/南竿",
+    "isl": 0,
+    "x": -22.83,
+    "z": -36.148,
+    "rx": -24.511,
+    "rz": -36.235,
+    "snapped": false,
+    "moved_m": 168.4,
+    "scale": 1,
+    "footprint": 2.4
+   },
+   "content": {
+    "category": "landmark",
+    "featured": true,
+    "landmark_key": "mazu-giant-statue"
+   }
+  },
+  {
+   "id": "mz-0029",
+   "title": "牛角聚落",
+   "type": "spot",
+   "model": "village",
+   "place": {
+    "region": "南竿",
+    "island_id": "core/南竿",
+    "isl": 0,
+    "x": 9.735,
+    "z": -39.208,
+    "rx": 10.975,
+    "rz": -39.004,
+    "snapped": false,
+    "moved_m": 125.6,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "historic",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0030",
+   "title": "津沙海灘",
+   "type": "spot",
+   "model": "beach",
+   "place": {
+    "region": "南竿",
+    "island_id": "core/南竿",
+    "isl": 0,
+    "x": -26.98,
+    "z": -19.665,
+    "rx": -28.637,
+    "rz": -19.024,
+    "snapped": true,
+    "moved_m": 177.6,
+    "scale": 0.7,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "beach",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0031",
+   "title": "藍眼淚生態館",
+   "type": "spot",
+   "model": "museum",
+   "place": {
+    "region": "南竿",
+    "island_id": "core/南竿",
+    "isl": 0,
+    "x": -21.933,
+    "z": -45.369,
+    "rx": -22.206,
+    "rz": -43.933,
+    "snapped": true,
+    "moved_m": 146.2,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "museum",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0032",
+   "title": "秋桂觀景平台",
+   "type": "spot",
+   "model": "mountain",
+   "place": {
+    "region": "南竿",
+    "island_id": "core/南竿",
+    "isl": 0,
+    "x": -16.985,
+    "z": -44.221,
+    "rx": -16.012,
+    "rz": -43.818,
+    "snapped": true,
+    "moved_m": 105.4,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "viewpoint",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0033",
+   "title": "55 據點",
+   "type": "spot",
+   "model": "fort",
+   "place": {
+    "region": "南竿",
+    "island_id": "core/南竿",
+    "isl": 0,
+    "x": -26.588,
+    "z": -17.447,
+    "rx": -28.286,
+    "rz": -16.343,
+    "snapped": true,
+    "moved_m": 202.6,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "historic",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0034",
+   "title": "勝利山莊",
+   "type": "spot",
+   "model": "oldstreet",
+   "place": {
+    "region": "南竿",
+    "island_id": "core/南竿",
+    "isl": 0,
+    "x": -7.08,
+    "z": -27.817,
+    "rx": -6.69,
+    "rz": -27.871,
+    "snapped": false,
+    "moved_m": 39.3,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "historic",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0035",
+   "title": "馬祖民俗文物館",
+   "type": "spot",
+   "model": "museum",
+   "place": {
+    "region": "南竿",
+    "island_id": "core/南竿",
+    "isl": 0,
+    "x": -5.796,
+    "z": -24.516,
+    "rx": -5.819,
+    "rz": -24.525,
+    "snapped": false,
+    "moved_m": 2.5,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "museum",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0036",
+   "title": "經國先生紀念堂",
+   "type": "spot",
+   "model": "museum",
+   "place": {
+    "region": "南竿",
+    "island_id": "core/南竿",
+    "isl": 0,
+    "x": -7.099,
+    "z": -25.03,
+    "rx": -7.076,
+    "rz": -25.021,
+    "snapped": false,
+    "moved_m": 2.5,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "museum",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0037",
+   "title": "馬祖戰地文化博物館",
+   "type": "spot",
+   "model": "museum",
+   "place": {
+    "region": "南竿",
+    "island_id": "core/南竿",
+    "isl": 0,
+    "x": -7.321,
+    "z": -32.476,
+    "rx": -6.815,
+    "rz": -34.22,
+    "snapped": true,
+    "moved_m": 181.6,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "museum",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0038",
+   "title": "依嬤的店",
+   "type": "food",
+   "model": "shop",
+   "place": {
+    "region": "南竿",
+    "island_id": "core/南竿",
+    "isl": 0,
+    "x": 12.416,
+    "z": -38.244,
+    "rx": 11.516,
+    "rz": -39.189,
+    "snapped": true,
+    "moved_m": 130.5,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "restaurant",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0039",
+   "title": "夫人咖啡館",
+   "type": "food",
+   "model": "cafe",
+   "place": {
+    "region": "南竿",
+    "island_id": "core/南竿",
+    "isl": 0,
+    "x": -16.719,
+    "z": -46.531,
+    "rx": -15.562,
+    "rz": -47.013,
+    "snapped": true,
+    "moved_m": 125.3,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "cafe",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0040",
+   "title": "西尾半島物產館",
+   "type": "food",
+   "model": "cafe",
+   "place": {
+    "region": "南竿",
+    "island_id": "core/南竿",
+    "isl": 0,
+    "x": -20.973,
+    "z": -44.351,
+    "rx": -22.01,
+    "rz": -43.588,
+    "snapped": true,
+    "moved_m": 128.7,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "cafe",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0041",
+   "title": "星巴克南竿門市",
+   "type": "food",
+   "model": "cafe",
+   "place": {
+    "region": "南竿",
+    "island_id": "core/南竿",
+    "isl": 0,
+    "x": 2.225,
+    "z": -31.609,
+    "rx": 1.701,
+    "rz": -32.904,
+    "snapped": true,
+    "moved_m": 139.7,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "cafe",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0042",
+   "title": "香林小館",
+   "type": "food",
+   "model": "shop",
+   "place": {
+    "region": "南竿",
+    "island_id": "core/南竿",
+    "isl": 0,
+    "x": -22.399,
+    "z": -34.226,
+    "rx": -22.498,
+    "rz": -35.066,
+    "snapped": false,
+    "moved_m": 84.6,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "restaurant",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0043",
+   "title": "阿妹的店",
+   "type": "food",
+   "model": "shop",
+   "place": {
+    "region": "南竿",
+    "island_id": "core/南竿",
+    "isl": 0,
+    "x": 9.727,
+    "z": -30.302,
+    "rx": 10.001,
+    "rz": -30.324,
+    "snapped": false,
+    "moved_m": 27.5,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "breakfast",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0044",
+   "title": "萬家香二店",
+   "type": "food",
+   "model": "stall",
+   "place": {
+    "region": "南竿",
+    "island_id": "core/南竿",
+    "isl": 0,
+    "x": 11.123,
+    "z": -30.413,
+    "rx": 10.849,
+    "rz": -30.391,
+    "snapped": false,
+    "moved_m": 27.5,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "noodle",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0045",
+   "title": "蝦寮食堂",
+   "type": "food",
+   "model": "shop",
+   "place": {
+    "region": "南竿",
+    "island_id": "core/南竿",
+    "isl": 0,
+    "x": 11.084,
+    "z": -38.675,
+    "rx": 11.045,
+    "rz": -38.821,
+    "snapped": false,
+    "moved_m": 15.2,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "restaurant",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0046",
+   "title": "九榕閣",
+   "type": "food",
+   "model": "shop",
+   "place": {
+    "region": "南竿",
+    "island_id": "core/南竿",
+    "isl": 0,
+    "x": 3.63,
+    "z": -33.125,
+    "rx": 3.587,
+    "rz": -33.136,
+    "snapped": false,
+    "moved_m": 4.5,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "restaurant",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0047",
+   "title": "坂里沙灘",
+   "type": "spot",
+   "model": "beach",
+   "place": {
+    "region": "北竿",
+    "island_id": "core/北竿",
+    "isl": 1,
+    "x": 12.824,
+    "z": -69.772,
+    "rx": 13.54,
+    "rz": -68.363,
+    "snapped": true,
+    "moved_m": 158.1,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "beach",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0048",
+   "title": "坂里大宅",
+   "type": "spot",
+   "model": "oldstreet",
+   "place": {
+    "region": "北竿",
+    "island_id": "core/北竿",
+    "isl": 1,
+    "x": 11.306,
+    "z": -69.625,
+    "rx": 12.154,
+    "rz": -69.72,
+    "snapped": false,
+    "moved_m": 85.4,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "historic",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0049",
+   "title": "午沙北海坑道",
+   "type": "spot",
+   "model": "tunnel",
+   "place": {
+    "region": "北竿",
+    "island_id": "core/北竿",
+    "isl": 1,
+    "x": 15.635,
+    "z": -70.82,
+    "rx": 16.483,
+    "rz": -69.737,
+    "snapped": true,
+    "moved_m": 137.6,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "historic",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0050",
+   "title": "橋仔漁村展示館",
+   "type": "spot",
+   "model": "museum",
+   "place": {
+    "region": "北竿",
+    "island_id": "core/北竿",
+    "isl": 1,
+    "x": 32.925,
+    "z": -89.912,
+    "rx": 31.563,
+    "rz": -90.587,
+    "snapped": true,
+    "moved_m": 152,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "museum",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0051",
+   "title": "芹壁天后宮",
+   "type": "spot",
+   "model": "temple",
+   "place": {
+    "region": "北竿",
+    "island_id": "core/北竿",
+    "isl": 1,
+    "x": 20.74,
+    "z": -76.352,
+    "rx": 20.56,
+    "rz": -78.478,
+    "snapped": true,
+    "moved_m": 213.3,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "temple",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0052",
+   "title": "平水尊王廟",
+   "type": "spot",
+   "model": "temple",
+   "place": {
+    "region": "北竿",
+    "island_id": "core/北竿",
+    "isl": 1,
+    "x": 7.517,
+    "z": -59.738,
+    "rx": 7.011,
+    "rz": -59.126,
+    "snapped": true,
+    "moved_m": 79.4,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "temple",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0053",
+   "title": "楊公八使宮",
+   "type": "spot",
+   "model": "temple",
+   "place": {
+    "region": "北竿",
+    "island_id": "core/北竿",
+    "isl": 1,
+    "x": 47.694,
+    "z": -78.021,
+    "rx": 44.964,
+    "rz": -78.03,
+    "snapped": true,
+    "moved_m": 273.1,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "temple",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0054",
+   "title": "馬鼻灣公園",
+   "type": "spot",
+   "model": "park",
+   "place": {
+    "region": "北竿",
+    "island_id": "core/北竿",
+    "isl": 1,
+    "x": 39.159,
+    "z": -77.824,
+    "rx": 38.5,
+    "rz": -76.033,
+    "snapped": true,
+    "moved_m": 190.8,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "park",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0055",
+   "title": "06 據點",
+   "type": "spot",
+   "model": "fort",
+   "place": {
+    "region": "北竿",
+    "island_id": "core/北竿",
+    "isl": 1,
+    "x": 50.98,
+    "z": -81.238,
+    "rx": 52.311,
+    "rz": -82.598,
+    "snapped": true,
+    "moved_m": 190.3,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "historic",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0056",
+   "title": "白沙港",
+   "type": "spot",
+   "model": "pier",
+   "place": {
+    "region": "北竿",
+    "island_id": "core/北竿",
+    "isl": 1,
+    "x": 8.471,
+    "z": -56.23,
+    "rx": 8.471,
+    "rz": -56.23,
+    "snapped": false,
+    "moved_m": 0,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "transport",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0057",
+   "title": "大坵島",
+   "type": "spot",
+   "model": "park",
+   "place": {
+    "region": "大坵",
+    "island_id": "core/大坵",
+    "isl": 1,
+    "x": 38.168,
+    "z": -101.223,
+    "rx": 38.168,
+    "rz": -101.223,
+    "snapped": false,
+    "moved_m": 0,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "nature",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0058",
+   "title": "芹沃咖啡烘焙館",
+   "type": "food",
+   "model": "cafe",
+   "place": {
+    "region": "北竿",
+    "island_id": "core/北竿",
+    "isl": 1,
+    "x": 20.604,
+    "z": -77.745,
+    "rx": 20.395,
+    "rz": -78.577,
+    "snapped": true,
+    "moved_m": 85.8,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "cafe",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0059",
+   "title": "龍和閩東風味館",
+   "type": "food",
+   "model": "shop",
+   "place": {
+    "region": "北竿",
+    "island_id": "core/北竿",
+    "isl": 1,
+    "x": 36.145,
+    "z": -78.568,
+    "rx": 35.857,
+    "rz": -78.197,
+    "snapped": false,
+    "moved_m": 47,
+    "scale": 1,
+    "cls": "B",
+    "road": "鄉塘岐村中正路",
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "restaurant",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0060",
+   "title": "橋仔阿婆黃金餃",
+   "type": "food",
+   "model": "stall",
+   "place": {
+    "region": "北竿",
+    "island_id": "core/北竿",
+    "isl": 1,
+    "x": 33.013,
+    "z": -91.31,
+    "rx": 31.641,
+    "rz": -90.881,
+    "snapped": true,
+    "moved_m": 143.7,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "snack",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0061",
+   "title": "魚之鄉魚麵行",
+   "type": "food",
+   "model": "stall",
+   "place": {
+    "region": "北竿",
+    "island_id": "core/北竿",
+    "isl": 1,
+    "x": 33.805,
+    "z": -77.041,
+    "rx": 35.345,
+    "rz": -77.261,
+    "snapped": true,
+    "moved_m": 155.6,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "noodle",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0062",
+   "title": "福正沙灘",
+   "type": "spot",
+   "model": "beach",
+   "place": {
+    "region": "東莒",
+    "island_id": "core/東莒",
+    "isl": 2,
+    "x": 8.743,
+    "z": 10.173,
+    "rx": 13.531,
+    "rz": 10.558,
+    "snapped": true,
+    "moved_m": 480.4,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "beach",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0063",
+   "title": "神祕小海灣",
+   "type": "spot",
+   "model": "park",
+   "place": {
+    "region": "東莒",
+    "island_id": "core/東莒",
+    "isl": 2,
+    "x": 3.286,
+    "z": 16.261,
+    "rx": 9.113,
+    "rz": 17.823,
+    "snapped": true,
+    "moved_m": 603.3,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "nature",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0064",
+   "title": "魚路古道",
+   "type": "spot",
+   "model": "oldstreet",
+   "place": {
+    "region": "東莒",
+    "island_id": "core/東莒",
+    "isl": 2,
+    "x": -1.471,
+    "z": 16.198,
+    "rx": -1.521,
+    "rz": 16.507,
+    "snapped": false,
+    "moved_m": 31.3,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "historic",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0065",
+   "title": "猛澳港沙灘",
+   "type": "spot",
+   "model": "beach",
+   "place": {
+    "region": "東莒",
+    "island_id": "core/東莒",
+    "isl": 2,
+    "x": -6.212,
+    "z": 17.177,
+    "rx": -7.989,
+    "rz": 17.089,
+    "snapped": true,
+    "moved_m": 177.9,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "beach",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0066",
+   "title": "華美美食",
+   "type": "food",
+   "model": "stall",
+   "place": {
+    "region": "東莒",
+    "island_id": "core/東莒",
+    "isl": 2,
+    "x": 0.219,
+    "z": 13.304,
+    "rx": -0.187,
+    "rz": 13.865,
+    "snapped": false,
+    "moved_m": 69.2,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "snack",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0067",
+   "title": "國利豆腐店",
+   "type": "food",
+   "model": "stall",
+   "place": {
+    "region": "東莒",
+    "island_id": "core/東莒",
+    "isl": 2,
+    "x": -1.133,
+    "z": 13.668,
+    "rx": -0.867,
+    "rz": 14.043,
+    "snapped": false,
+    "moved_m": 45.9,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "snack",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0068",
+   "title": "青帆港",
+   "type": "spot",
+   "model": "pier",
+   "place": {
+    "region": "西莒",
+    "island_id": "core/西莒",
+    "isl": 2,
+    "x": -7.214,
+    "z": 6.179,
+    "rx": -7.202,
+    "rz": 6.189,
+    "snapped": false,
+    "moved_m": 1.6,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "transport",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0069",
+   "title": "田沃老街",
+   "type": "spot",
+   "model": "oldstreet",
+   "place": {
+    "region": "西莒",
+    "island_id": "core/西莒",
+    "isl": 2,
+    "x": -1.806,
+    "z": -0.308,
+    "rx": -1.806,
+    "rz": -0.308,
+    "snapped": false,
+    "moved_m": 0,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "historic",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0070",
+   "title": "威震閩疆",
+   "type": "spot",
+   "model": "monument",
+   "place": {
+    "region": "西莒",
+    "island_id": "core/西莒",
+    "isl": 2,
+    "x": -14.48,
+    "z": -3.94,
+    "rx": -17.619,
+    "rz": -3.46,
+    "snapped": true,
+    "moved_m": 317.5,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "historic",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0071",
+   "title": "蛇島夕照",
+   "type": "spot",
+   "model": "mountain",
+   "place": {
+    "region": "西莒",
+    "island_id": "core/西莒",
+    "isl": 2,
+    "x": -12.008,
+    "z": 1.755,
+    "rx": -12.008,
+    "rz": 1.755,
+    "snapped": false,
+    "moved_m": 0,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "viewpoint",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0072",
+   "title": "毋忘在莒石刻",
+   "type": "spot",
+   "model": "monument",
+   "place": {
+    "region": "西莒",
+    "island_id": "core/西莒",
+    "isl": 2,
+    "x": -8.564,
+    "z": -1.819,
+    "rx": -8.762,
+    "rz": -1.991,
+    "snapped": false,
+    "moved_m": 26.3,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "historic",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0073",
+   "title": "樂道澳",
+   "type": "spot",
+   "model": "park",
+   "place": {
+    "region": "西莒",
+    "island_id": "core/西莒",
+    "isl": 2,
+    "x": -9.799,
+    "z": -2.754,
+    "rx": -9.169,
+    "rz": -4.669,
+    "snapped": true,
+    "moved_m": 201.6,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "nature",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0074",
+   "title": "中柱港",
+   "type": "spot",
+   "model": "pier",
+   "place": {
+    "region": "東引",
+    "island_id": "core/東引",
+    "isl": 3,
+    "x": 71.331,
+    "z": -57.46,
+    "rx": 71.331,
+    "rz": -57.46,
+    "snapped": false,
+    "moved_m": 0,
+    "scale": 0.5,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "transport",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0075",
+   "title": "安東坑道",
+   "type": "spot",
+   "model": "tunnel",
+   "place": {
+    "region": "東引",
+    "island_id": "core/東引",
+    "isl": 3,
+    "x": 82.448,
+    "z": -60.69,
+    "rx": 82.448,
+    "rz": -60.69,
+    "snapped": false,
+    "moved_m": 0,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "historic",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0076",
+   "title": "忠誠門",
+   "type": "spot",
+   "model": "monument",
+   "place": {
+    "region": "東引",
+    "island_id": "core/東引",
+    "isl": 3,
+    "x": 72.986,
+    "z": -63.696,
+    "rx": 72.882,
+    "rz": -62.874,
+    "snapped": true,
+    "moved_m": 82.8,
+    "scale": 0.5,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "historic",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0077",
+   "title": "太白天聲",
+   "type": "spot",
+   "model": "park",
+   "place": {
+    "region": "東引",
+    "island_id": "core/東引",
+    "isl": 3,
+    "x": 94.556,
+    "z": -63.733,
+    "rx": 95.882,
+    "rz": -61.358,
+    "snapped": true,
+    "moved_m": 272,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "nature",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0078",
+   "title": "馬祖酒廠東引展售中心",
+   "type": "spot",
+   "model": "shop",
+   "place": {
+    "region": "東引",
+    "island_id": "core/東引",
+    "isl": 3,
+    "x": 76.718,
+    "z": -59.766,
+    "rx": 76.718,
+    "rz": -59.766,
+    "snapped": false,
+    "moved_m": 0,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "shopping",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0079",
+   "title": "東引遊客中心",
+   "type": "spot",
+   "model": "museum",
+   "place": {
+    "region": "東引",
+    "island_id": "core/東引",
+    "isl": 3,
+    "x": 71.284,
+    "z": -56.177,
+    "rx": 70.39,
+    "rz": -55.176,
+    "snapped": true,
+    "moved_m": 134.2,
+    "scale": 0.7,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "museum",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0080",
+   "title": "燕秀潮音",
+   "type": "spot",
+   "model": "park",
+   "place": {
+    "region": "東引",
+    "island_id": "core/東引",
+    "isl": 3,
+    "x": 76.136,
+    "z": -55.131,
+    "rx": 75.156,
+    "rz": -52.94,
+    "snapped": true,
+    "moved_m": 240,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "nature",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0081",
+   "title": "三山據點",
+   "type": "spot",
+   "model": "fort",
+   "place": {
+    "region": "東引",
+    "island_id": "core/東引",
+    "isl": 3,
+    "x": 64.682,
+    "z": -71.919,
+    "rx": 56.384,
+    "rz": -68.852,
+    "snapped": true,
+    "moved_m": 884.7,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "historic",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0082",
+   "title": "靜伏鱷魚",
+   "type": "spot",
+   "model": "park",
+   "place": {
+    "region": "東引",
+    "island_id": "core/東引",
+    "isl": 3,
+    "x": 65.49,
+    "z": -73.153,
+    "rx": 64.1,
+    "rz": -72.403,
+    "snapped": true,
+    "moved_m": 157.9,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "nature",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0083",
+   "title": "后澳",
+   "type": "spot",
+   "model": "park",
+   "place": {
+    "region": "東引",
+    "island_id": "core/東引",
+    "isl": 3,
+    "x": 65.882,
+    "z": -76.153,
+    "rx": 63.739,
+    "rz": -78.599,
+    "snapped": true,
+    "moved_m": 325.1,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "nature",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0084",
+   "title": "西引人定勝天",
+   "type": "spot",
+   "model": "monument",
+   "place": {
+    "region": "東引",
+    "island_id": "core/東引",
+    "isl": 3,
+    "x": 65.514,
+    "z": -67.793,
+    "rx": 65.523,
+    "rz": -66.208,
+    "snapped": true,
+    "moved_m": 158.5,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "historic",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0085",
+   "title": "世尾山步道",
+   "type": "spot",
+   "model": "mountain",
+   "place": {
+    "region": "東引",
+    "island_id": "core/東引",
+    "isl": 3,
+    "x": 93.38,
+    "z": -64.465,
+    "rx": 95.258,
+    "rz": -62.709,
+    "snapped": false,
+    "moved_m": 257.1,
+    "scale": 0.7,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "viewpoint",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0086",
+   "title": "國利豆花（東引店）",
+   "type": "food",
+   "model": "cafe",
+   "place": {
+    "region": "東引",
+    "island_id": "core/東引",
+    "isl": 3,
+    "x": 74.28,
+    "z": -61.215,
+    "rx": 74.52,
+    "rz": -62.788,
+    "snapped": false,
+    "moved_m": 159.1,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "dessert",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0087",
+   "title": "好列豆漿",
+   "type": "food",
+   "model": "shop",
+   "place": {
+    "region": "東引",
+    "island_id": "core/東引",
+    "isl": 3,
+    "x": 74.228,
+    "z": -64.204,
+    "rx": 74.296,
+    "rz": -63.542,
+    "snapped": false,
+    "moved_m": 66.6,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "breakfast",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0088",
+   "title": "劉家麵館",
+   "type": "food",
+   "model": "stall",
+   "place": {
+    "region": "東引",
+    "island_id": "core/東引",
+    "isl": 3,
+    "x": 74.751,
+    "z": -62.533,
+    "rx": 74.104,
+    "rz": -62.99,
+    "snapped": false,
+    "moved_m": 79.3,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "noodle",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0089",
+   "title": "莒興雞排",
+   "type": "food",
+   "model": "stall",
+   "place": {
+    "region": "東引",
+    "island_id": "core/東引",
+    "isl": 3,
+    "x": 73.778,
+    "z": -65.522,
+    "rx": 73.696,
+    "rz": -63.816,
+    "snapped": false,
+    "moved_m": 170.8,
+    "scale": 0.7,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "snack",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0090",
+   "title": "鹹味島合作社",
+   "type": "food",
+   "model": "cafe",
+   "place": {
+    "region": "東引",
+    "island_id": "core/東引",
+    "isl": 3,
+    "x": 73.694,
+    "z": -63.112,
+    "rx": 73.188,
+    "rz": -62.908,
+    "snapped": true,
+    "moved_m": 54.5,
+    "scale": 0.7,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "cafe",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0091",
+   "title": "南竿機場（馬祖航空站）",
+   "type": "spot",
+   "model": "airport",
+   "place": {
+    "region": "南竿",
+    "island_id": "core/南竿",
+    "isl": 0,
+    "x": 10.105,
+    "z": -34.966,
+    "rx": 10.117,
+    "rz": -34.97,
+    "snapped": false,
+    "moved_m": 1.3,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "transport",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0092",
+   "title": "北竿機場（北竿航空站）",
+   "type": "spot",
+   "model": "airport",
+   "place": {
+    "region": "北竿",
+    "island_id": "core/北竿",
+    "isl": 1,
+    "x": 34.419,
+    "z": -79.185,
+    "rx": 34.515,
+    "rz": -79.09,
+    "snapped": false,
+    "moved_m": 13.5,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "transport",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0093",
+   "title": "饌食小吃館",
+   "type": "food",
+   "model": "shop",
+   "place": {
+    "region": "北竿",
+    "island_id": "core/北竿",
+    "isl": 1,
+    "x": 34.927,
+    "z": -77.879,
+    "rx": 35.731,
+    "rz": -78.101,
+    "snapped": false,
+    "moved_m": 83.4,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "restaurant",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0094",
+   "title": "大眾飲食店",
+   "type": "food",
+   "model": "shop",
+   "place": {
+    "region": "南竿",
+    "island_id": "core/南竿",
+    "isl": 0,
+    "x": -21.001,
+    "z": -33.631,
+    "rx": -22.287,
+    "rz": -35.219,
+    "snapped": false,
+    "moved_m": 204.3,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "restaurant",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0095",
+   "title": "坂里古厝黃金地瓜餃",
+   "type": "food",
+   "model": "stall",
+   "place": {
+    "region": "北竿",
+    "island_id": "core/北竿",
+    "isl": 1,
+    "x": 12.107,
+    "z": -71.061,
+    "rx": 12.233,
+    "rz": -70.344,
+    "snapped": false,
+    "moved_m": 72.8,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "snack",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0096",
+   "title": "儷儐餐廳",
+   "type": "food",
+   "model": "shop",
+   "place": {
+    "region": "南竿",
+    "island_id": "core/南竿",
+    "isl": 0,
+    "x": -2.418,
+    "z": -27.046,
+    "rx": -3.23,
+    "rz": -27.374,
+    "snapped": true,
+    "moved_m": 87.6,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "restaurant",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0097",
+   "title": "福澳港",
+   "type": "spot",
+   "model": "pier",
+   "place": {
+    "region": "南竿",
+    "island_id": "core/南竿",
+    "isl": 0,
+    "x": 3.8,
+    "z": -35.301,
+    "rx": 3.8,
+    "rz": -35.301,
+    "snapped": false,
+    "moved_m": 0,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "transport",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0098",
+   "title": "猛澳港",
+   "type": "spot",
+   "model": "pier",
+   "place": {
+    "region": "東莒",
+    "island_id": "core/東莒",
+    "isl": 2,
+    "x": -4.996,
+    "z": 19.433,
+    "rx": -4.68,
+    "rz": 19.837,
+    "snapped": false,
+    "moved_m": 51.3,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "transport",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0099",
+   "title": "08 據點",
+   "type": "spot",
+   "model": "fort",
+   "place": {
+    "region": "北竿",
+    "island_id": "core/北竿",
+    "isl": 1,
+    "x": 49.94,
+    "z": -77.833,
+    "rx": 50.737,
+    "rz": -77.676,
+    "snapped": true,
+    "moved_m": 81.2,
+    "scale": 1,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "historic",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0100",
+   "title": "東引北海坑道",
+   "type": "spot",
+   "model": "tunnel",
+   "place": {
+    "region": "東引",
+    "island_id": "core/東引",
+    "isl": 3,
+    "x": 72.233,
+    "z": -56.283,
+    "rx": 71.495,
+    "rz": -53.817,
+    "snapped": true,
+    "moved_m": 257.4,
+    "scale": 0.5,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "historic",
+    "featured": false,
+    "landmark_key": null
+   }
+  },
+  {
+   "id": "mz-0101",
+   "title": "感恩亭",
+   "type": "spot",
+   "model": "mountain",
+   "place": {
+    "region": "東引",
+    "island_id": "core/東引",
+    "isl": 3,
+    "x": 73.006,
+    "z": -64.718,
+    "rx": 70.216,
+    "rz": -66.545,
+    "snapped": true,
+    "moved_m": 333.5,
+    "scale": 0.7,
+    "cls": "B",
+    "road": null,
+    "chain": null,
+    "side": null
+   },
+   "content": {
+    "category": "viewpoint",
     "featured": false,
     "landmark_key": null
    }

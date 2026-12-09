@@ -44,7 +44,7 @@ POI = C.POI
 CLEAR = 0.12               # 路網邊離障礙物至少這麼遠（世界單位）
 TREE_K = 0.6               # 樹冠半徑（0.24 × scale）乘上此值當障礙圓
 MODEL_SIZE = 1.3           # 與 web/js/config.js 的 POI.modelSize、modelSizeBy 一致
-MODEL_SIZE_BY = {'tower': 1.4, 'park': 1.45, 'market': 1.45, 'mountain': 1.6, 'beach': 1.45, 'oldstreet': 1.4}
+MODEL_SIZE_BY = {'tower': 1.4, 'park': 1.45, 'market': 1.45, 'mountain': 1.6, 'beach': 1.45, 'oldstreet': 1.4, 'tunnel': 1.6, 'fort': 1.3, 'village': 1.4, 'monument': 1.45, 'lighthouse': 1.4, 'pier': 1.45, 'airport': 1.3}
 POI_K = 0.5                # 一般景點佔地半徑 = 模型寬 × scale × POI_K
 LANDMARK_K = 0.525         # 地標佔地半徑 = footprint × LANDMARK_K
 MAX_STOP = 1.5             # 停靠點離景點佔地邊緣最遠距離

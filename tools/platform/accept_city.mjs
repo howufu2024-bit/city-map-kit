@@ -76,15 +76,31 @@ try {
   const errors = [];
   const bad = [];
   const apiReqs = [];
+  const blocked = [];
+  // 站台設定的正式 API 網域：本機驗收時一律攔截（比照 shot.mjs），攔截數另計，不計入 errors 與 requestfailed
+  const siteSrc = await (await fetch(new URL("js/site.js", base).href)).text();
+  const apiMatch = /"api":\s*"(https?:\/\/[^"]+)"/.exec(siteSrc);
+  const apiOrigin = apiMatch ? new URL(apiMatch[1]).origin : null;
+  const isBlocked = (u) => !!apiOrigin && new URL(u).origin === apiOrigin;
+  const foreign = [];
+  const baseOrigin = new URL(base).origin;
   const track = (page, tag) => {
+    if (apiOrigin) page.route(apiOrigin + "/**", (r) => { blocked.push(r.request().url()); return r.abort(); });
     page.on("pageerror", (e) => errors.push(`[${tag}] pageerror ${e}`));
     page.on("console", (m) => {
-      if (m.type() === "error") errors.push(`[${tag}] ${m.text()}`);
+      if (m.type() !== "error") return;
+      // 攔截正式 API 造成的載入失敗訊息（訊息帶網址或 ERR_FAILED）：僅排除指向該網域者
+      const loc = m.location()?.url || "";
+      if (isBlocked(loc || "about:blank") || (apiOrigin && m.text().includes(apiOrigin))) return;
+      errors.push(`[${tag}] ${m.text()}`);
     });
-    page.on("requestfailed", (r) => errors.push(`[${tag}] requestfailed ${r.url()}`));
+    page.on("requestfailed", (r) => { if (!isBlocked(r.url())) errors.push(`[${tag}] requestfailed ${r.url()}`); });
     page.on("request", (r) => {
-      const p = new URL(r.url()).pathname;
-      if (p.startsWith("/api/") || p.startsWith("/auth/")) apiReqs.push(r.url());
+      const u = new URL(r.url());
+      if (u.protocol === "data:" || u.protocol === "blob:") return;
+      if (isBlocked(r.url())) return;
+      if (u.origin !== baseOrigin && u.origin !== "https://cdn.jsdelivr.net") foreign.push(r.url()); // 3D 函式庫來自固定的套件 CDN，其餘外部網域一律算違規
+      if (u.pathname.startsWith("/api/") || u.pathname.startsWith("/auth/")) apiReqs.push(r.url());
     });
     page.on("response", (r) => {
       if (r.status() >= 400) bad.push(`${r.status()} ${r.url()}`);
@@ -160,7 +176,14 @@ try {
   const stubs = await page.evaluate(() => ({ rail: window.__kh.rail?.stub === true, trains: window.__kh.trains?.stub === true, vessels: window.__kh.vessels?.stub === true }));
   check("__kh.rail.stub", true, stubs.rail);
   check("__kh.trains.stub", true, stubs.trains);
-  check("__kh.vessels.stub", true, stubs.vessels);
+  // expect.vesselsEnabled 為 true（馬祖步驟 9 起，features.vessels 開啟）時，船與機場必須真的建立，不得是空物件
+  const vesselsOn = EXPECT.vesselsEnabled === true;
+  check("__kh.vessels.stub", !vesselsOn, stubs.vessels);
+  if (vesselsOn) {
+    const pos = await page.evaluate(() => window.__kh.vessels?.positions?.() ?? null);
+    check("船隻數量大於 0", true, !!pos && pos.boats.length > 0);
+    check("飛機數量大於 0", true, !!pos && pos.planes.length > 0);
+  }
   check("scene.rail 長度", 0, scene.rail.length);
   check("scene.stations 長度", 0, scene.stations.length);
 
@@ -202,6 +225,29 @@ try {
     await page.evaluate(() => { const k = window.__kh; const h = k.home(); k.nav.jump({ target: h.target, dist: h.dist }); });
     await page.waitForTimeout(800);
   };
+  // 等名牌穩定：main 無 has-sub、所有可見名牌 rect 連續兩次相同、名牌中心的最上層元素屬於名牌；逾時只回傳 false，由後續斷言判不符
+  const settle = async (timeout = 15000) => {
+    const t0 = Date.now();
+    let prev = "";
+    while (Date.now() - t0 < timeout) {
+      const cur = await page.evaluate(() => {
+        if (document.querySelector("main.has-sub, .has-sub")) return null;
+        const rs = [];
+        for (const i of window.__kh.labels.items) {
+          const r = i.el.getBoundingClientRect();
+          if (r.width <= 0 || r.right <= 0 || r.bottom <= 0 || r.left >= innerWidth || r.top >= innerHeight) continue;
+          const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+          if (!top || !top.closest(".lb")) return null;
+          rs.push([i.text, Math.round(r.left * 10), Math.round(r.top * 10), Math.round(r.width * 10)].join(","));
+        }
+        return rs.length ? rs.join(";") : null;
+      });
+      if (cur && cur === prev) return true;
+      prev = cur || "";
+      await page.waitForTimeout(400);
+    }
+    return false;
+  };
   // 島名牌只在鏡頭距離 >= LABELS.islandNear 時顯示（桌機的全景距離略小於此值，改顯示區名牌）：點島名牌前先退到略大於該值、仍在 nav 上限內的距離
   const goFar = async () => {
     await page.evaluate(async () => {
@@ -210,7 +256,8 @@ try {
       const h = k.home();
       k.nav.jump({ target: h.target, dist: Math.max(h.dist, c.LABELS.islandNear * 1.1) });
     });
-    await page.waitForTimeout(3000); // 名牌淡入需要時間，太早點會落在尚未可點的名牌上
+    await page.waitForTimeout(3000); // 下限：名牌淡入需要時間，太早點會落在尚未可點的名牌上
+    await settle();
   };
   const hereText = () => page.evaluate(() => `${document.querySelector(".here")?.textContent || ""}|${document.querySelector(".here-sub")?.textContent || ""}`);
   const labelPt = (text, cls) =>
@@ -350,9 +397,10 @@ try {
   // 2. 錯誤與回應
   check("主控台錯誤與頁面例外", EXPECT.errors, errors.length);
   check("HTTP >= 400 回應", EXPECT.badResponses, bad.length);
-  check("/api/ 與 /auth/ 請求", 0, apiReqs.length);
+  check("/api/ 與 /auth/ 請求（不含已攔截的正式 API）", 0, apiReqs.length);
+  check("送往非本機網域的請求（不含已攔截的正式 API）", 0, foreign.length);
 
-  Object.assign(summary, { labels: { isle: isleTexts, sub: subTexts }, stubs, poiCount, frames, mouse, shots, errors: errors.slice(0, 10), bad: bad.slice(0, 10), apiReqs });
+  Object.assign(summary, { labels: { isle: isleTexts, sub: subTexts }, stubs, poiCount, frames, mouse, shots, errors: errors.slice(0, 10), bad: bad.slice(0, 10), apiReqs, foreign: foreign.slice(0, 10), blockedApi: blocked.length });
   exitCode = mismatch.length === 0 ? 0 : 1;
 } catch (e) {
   mismatch.push(`例外：${e.message}`);

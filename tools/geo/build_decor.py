@@ -43,7 +43,7 @@ ROAD_MARGIN = 0.05
 RAIL_HALF = 0.2            # 高架軌道圓管加立柱的淨空半寬
 # 景點佔地：一般景點以模型佔地寬度（乘上 poi-scene.json 的擁擠縮放 scale）的 0.62 倍為半徑（涵蓋旋轉後的方角）；地標以 footprint 的 0.525 倍為半徑
 MODEL_SIZE = 1.3
-MODEL_SIZE_BY = {'tower': 1.4, 'park': 1.45, 'market': 1.45, 'mountain': 1.6, 'beach': 1.45, 'oldstreet': 1.4}
+MODEL_SIZE_BY = {'tower': 1.4, 'park': 1.45, 'market': 1.45, 'mountain': 1.6, 'beach': 1.45, 'oldstreet': 1.4, 'tunnel': 1.6, 'fort': 1.3, 'village': 1.4, 'monument': 1.45, 'lighthouse': 1.4, 'pier': 1.45, 'airport': 1.3}
 POI_K = 0.62
 LANDMARK_K = 0.525
 EDGE_INSET = 0.22          # 建築離島緣（頂面圓角）至少這麼遠
@@ -524,9 +524,10 @@ def main():
     # 中距離俯視時船就落在水道與旗津外海。
     routes = []
     boats = []
-    if C.feature('vessels'):   # 船隻航線以旗津與本島之間的水道為準；其他城市（vessels 關閉）略過，routes、boats 為空陣列
-        qijin = next(i for i in islands if i['name'] == '旗津區')
-        mainland = unary_union([i['poly'] for i in islands if i['core'] and i['name'] != '旗津區'])
+    channel_island = C.CFG.get('placement', {}).get('decor_channel_island')
+    if C.feature('vessels') and channel_island:   # 裝飾小船以 placement.decor_channel_island 與本島之間的水道為準；vessels 關閉或未設定時略過，routes、boats 為空陣列（資料航線另由 build_vessel_routes.py 寫入）
+        qijin = next(i for i in islands if i['name'] == channel_island)
+        mainland = unary_union([i['poly'] for i in islands if i['core'] and i['name'] != channel_island])
         qpoly = max(parts(qijin['poly']), key=lambda g: g.area)
         axis = np.array([0.55, 0.835])
         channel = []
@@ -553,7 +554,7 @@ def main():
                 continue
             routes.append([[r2(x + shift[0]), r2(z + shift[1])] for x, z in line.coords])
         boats = []
-        cur['rnd'] = island_rng('旗津區', 'boats')
+        cur['rnd'] = island_rng(channel_island, 'boats')
         for i, kind in enumerate([0, 1, 0]):
             boats.append({'route': i % len(routes), 'kind': kind, 'speed': r2(0.35 + rnd() * 0.25 if kind == 0 else 0.6 + rnd() * 0.3), 'phase': r2(rnd())})
 

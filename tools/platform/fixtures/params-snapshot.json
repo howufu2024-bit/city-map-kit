@@ -845,7 +845,14 @@
     "market": 1.45,
     "mountain": 1.6,
     "beach": 1.45,
-    "oldstreet": 1.4
+    "oldstreet": 1.4,
+    "tunnel": 1.6,
+    "fort": 1.3,
+    "village": 1.4,
+    "monument": 1.45,
+    "lighthouse": 1.4,
+    "pier": 1.45,
+    "airport": 1.3
    },
    "pin": {
     "size": 0.85,

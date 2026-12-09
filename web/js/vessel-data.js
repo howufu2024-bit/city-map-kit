@@ -156,11 +156,27 @@ export const BOATS = [
   { id: "bay-yacht", kind: "yacht", route: "bay", speed: 1.7, phase: 0, name: ["海灣遊艇", "Bay Yacht"] },
 ];
 
-// 取樣好的航線：id → {pts, len, closed, ...ROUTES 欄位}
-export function buildRoutes() {
+// 取樣好的航線：id → {pts, len, closed, ...航線欄位}
+// data 為城市資料檔 decor.json 的 vessel_routes（id → {loop, port, portEn, pts}，pts 為世界座標）；有資料時用資料，沒有時用上面的內建 ROUTES
+export function buildRoutes(data = null) {
+  const src = usableRoutes(data) ?? ROUTES;
   const out = {};
-  for (const [id, r] of Object.entries(ROUTES)) out[id] = { id, ...r, ...sampleRoute(r.pts, r.loop, 160) };
+  for (const [id, r] of Object.entries(src)) out[id] = { id, ...r, ...sampleRoute(r.pts, r.loop, 160) };
   return out;
+}
+
+// 資料航線：至少一條、每條至少 2 個路點，否則視為沒有（回 null）
+function usableRoutes(data) {
+  if (!data || typeof data !== "object" || Array.isArray(data)) return null;
+  const ids = Object.keys(data);
+  if (!ids.length) return null;
+  const ok = ids.every((id) => Array.isArray(data[id]?.pts) && data[id].pts.length >= 2 && data[id].pts.every((p) => Array.isArray(p) && p.length >= 2 && Number.isFinite(p[0]) && Number.isFinite(p[1])));
+  return ok ? data : null;
+}
+
+// 船隻清單：data 為 decor.json 的 vessel_boats（陣列，欄位同 BOATS）；有資料時用資料，沒有時用內建 BOATS
+export function buildBoats(data = null) {
+  return Array.isArray(data) && data.length ? data : BOATS;
 }
 
 // 檢查每條航線：取樣點落在島頂面內的點數（必須 0）、離岸線最小距離（至少 MARGIN）
@@ -178,24 +194,81 @@ export function checkRoutes(scene, routes = buildRoutes()) {
 }
 
 // ── 機場 ──
-// 跑道沿 +x（東）；origin 為跑道中心；rel(u, v) 把跑道座標（u 向東、v 向南）換成世界 x、z
-export function airportLayout(scene) {
-  const A = VESSELS.airport;
+// 設定來源：CITY.vessels.airports（陣列，多座，各自有 heading_deg 跑道方位、planes 飛機數、name、id）；
+// 沒有 airports 時用舊格式 CITY.vessels.airport（單座，跑道固定沿東西向，等於 heading_deg 90）。
+export function airportConfigs() {
+  const V = CITY.vessels ?? {};
+  if (Array.isArray(V.airports) && V.airports.length) return V.airports;
+  return V.airport ? [V.airport] : [];
+}
+
+// 飛機路徑與機場建物的設計尺寸對應的跑道長度；實際跑道長度與它的比值 k 用來等比縮放（基準城市 k 恰為 1）
+export const DESIGN_RUNWAY_LEN = 28;
+
+// 跑道方位（羅盤方位角，度，正北 0、順時針）換成世界座標的單位向量 [dx, dz]（x 向東、z 向南）；90 度（正東）回傳精確的 [1, 0]
+function headingDir(deg) {
+  const r = (deg * Math.PI) / 180;
+  const snap = (v) => (Math.abs(v) < 1e-12 ? 0 : v);
+  return [snap(Math.sin(r)), snap(-Math.cos(r))];
+}
+
+// 一座機場的布局：跑道中心 (cx, cz)、跑道座標 (u 沿跑道方向、v 在跑道右手邊) 換世界座標的 rel(u, v)
+// 方位 90 度時 rel(u, v) = [cx + u, cz + v]，與只有單座向東的舊版相同
+function layoutOf(scene, A) {
   const isl = scene.islands.find((d) => d.districts.includes(A.district));
   const [cx, cz] = toWorld(A.lat, A.lng, isl.xform);
   const half = A.runwayLen / 2;
   const lane = A.taxiOffset;
+  const heading = A.heading_deg ?? 90;
+  const [dx, dz] = headingDir(heading);
+  const east = dx === 1 && dz === 0;
+  const rel = east ? (u, v) => [cx + u, cz + v] : (u, v) => [cx + u * dx - v * dz, cz + u * dz + v * dx];
+  // 清空裝飾（房子、樹、路燈）的範圍：跑道、滑行道與航廈（軸對齊外框；跑道斜向時取旋轉後矩形的外接框）
+  let keepout;
+  if (east) {
+    keepout = { x0: cx - half - A.keepoutPad - 1.5, x1: cx + half + A.keepoutPad, z0: cz - A.runwayWidth / 2 - A.keepoutPad, z1: cz + lane + 2.2 };
+  } else {
+    const u0 = -half - A.keepoutPad - 1.5;
+    const u1 = half + A.keepoutPad;
+    const v0 = -A.runwayWidth / 2 - A.keepoutPad;
+    const v1 = lane + 2.2;
+    const cs = [rel(u0, v0), rel(u1, v0), rel(u1, v1), rel(u0, v1)];
+    keepout = { x0: Math.min(...cs.map((c) => c[0])), x1: Math.max(...cs.map((c) => c[0])), z0: Math.min(...cs.map((c) => c[1])), z1: Math.max(...cs.map((c) => c[1])) };
+  }
   return {
+    id: A.id ?? null,
+    name: A.name ?? null,
+    planes: A.planes ?? VESSELS.plane.planes,
+    heading,
+    k: A.runwayLen / DESIGN_RUNWAY_LEN,
+    // 跑道座標的航向（atan2(du, dv)，向 +u 為 π/2）換成世界航向要加的角度
+    yawOff: east ? 0 : Math.PI / 2 - (heading * Math.PI) / 180,
     isl: isl.isl,
     cx,
     cz,
     half,
     width: A.runwayWidth,
     lane,
-    rel: (u, v) => [cx + u, cz + v],
-    // 清空裝飾（房子、樹、路燈）的範圍：跑道、滑行道與航廈
-    keepout: { x0: cx - half - A.keepoutPad - 1.5, x1: cx + half + A.keepoutPad, z0: cz - A.runwayWidth / 2 - A.keepoutPad, z1: cz + lane + 2.2 },
+    rel,
+    keepout,
   };
+}
+
+// 全部機場的布局（陣列；沒有機場設定時為空陣列）。cfgs 預設讀城市設定，測試可傳入自訂設定
+export function airportLayouts(scene, cfgs = airportConfigs()) {
+  return cfgs.map((A) => layoutOf(scene, A));
+}
+
+// 第一座機場的布局（舊介面；視角與只關心單座機場的呼叫端用）
+export function airportLayout(scene, A = airportConfigs()[0]) {
+  return layoutOf(scene, A);
+}
+
+// 從裝飾資料（decor.json 的 houses、trees、props）清掉落在任一範圍內的項目；篩選條件與 engine/decor.js 的 keepout 相同
+export function clearKeepout(decor, boxes) {
+  if (!boxes.length) return decor;
+  const out = ([x, z]) => boxes.some((b) => x >= b.x0 && x <= b.x1 && z >= b.z0 && z <= b.z1);
+  return { ...decor, houses: decor.houses.filter((h) => !out(h)), trees: decor.trees.filter((t) => !out(t)), props: decor.props.filter((q) => !out(q)) };
 }
 
 // 飛機一個週期的路徑：停機坪 → 滑行 → 起飛滾行 → 爬升 → 繞一圈（逆時針，每次左轉）→ 進場 → 降落 → 滑回停機坪。
@@ -247,8 +320,10 @@ export const PLANE_CONTROLS = [
 
 // 取樣成逐點表：{x, y, z（相對跑道中心）, t（行進時間，秒，不含停機）, yaw, pitch, bank, phase}
 // 另回傳 travel（行進秒數）、cycle（含停機 dwell）、runway（兩段占用跑道的時間區間，供兩架錯開）
-export function buildPlanePath(per = 18) {
-  const ctrl = PLANE_CONTROLS.map((c) => [c[0], c[2], c[1]]);
+// A 為機場設定（跑道長度、寬度）；跑道長度與設計尺寸 DESIGN_RUNWAY_LEN 不同時，水平座標等比縮放 k 倍（高度與速度不變）
+export function buildPlanePath(per = 18, A = airportConfigs()[0]) {
+  const k = A.runwayLen / DESIGN_RUNWAY_LEN;
+  const ctrl = PLANE_CONTROLS.map((c) => [c[0] * k, c[2], c[1] * k]);
   const { pts, ctrl: ci } = splineDense(ctrl, true, per);
   const n = pts.length;
   // 每個取樣點的速度：沿所在線段在兩端控制點的速度之間線性內插
@@ -298,7 +373,6 @@ export function buildPlanePath(per = 18) {
     rows[i].bank = rows[i].y > 0.3 ? Math.max(-VESSELS.plane.bankMax, Math.min(VESSELS.plane.bankMax, rate * VESSELS.plane.bankGain)) : 0;
   }
   // 占用跑道的時間（|v| ≤ 寬度一半、|u| ≤ 半長、高度 ≤ 0.3）
-  const A = VESSELS.airport;
   const spans = [];
   let from = null;
   for (let i = 0; i <= n; i++) {

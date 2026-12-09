@@ -4,6 +4,7 @@
 import * as THREE from "three";
 import { CLAY as C, FORMOSA_DOME } from "./config.js";
 import { applyFloat, floatIsland } from "./engine/float.js";
+import { MATSU } from "./landmarks-matsu.js";
 
 const L85 = { glass: 0x3e9aa3, band: 0xa8e6e6, crown: 0x72c2ae };
 const PAGODA = { body: 0xf6e2a0, eave: 0xc8743c, spire: 0x8a5a3c, column: 0xd9483b };
@@ -84,7 +85,7 @@ function umbrella(b, x, y, z, r, col, tilt = 0) {
   b.ball(x, y + r * 0.47, z, r * 0.12, C.white);
 }
 
-const L = {};
+const L = { ...MATSU };
 
 // 85 大樓：「高」字輪廓。兩寬塔腳中間門洞直通地面（到總高 25%），腳頂（45%）階梯肩部，
 // 中央主塔寬約底寬 45%，升到 85% 後切角冠頂，接細長天線。深藍綠玻璃、水平窗帶
@@ -943,8 +944,43 @@ function domeTexture() {
   return tex;
 }
 
-// 零件庫畫不出的部分：美麗島站的半透明彩繪玻璃穹頂（扁圓球冠，貼圖以俯視平面投影，放射紋才會從頂點散開）
+// 北海坑道（南竿）夜間的藍色光點（藍眼淚意象）：水道與坑道口一帶的小發光球，白天隱藏，夜間才亮；座標為地標設計空間，與 landmarks-matsu.js 的水道位置對應
+const BEIHAI_BLUE = { color: 0x39c6ff, intensity: 2.2, radius: 0.022, pts: [
+  [0.02, 0.07, -0.55], [-0.1, 0.07, -0.4], [0.12, 0.07, -0.3], [-0.04, 0.07, -0.15], [0.1, 0.07, -0.02], [-0.13, 0.07, 0.06],
+  [0.0, 0.07, 0.2], [0.14, 0.07, 0.28], [-0.1, 0.07, 0.34], [0.05, 0.07, 0.48], [-0.2, 0.07, 0.56], [0.22, 0.07, 0.62],
+  [0.0, 0.07, 0.72], [-0.3, 0.07, 0.78], [0.3, 0.07, 0.8], [0.12, 0.07, 0.9], [-0.12, 0.07, 0.95], [-0.02, 0.1, -0.62],
+] };
+
+function beihaiBlue({ x, y, z, k, rot, isl }) {
+  const B = BEIHAI_BLUE;
+  const geo = new THREE.SphereGeometry(B.radius, 10, 8);
+  floatIsland(geo, isl);
+  const mat = applyFloat(new THREE.MeshStandardMaterial({ color: 0x0a2a3a, emissive: B.color, emissiveIntensity: 0, roughness: 0.4, transparent: true, opacity: 0 }));
+  const group = new THREE.Group();
+  group.position.set(x, y, z);
+  group.rotation.y = rot;
+  group.scale.setScalar(k);
+  group.visible = false;
+  group.name = "beihai-blue-tears";
+  for (const [px, py, pz] of B.pts) {
+    const m = new THREE.Mesh(geo, mat);
+    m.position.set(px, py, pz);
+    m.frustumCulled = false;
+    group.add(m);
+  }
+  return {
+    meshes: [group],
+    setNight(night) {
+      group.visible = night > 0.02;
+      mat.opacity = Math.min(1, night);
+      mat.emissiveIntensity = night * B.intensity;
+    },
+  };
+}
+
+// 零件庫畫不出的部分：北海坑道的夜間藍光（beihaiBlue）、美麗島站的半透明彩繪玻璃穹頂（扁圓球冠，貼圖以俯視平面投影，放射紋才會從頂點散開）
 export function landmarkExtras(key, { x, y, z, k, rot, isl }) {
+  if (key === "beihai-tunnel-nangan") return beihaiBlue({ x, y, z, k, rot, isl });
   if (key !== "formosa-boulevard-station") return null;
   const D = FORMOSA_DOME;
   const geo = new THREE.SphereGeometry(D.radius, 56, 14, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, D.flat, 1);

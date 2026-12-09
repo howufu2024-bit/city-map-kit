@@ -34,8 +34,17 @@ class Base(unittest.TestCase):
         os.makedirs(os.path.join(self.city, 'data', 'geo'))
         shutil.copy(os.path.join(CITY_SRC, 'city.config.json'), self.city)
         shutil.copy(os.path.join(CITY_SRC, 'data', 'geo', 'groups.json'), os.path.join(self.city, 'data', 'geo'))
+        os.makedirs(os.path.join(self.city, 'data', 'poi'))
+        shutil.copy(os.path.join(CITY_SRC, 'data', 'poi', 'candidates.json'), os.path.join(self.city, 'data', 'poi'))
         with open(RESEARCH, encoding='utf-8') as f:
-            self.recs = json.load(f)
+            # 固定取前 25 筆（研究檔會持續擴充，測試基準不隨之變動）
+            self.recs = json.load(f)[:25]
+        # 步驟 10 起研究檔有 featured 為 true 的地標筆；測試基準一律當作 false，featured 規則由專屬案例驗證
+        for r in self.recs:
+            r['featured'] = False
+        # 舊版案例在「未設 research 區段」的城市包上跑（預設下限 20 至 30 筆等，行為與舊版相同）；
+        # 嚴格模式案例見 StrictTest，自行放回 research 區段
+        self.set_config(lambda c: c.pop('research', None))
 
     def tearDown(self):
         shutil.rmtree(self.tmp, ignore_errors=True)
@@ -58,6 +67,14 @@ class Base(unittest.TestCase):
 class CheckResearchTest(Base):
     def test_real_file_passes(self):
         code, out = self.check()
+        self.assertEqual(code, 0, out)
+
+    def test_real_full_file_with_real_config_passes(self):
+        """完整研究檔配真實城市設定（含 research 區段與 features.landmarks）：featured 的兩筆在 landmark_keys 內，通過。"""
+        shutil.copy(os.path.join(CITY_SRC, 'city.config.json'), self.city)
+        with open(RESEARCH, encoding='utf-8') as f:
+            full = json.load(f)
+        code, out = self.check(full)
         self.assertEqual(code, 0, out)
 
     def test_missing_sources(self):
@@ -271,6 +288,221 @@ class CheckResearchTest(Base):
         r = copy.deepcopy(self.recs)
         r[0]['name_en_source'] = copy.deepcopy(self.SRC)
         self.assertEqual(self.check(r)[0], 1)
+
+
+def _meters_lat(m):
+    return m / 111320.0
+
+
+class StrictTest(Base):
+    """城市設定有 research 區段時的嚴格檢查（計畫 2.3、2.4 節）。"""
+
+    def setUp(self):
+        super().setUp()
+        # 真實研究檔有 2 筆座標查不到（菜埔澳、超群繼光餅），測試中補官方網址使其合格
+        for r in self.recs:
+            if 'coord_source' not in r:
+                r['coord_source'] = 'official'
+                r['coord_ref'] = 'https://www.taiwan.net.tw/m1.aspx?sNo=0001127&id=X'
+        self.limits(lambda L: None)
+
+    def limits(self, fn, landmarks=None, keys=None):
+        def f(c):
+            L = {'min_total': 20, 'max_total': 30, 'min_spot': 14, 'min_food': 4, 'min_per_district': 3,
+                 'min_per_piece': {}, 'cover_min_area_km2': 2.0}
+            fn(L)
+            c['research'] = {'limits': L, 'landmark_keys': keys or []}
+            if landmarks is not None:
+                c['features']['landmarks'] = landmarks
+        self.set_config(f)
+
+    def osm_rec(self):
+        return next(r for r in self.recs if r.get('coord_source') == 'osm')
+
+    def bad(self, mutate, needle):
+        r = copy.deepcopy(self.recs)
+        mutate(r)
+        code, out = self.check(r)
+        self.assertEqual(code, 1, out)
+        self.assertIn(needle, out)
+
+    def test_strict_real_data_passes(self):
+        code, out = self.check()
+        self.assertEqual(code, 0, out)
+
+    def test_missing_coord_source(self):
+        self.bad(lambda r: r[0].pop('coord_source'), '缺少欄位 coord_source')
+
+    def test_bad_coord_source_value(self):
+        self.bad(lambda r: r[0].update(coord_source='google'), 'coord_source 須為')
+
+    def test_missing_coord_ref(self):
+        self.bad(lambda r: r[0].pop('coord_ref'), '缺少欄位 coord_ref')
+
+    def test_osm_ref_bad_format(self):
+        def m(r):
+            x = next(y for y in r if y['coord_source'] == 'osm')
+            x['coord_ref'] = 'abc123'
+        self.bad(m, 'OSM 物件代號')
+
+    def test_osm_ref_unknown(self):
+        def m(r):
+            x = next(y for y in r if y['coord_source'] == 'osm')
+            x['coord_ref'] = 'n1'
+        self.bad(m, '不在 candidates.json')
+
+    def test_osm_distance_50_vs_51(self):
+        with open(os.path.join(CITY_SRC, 'data', 'poi', 'candidates.json'), encoding='utf-8') as f:
+            cands = {c['osm']: c for c in json.load(f)}
+        r = copy.deepcopy(self.recs)
+        x = next(y for y in r if y['coord_source'] == 'osm')
+        c = cands[x['coord_ref']]
+        x['lat'], x['lng'] = c['lat'] + _meters_lat(49), c['lng']
+        self.assertEqual(self.check(r)[0], 0)
+        x['lat'] = c['lat'] + _meters_lat(51)
+        code, out = self.check(r)
+        self.assertEqual(code, 1, out)
+        self.assertIn('超過 50 m', out)
+
+    def test_official_ref_must_be_https(self):
+        def m(r):
+            x = next(y for y in r if y['coord_source'] == 'official')
+            x['coord_ref'] = 'http://www.taiwan.net.tw/x'
+        self.bad(m, 'official')
+
+    def test_google_in_sources(self):
+        self.bad(lambda r: r[0]['sources'].append({'url': 'https://www.google.com/maps/place/x', 'title': 't', 'accessed': '2026-12-07'}),
+                 'Google')
+
+    def test_google_short_link_in_coord_ref(self):
+        def m(r):
+            x = next(y for y in r if y['coord_source'] == 'official')
+            x['coord_ref'] = 'https://maps.app.goo.gl/abc'
+        self.bad(m, 'coord_ref 為 Google')
+
+    def test_google_in_name_en_source(self):
+        def m(r):
+            r[0]['name_en'] = 'Mazu Temple'
+            r[0]['name_en_source'] = {'url': 'https://g.page/x', 'title': 't', 'publisher': 'p', 'accessed': '2026-12-07'}
+        self.bad(m, 'name_en_source.url 為 Google')
+
+    def test_non_google_host_with_google_in_path_passes(self):
+        r = copy.deepcopy(self.recs)
+        r[0]['sources'][0]['url'] = 'https://example.tw/google-maps-tips'
+        self.assertEqual(self.check(r)[0], 0)
+
+    def test_osm_only_source(self):
+        def m(r):
+            r[0]['sources'] = [{'url': 'https://www.openstreetmap.org/node/1', 'title': 't', 'accessed': '2026-12-07'}]
+        self.bad(m, '不能當唯一來源')
+
+    def test_subcategory_enum(self):
+        self.bad(lambda r: r[0].update(subcategory='castle'), 'subcategory 須為')
+        r = copy.deepcopy(self.recs)
+        r[0]['subcategory'] = 'harbor'
+        self.assertEqual(self.check(r)[0], 0)
+
+    def test_limits_from_config(self):
+        self.limits(lambda L: L.update(max_total=24))
+        code, out = self.check()
+        self.assertEqual(code, 1)
+        self.assertIn('總數 25 不在 20 至 24', out)
+        self.limits(lambda L: L.update(min_total=26, max_total=40))
+        self.assertIn('總數 25 不在 26 至 40', self.check()[1])
+
+    def test_limits_min_spot_food_district_from_config(self):
+        self.limits(lambda L: L.update(min_spot=99))
+        self.assertIn('至少 99', self.check()[1])
+        self.limits(lambda L: L.update(min_food=99))
+        self.assertIn('美食（food）6 筆，至少 99', self.check()[1])
+        self.limits(lambda L: L.update(min_per_district=99))
+        self.assertIn('至少 99', self.check()[1])
+
+    def test_min_per_piece(self):
+        self.limits(lambda L: L.update(min_per_piece={'南竿': 99}))
+        code, out = self.check()
+        self.assertEqual(code, 1)
+        self.assertIn('「南竿」塊只有 7 筆，至少 99', out)
+        self.limits(lambda L: L.update(min_per_piece={'南竿': 7}))
+        self.assertEqual(self.check()[0], 0)
+
+    def test_featured_needs_landmarks_and_key(self):
+        slug = self.recs[0]['slug']
+        r = copy.deepcopy(self.recs)
+        r[0]['featured'] = True
+        self.limits(lambda L: None, landmarks=True, keys=[slug])
+        self.assertEqual(self.check(r)[0], 0)
+        self.limits(lambda L: None, landmarks=False, keys=[slug])
+        self.assertIn('featured 一律 false', self.check(r)[1])
+        self.limits(lambda L: None, landmarks=True, keys=['other'])
+        self.assertIn('featured 一律 false', self.check(r)[1])
+
+    def test_transport_category_strict_only(self):
+        r = copy.deepcopy(self.recs)
+        r[0]['category'] = 'transport'
+        self.assertEqual(self.check(r)[0], 0)
+        self.set_config(lambda c: c.pop('research'))
+        code, out = self.check(r)
+        self.assertEqual(code, 1)
+        self.assertIn('category transport', out)
+
+    def test_legacy_city_ignores_new_checks(self):
+        """未設 research 區段：缺 coord_source、Google 網址、不明 subcategory 都不報錯（舊行為不變）。"""
+        self.set_config(lambda c: c.pop('research'))
+        r = copy.deepcopy(self.recs)
+        for x in r:
+            x.pop('coord_source', None)
+            x.pop('coord_ref', None)
+        r[0]['sources'][0]['url'] = 'https://www.google.com/maps/x'
+        r[0]['subcategory'] = 'castle'
+        self.assertEqual(self.check(r)[0], 0)
+
+    def _exempt(self, slugs):
+        def f(c):
+            c['research']['legacy_coord_exempt'] = slugs
+        self.set_config(f)
+
+    def test_legacy_exempt_slug_without_coord_passes(self):
+        r = copy.deepcopy(self.recs)
+        x = r[3]
+        x.pop('coord_source')
+        x.pop('coord_ref')
+        self._exempt([x['slug']])
+        code, out = self.check(r)
+        self.assertEqual(code, 0, out)
+
+    def test_non_exempt_slug_without_coord_fails(self):
+        r = copy.deepcopy(self.recs)
+        x = r[3]
+        x.pop('coord_source')
+        x.pop('coord_ref')
+        self._exempt([r[4]['slug']])
+        code, out = self.check(r)
+        self.assertEqual(code, 1, out)
+        self.assertIn('缺少欄位 coord_source', out)
+
+    def test_exempt_list_unknown_slug_fails(self):
+        self._exempt(['no-such-slug'])
+        code, out = self.check()
+        self.assertEqual(code, 1, out)
+        self.assertIn('no-such-slug', out)
+
+    def test_exempt_slug_with_google_url_still_fails(self):
+        r = copy.deepcopy(self.recs)
+        x = r[3]
+        x.pop('coord_source')
+        x.pop('coord_ref')
+        x['sources'].append({'url': 'https://www.google.com/maps/place/x', 'title': 't', 'accessed': '2026-12-08'})
+        self._exempt([x['slug']])
+        code, out = self.check(r)
+        self.assertEqual(code, 1, out)
+        self.assertIn('Google', out)
+
+    def test_food_requires_operating_evidence(self):
+        def m(r):
+            f = next(x for x in r if x['kind'] == 'food')
+            del f['operating_evidence']
+        self.bad(m, 'operating_evidence')
 
 
 class DraftTest(Base):

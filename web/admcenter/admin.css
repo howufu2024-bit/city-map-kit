@@ -75,3 +75,9 @@ button.switch[aria-checked="true"] { background: #d7f1ea; border-color: var(--mi
   dl.kv { grid-template-columns: 1fr; }
   dl.kv dt { margin-top: 4px; }
 }
+
+/* 密碼欄位的顯示／隱藏按鈕（web/js/pw-reveal.js） */
+.pw-wrap { position: relative; display: block; }
+.pw-wrap > input { width: 100%; box-sizing: border-box; padding-right: 48px; }
+.pw-toggle { position: absolute; top: 50%; right: 2px; transform: translateY(-50%); min-height: 40px; width: 44px; padding: 0; border: 0; background: transparent; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; }
+.pw-toggle:hover, .pw-toggle:focus-visible { color: inherit; }

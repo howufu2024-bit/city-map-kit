@@ -23,6 +23,9 @@ const SUBCOMMAND_REMOTE = Object.fromEntries(Object.entries(RULES.subcommand_rem
 const URL_COMMANDS = Object.fromEntries(Object.entries(RULES.url_commands ?? {}).map(([k, v]) => [k.toLowerCase(), lowerList(v)]));
 const ARGV_CONTAINS = lowerList(RULES.argv_contains);
 
+// 允許在 real 模式放行遠端指令的呼叫端（仍須同時有 --apply 與 CLOUD_APPLY=1）
+export const ALLOWED_CALLERS = new Set(["cloud.mjs apply", "recover-admin.mjs apply"]);
+
 export class RemoteDenied extends Error {
   constructor(why) {
     super(`遠端指令被拒：${why}`);
@@ -204,7 +207,7 @@ export function createRunner(options = {}) {
       }
       // shell 包裝連三項閘門都不放行（cloud.mjs 不使用 shell）
       if (isShellWrapper(argv) && !isAllowedShell(argv, options.allowShell)) throw new RemoteDenied("shell 包裝一律拒絕（未列入本機白名單）");
-      if (options.caller !== "cloud.mjs apply") throw new RemoteDenied("只有 cloud.mjs apply 可以執行遠端指令");
+      if (!ALLOWED_CALLERS.has(options.caller)) throw new RemoteDenied("只有 cloud.mjs apply 與 recover-admin.mjs apply 可以執行遠端指令");
       if (options.apply !== true) throw new RemoteDenied("命令列缺少 --apply");
       if (env.CLOUD_APPLY !== "1") throw new RemoteDenied("環境變數 CLOUD_APPLY 不是 1");
     }

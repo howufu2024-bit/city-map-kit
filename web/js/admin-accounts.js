@@ -2,6 +2,7 @@
 // 所有來自後端與使用者的文字一律用 textContent 或 value 設定，不使用 innerHTML（規則同 admin.js）。
 // 後端端點見 worker/src/api-admin-accounts.js。由 admin.js 匯入，傳入它的 api、el、toast，避免重複實作。
 import { validateCredentials } from "./auth-core.js";
+import { revealable } from "./pw-reveal.js";
 
 const METHOD_ZH = { password: "帳號密碼", line: "LINE", google: "Google" };
 const REG_OPTIONS = [
@@ -173,7 +174,7 @@ export async function renderAccounts(box, api, el, toast) {
   el("div", { class: "two" },
     el("label", { class: "f" }, el("span", { text: "帳號名稱" }), cu),
     el("label", { class: "f" }, el("span", { text: "顯示名稱" }), cd)),
-  el("label", { class: "f" }, el("span", { text: "初始密碼（8 至 128 個字元）" }), cp),
+  el("label", { class: "f" }, el("span", { text: "初始密碼（8 至 128 個字元）" }), revealable(cp)),
   el("div", { class: "actions" }, el("button", { type: "submit", text: "建立帳號" })), cMsg);
 
   box.replaceChildren(

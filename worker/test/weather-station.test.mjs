@@ -75,3 +75,69 @@ test("38 區都有中心座標；距離計算合理", () => {
   const km = distKm(DISTRICT_CENTERS["新興區"], DISTRICT_CENTERS["旗津區"]);
   assert.ok(km > 2 && km < 6, String(km));
 });
+
+// ── 步驟 6 新增：區中心座標改讀城市設定（以下為新增案例，上方原有案例未動） ──
+import { execFileSync, spawnSync } from "node:child_process";
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync, mkdirSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, dirname, basename } from "node:path";
+import { fileURLToPath } from "node:url";
+import { buildCityJs } from "../../tools/platform/build_city_js.mjs";
+
+const REPO = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+const BASE_COMMIT = "4b895ee"; // 步驟 6 之前的 HEAD，weather.js 內建區中心表的舊版
+
+test("未設 district_centers 的城市：DISTRICT_CENTERS 與改動前 weather.js 的表完全相同", (t) => {
+  let old;
+  try {
+    old = execFileSync("git", ["show", `${BASE_COMMIT}:worker/src/weather.js`], { cwd: REPO, encoding: "utf8" });
+  } catch {
+    return t.skip(`找不到 ${BASE_COMMIT}（淺層複本或公開版）`);
+  }
+  const m = old.match(/DISTRICT_CENTERS = (\{[\s\S]*?\n\});/);
+  assert.ok(m, "舊檔解析不到區中心表");
+  const oldTable = new Function(`return ${m[1]};`)();
+  assert.equal(Object.keys(oldTable).length, 38);
+  assert.deepEqual(DISTRICT_CENTERS, oldTable);
+});
+
+test("parseObservation 的 centers 參數：依傳入的表算距離，不傳時與預設表結果相同", () => {
+  const a = st("甲站", "仁武區", 22.7, 120.35);
+  const b = st("乙站", "前鎮區", 22.595, 120.32);
+  // 新興區沒有自己的測站：預設表（新興區 22.631, 120.306）離乙站較近
+  assert.equal(parseObservation(obs(a, b), "新興區").station, "乙站");
+  assert.equal(parseObservation(obs(a, b), "新興區", DISTRICT_CENTERS).station, "乙站");
+  // 改傳把新興區中心移到仁武的表：改選甲站
+  assert.equal(parseObservation(obs(a, b), "新興區", { 新興區: [22.7, 120.35] }).station, "甲站");
+  // 表內沒有該區：沒有中心座標，無法比距離
+  assert.equal(parseObservation(obs(a, b), "新興區", {}), null);
+});
+
+test("連江縣設定：四鄉中心座標表齊全且落在城市範圍內，傳給 parseObservation 可算出距離", () => {
+  const cfg = JSON.parse(readFileSync(join(REPO, "cities", "matsu", "city.config.json"), "utf8"));
+  const centers = cfg.weather.district_centers;
+  assert.deepEqual(Object.keys(centers).sort(), [...cfg.admin.districts].sort());
+  const [s, w, n, e] = cfg.bounds;
+  for (const [la, lo] of Object.values(centers)) assert.ok(la >= s && la <= n && lo >= w && lo <= e);
+  // 以高雄縣市設定的測站驗證 centers 被使用：用連江縣的表時，高雄的區名都不在表內
+  assert.equal(parseObservation(obs(GUSHAN), "新興區", centers), null);
+});
+
+test("連江縣設定：組出連江縣的 worker 目錄後，預報與觀測案例全過", () => {
+  const tmp = mkdtempSync(join(tmpdir(), "khmap-matsu-weather-"));
+  try {
+    const cityDir = join(REPO, "cities", "matsu");
+    const w = join(tmp, "worker");
+    cpSync(join(REPO, "worker", "src"), join(w, "src"), { recursive: true, filter: (p) => !/\.bak-/.test(basename(p)) });
+    writeFileSync(join(w, "src", "city.js"), buildCityJs({ cityDir, sitePath: join(cityDir, "site.config.json") }).worker);
+    mkdirSync(join(w, "test"), { recursive: true });
+    cpSync(join(REPO, "worker", "test", "helpers.mjs"), join(w, "test", "helpers.mjs"));
+    cpSync(join(REPO, "worker", "test", "weather-matsu.cases.mjs"), join(w, "test", "weather-matsu.cases.mjs"));
+    const r = spawnSync(process.execPath, ["--test", "--test-reporter=tap", join(w, "test", "weather-matsu.cases.mjs")], { cwd: w, encoding: "utf8", env: { ...process.env, NODE_TEST_CONTEXT: undefined } });
+    assert.equal(r.status, 0, (r.stdout || "") + (r.stderr || ""));
+    assert.match(r.stdout, /# fail 0/);
+    assert.match(r.stdout, /# pass 5/);
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+});

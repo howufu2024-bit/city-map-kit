@@ -45,16 +45,210 @@
       "東引": ["西引"]
     }
   },
+  "weather": {
+    "cwa_dataset": "F-D0047-081",
+    "county": "連江縣",
+    "default_district": "南竿鄉",
+    "mainland_bbox": [25.83, 119.79, 26.49, 120.63],
+    "district_centers": {
+      "南竿鄉": [26.1531, 119.9386],
+      "北竿鄉": [26.2251, 119.9973],
+      "莒光鄉": [25.972, 119.9327],
+      "東引鄉": [26.3668, 120.4904]
+    }
+  },
   "features": {
     "transit": false,
-    "weather": false,
+    "weather": true,
     "theme_roads": false,
-    "vessels": false,
-    "landmarks": false,
+    "vessels": true,
+    "landmarks": true,
     "quiz": false,
     "itineraries": false,
     "stamp_routes": false,
     "routes": false,
     "stamps": false
+  },
+  "vessels": {
+    "airports": [
+      {
+        "id": "lzn",
+        "name": [
+          "南竿機場",
+          "Nangan Airport"
+        ],
+        "lat": 26.159778,
+        "lng": 119.958464,
+        "district": "南竿",
+        "heading_deg": 26.29,
+        "runwayLen": 15.79,
+        "runwayWidth": 0.9,
+        "taxiOffset": 1.0,
+        "keepoutPad": 1.0,
+        "planes": 1
+      },
+      {
+        "id": "mfk",
+        "name": [
+          "北竿機場",
+          "Beigan Airport"
+        ],
+        "lat": 26.224285,
+        "lng": 120.002786,
+        "district": "北竿",
+        "heading_deg": 28.14,
+        "runwayLen": 11.5,
+        "runwayWidth": 0.9,
+        "taxiOffset": 1.0,
+        "keepoutPad": 1.0,
+        "planes": 1
+      }
+    ],
+    "harbors": [
+      {
+        "id": "fuao",
+        "name": [
+          "福澳港",
+          "Fuao Harbor"
+        ],
+        "lat": 26.160267,
+        "lng": 119.943529,
+        "district": "南竿"
+      },
+      {
+        "id": "baisha",
+        "name": [
+          "白沙港",
+          "Baisha Harbor"
+        ],
+        "lat": 26.20531,
+        "lng": 119.96881,
+        "district": "北竿"
+      },
+      {
+        "id": "qingfan",
+        "name": [
+          "青帆港",
+          "Qingfan Harbor"
+        ],
+        "lat": 25.969247,
+        "lng": 119.933685,
+        "district": "西莒"
+      },
+      {
+        "id": "zhongzhu",
+        "name": [
+          "中柱港",
+          "Zhongzhu Harbor"
+        ],
+        "lat": 26.363954,
+        "lng": 120.484367,
+        "district": "東引"
+      }
+    ],
+    "routes": [
+      {
+        "id": "nb",
+        "from": "fuao",
+        "to": "baisha",
+        "loop": false,
+        "via": []
+      },
+      {
+        "id": "nj",
+        "from": "fuao",
+        "to": "qingfan",
+        "loop": false,
+        "via": []
+      },
+      {
+        "id": "nd",
+        "from": "fuao",
+        "to": "zhongzhu",
+        "loop": false,
+        "via": []
+      }
+    ],
+    "boats": [
+      {
+        "id": "nb-ferry-1",
+        "kind": "ferry",
+        "route": "nb",
+        "speed": 1.3,
+        "phase": 0,
+        "name": [
+          "南北竿交通船",
+          "Nangan-Beigan Ferry"
+        ]
+      },
+      {
+        "id": "nb-ferry-2",
+        "kind": "ferry",
+        "route": "nb",
+        "speed": 1.3,
+        "phase": 0.5,
+        "name": [
+          "南北竿交通船",
+          "Nangan-Beigan Ferry"
+        ]
+      },
+      {
+        "id": "nj-ferry",
+        "kind": "ferry",
+        "route": "nj",
+        "speed": 1.3,
+        "phase": 0.25,
+        "name": [
+          "莒光交通船",
+          "Nangan-Juguang Ferry"
+        ]
+      },
+      {
+        "id": "nd-ferry",
+        "kind": "ferry",
+        "route": "nd",
+        "speed": 1.3,
+        "phase": 0.6,
+        "name": [
+          "南竿東引客船",
+          "Nangan-Dongyin Ferry"
+        ]
+      }
+    ]
+  },
+  "placement": {
+    "landmark_footprint": {
+      "dongyong-lighthouse": 2.6,
+      "dongju-lighthouse": 2.6,
+      "mazu-giant-statue": 2.4,
+      "qinbi-village": 3.2,
+      "beihai-tunnel-nangan": 2.6,
+      "tunnel-88": 2.2
+    }
+  },
+  "meta_notes": [
+    "港口採官方座標，未用 OSM ferry 資料（Overpass 故障，2026-12-08 User 裁決）：福澳港取國家文化記憶庫，白沙港、青帆港、中柱港取交通部觀光署觀光多媒體資料庫，座標與出處見研究檔 coord_ref。",
+    "機場座標為民航局 eAIP AD 2.12 兩端門檻座標的中點，跑道方位 heading_deg 為 eAIP 真方位 TRUE BRG（RWY 03）；跑道方位與港口座標皆採官方資料，未用 OSM（Overpass 故障，2026-12-08 User 裁決）。原始抄錄存 data/raw/vessels-official.json。",
+    "港口與機場英文名查無官方來源，採 layout.piece_en 加 Harbor 或 Airport。航線為示意，通往莒光的航線取西莒青帆港（單月班次先西後東），via 留空由 build_vessel_routes 繞島。"
+  ],
+  "research": {
+    "limits": {
+      "min_total": 92,
+      "max_total": 120,
+      "min_spot": 60,
+      "min_food": 30,
+      "min_per_district": 12,
+      "min_per_piece": { "南竿": 28, "北竿": 21, "大坵": 1, "東莒": 11, "西莒": 8, "東引": 23 },
+      "cover_min_area_km2": 2.0
+    },
+    "landmark_keys": {
+      "dongyong-lighthouse": "dongyong-lighthouse",
+      "dongju-lighthouse": "dongju-lighthouse",
+      "mazu-giant-statue": "mazu-giant-statue",
+      "qinbi-village": "qinbi-village",
+      "beihai-tunnel-nangan": "beihai-tunnel-nangan",
+      "tunnel-88": "tunnel-88"
+    },
+    "legacy_coord_exempt": ["chaoqun-jiguangbing"]
   }
 }

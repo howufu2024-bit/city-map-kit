@@ -13,7 +13,7 @@ import { createUI, createWeatherCard } from "../ui.js";
 import { buildAnimals } from "../animals.js";
 import { buildTrains } from "../trains.js";
 import { buildVessels } from "../vessels.js";
-import { airportLayout } from "../vessel-data.js";
+import { airportLayouts, clearKeepout } from "../vessel-data.js";
 import { noRail, noTrains, noVessels, noStamps } from "../stubs.js";
 import { createSpeech } from "../engine/speech.js";
 import { tr, EN, districtName, poiName, registerIslands, WEATHER_TXT } from "../i18n.js";
@@ -129,7 +129,10 @@ registerModule({
         rail.setDistance(dist);
       },
     });
-    return { labels: rail.labels, keepout: CITY.features?.vessels ? airportLayout(scene0).keepout : [] };
+    // 機場清空範圍：引擎的裝飾建置只收一個範圍，第一座機場的範圍交給引擎，其餘機場的範圍直接從裝飾資料清掉（單座機場時與改前相同）
+    const boxes = CITY.features?.vessels ? airportLayouts(scene0).map((l) => l.keepout) : [];
+    if (boxes.length > 1) ctx.data.decor = clearKeepout(ctx.data.decor, boxes.slice(1));
+    return { labels: rail.labels, keepout: boxes.length ? boxes[0] : [] };
   },
 
   // 序 10：集章與到場集章（導覽的集章鈕在引擎建導覽時掛上）
@@ -256,7 +259,7 @@ registerModule({
     await nextFrame();
     const animals = buildAnimals({ scene, data, float, hills: terrain.hills, camera, rails: CITY.features?.transit ? scene0.rail : [] });
     const trains = CITY.features?.transit ? buildTrains({ scene, data, float }) : noTrains();
-    const vessels = CITY.features?.vessels ? buildVessels({ scene, data: scene0, float }) : noVessels();
+    const vessels = CITY.features?.vessels ? buildVessels({ scene, data: scene0, float, decor: ctx.data.decor }) : noVessels();
     const speech = createSpeech(scene, { panels: UI_PANELS });
     // ── 推薦路線（預設隱藏）與天氣效果 ──
     const routeData = await routesP;

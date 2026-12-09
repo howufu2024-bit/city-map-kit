@@ -48,37 +48,7 @@ def discover_areas(research=None):
 
 AREAS = discover_areas()
 
-# category -> 3D 類別模型代碼（12 種：stall shop cafe icecart temple park tower museum market beach mountain oldstreet）
-MODEL_MAP = {
-    # food
-    'breakfast': 'shop',
-    'snack': 'stall',
-    'noodle': 'stall',
-    'rice': 'shop',
-    'seafood': 'shop',
-    'hotpot': 'shop',
-    'dessert': 'cafe',
-    'ice': 'icecart',
-    'cafe': 'cafe',
-    'drink': 'stall',
-    'bakery': 'shop',
-    'restaurant': 'shop',
-    # spot
-    'landmark': 'tower',
-    'museum': 'museum',
-    'art': 'museum',
-    'park': 'park',
-    'temple': 'temple',
-    'historic': 'oldstreet',
-    'beach': 'beach',
-    'viewpoint': 'mountain',
-    'market': 'market',
-    'nightmarket': 'market',
-    'shopping': 'shop',
-    'nature': 'park',
-}
-FOOD_CATS = ['breakfast', 'snack', 'noodle', 'rice', 'seafood', 'hotpot', 'dessert', 'ice', 'cafe', 'drink', 'bakery', 'restaurant']
-SPOT_CATS = ['landmark', 'museum', 'art', 'park', 'temple', 'historic', 'beach', 'viewpoint', 'market', 'nightmarket', 'shopping', 'nature']
+from categories import MODEL_MAP, FOOD_CATS, SPOT_CATS  # noqa: E402  類別與模型對應表（共用模組）
 
 # featured 地標的手工建模代號（slug 去掉 aN- 前綴後的預設值可被此表覆寫）
 LANDMARK_KEYS = dict(RESEARCH_CFG.get('landmark_keys', {}))
