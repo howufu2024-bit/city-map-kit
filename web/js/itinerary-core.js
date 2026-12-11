@@ -22,7 +22,8 @@ export const FERRY_ID = "gushan-qijin";
 export function itineraryToRoute(it) {
   const stops = [];
   it.schedule.forEach((s, i) => {
-    if (i > 0 && s.from?.mode === "ferry") stops.push({ ferry: FERRY_ID });
+    // 渡輪段的 from.route 指定 walknet.ferries 的航線 id；沒寫時沿用單一航段 FERRY_ID（walknet.ferry）
+    if (i > 0 && s.from?.mode === "ferry") stops.push({ ferry: s.from.route ?? FERRY_ID });
     stops.push({ poi: s.poi });
   });
   return { ...it, day: true, stops };

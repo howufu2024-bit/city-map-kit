@@ -112,14 +112,17 @@ export function openText(st) {
   }
 }
 
-const NDIST = CITY.order.districts.length;
+// 集章單位：數量與單位字（city.config.json 的 stamps.districts、stamps.unit；未設時為 order.districts 與「區」「district」）
+const NDIST = (CITY.stamps?.districts ?? CITY.order.districts).length;
+const UNIT = CITY.stamps?.unit ?? { zh: "區", en: "district" };
+const UNIT_A = /^[aeiou]/i.test(UNIT.en) ? "an" : "a";
 // N5 闖關集章的介面文字：[中文, 英文]；含 {n} 等佔位符的用 stText(key, {n: 3}) 帶入
 const STAMP_TEXT = {
   btn: ["集章", "Stamps"],
-  btnLabel: [`打開集章冊：到場打卡集章、主題路線與 ${NDIST} 區知識章`, `Open the stamp book: on-site check-in stamps, routes and ${NDIST} district quiz stamps`],
+  btnLabel: [`打開集章冊：到場打卡集章、主題路線與 ${NDIST} ${UNIT.zh}知識章`, `Open the stamp book: on-site check-in stamps, routes and ${NDIST} ${UNIT.en} quiz stamps`],
   title: [`${SITE.city.zh}集章冊`, `${SITE.city.en} stamp book`],
   count: ["已集 {n} / {total} 章", "{n} of {total} stamps"],
-  hint: ["選一區答題，答對就蓋章。", "Pick a district and answer a question to earn its stamp."],
+  hint: [`選一${UNIT.zh}答題，答對就蓋章。`, `Pick ${UNIT_A} ${UNIT.en} and answer a question to earn its stamp.`],
   close: ["關閉", "Close"],
   cellGot: ["{name}：已蓋章，點選可重溫題目", "{name}: stamped. Open to review the question."],
   cellNone: ["{name}：未蓋章，點選挑戰", "{name}: not stamped yet. Open to take the challenge."],
@@ -154,7 +157,7 @@ const STAMP_TEXT = {
   certDone: ["證書已產生，請查看下載項目", "Certificate created. Check your downloads."],
   certFail: ["這個瀏覽器無法產生證書圖片", "This browser could not create the certificate image."],
   certTitle: [`${SITE.city.zh}集章證書`, `${SITE.city.en} Stamp Certificate`],
-  certTitleFull: ["全區制霸", `All ${NDIST} districts conquered`],
+  certTitleFull: [`全${UNIT.zh}制霸`, `All ${NDIST} ${UNIT.en}s conquered`],
   certName: ["{name} 的集章證書", "{name}'s stamp certificate"],
   certProgress: ["已集 {n} / {total} 章", "{n} / {total} stamps collected"],
   certDate: ["日期：{date}", "Date: {date}"],

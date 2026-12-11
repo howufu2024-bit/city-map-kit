@@ -6,22 +6,11 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { cityDataDir } from "./city_data_dir.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
-// 城市資料目錄：--city 或 CITY_DIR 指定的城市包，否則 site.config.json 的 id 對應的城市包，再否則專案的 data/（路徑相對城市包目錄，同 tools/geo/city.py）
-function dataDir(argv) {
-  const i = argv.indexOf("--city");
-  let dir = i >= 0 ? argv[i + 1] : process.env.CITY_DIR;
-  if (!dir && existsSync(join(ROOT, "site.config.json"))) {
-    const d = join(ROOT, "cities", JSON.parse(readFileSync(join(ROOT, "site.config.json"), "utf8")).id);
-    if (existsSync(join(d, "city.config.json"))) dir = d;
-  }
-  if (!dir) return join(ROOT, "data");
-  dir = resolve(ROOT, dir);
-  const cfg = JSON.parse(readFileSync(join(dir, "city.config.json"), "utf8"));
-  return resolve(dir, cfg.data_dir ?? "data");
-}
+const dataDir = (argv) => cityDataDir(argv, ROOT);
 
 const PLACE = [["island_id", "island_id"], ["isl", "isl"], ["wx", "x"], ["wz", "z"], ["rx", "rx"], ["rz", "rz"], ["snapped", "snapped"], ["moved_m", "moved_m"], ["scale", "scale"], ["rot", "rot"], ["footprint", "footprint"], ["alt", "alt"], ["cls", "cls"], ["road", "road"], ["chain", "chain"], ["side", "side"], ["pin", "pin"], ["group", "group"]];
 const CONTENT = ["category", "featured", "landmark_key"];

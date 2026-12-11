@@ -10,29 +10,43 @@
 // 5. 交通：mode 在 ITINERARY.modes；估計分鐘不得快過兩站真實直線距離所需（步行 100 m/分、捷運輕軌 700 m/分、渡輪 500 m/分、
 //    公車 900 m/分、開車 1500 m/分）；渡輪段兩站必須在不同浮島；步行段在地圖路網上必須連通且繞路比不超過 DETOUR_MAX。
 // 6. 地圖路線：行程轉成路線（itineraryToRoute）後能由 buildRoute 建出折線（非步行的長途段允許不連通，折線直接連線）。
-// 用法：node tools/routes/check_itineraries.mjs [--file 另一份行程 json]（全部通過 exit 0，否則 exit 1）
+// 7. 城市設定（city.config.json 的 research.itineraries，只有設定的城市才啟用）：行程數上下限 min_count、max_count；
+//    有 ferries 時渡輪段嚴格檢查：from.route 在 ferries 與 walknet.ferries、from.min 等於官方航程 minutes、上一站與下一站恰為 ends 兩個港口景點
+//    （方向不限）、兩個港口站 stay 不少於 10 分鐘、上一站離開不早於 window 起點、船班出發（抵達減 from.min）不晚於 window 終點，
+//    航線的 source 為 https 網址且主機符合 research.quiz.source_hosts、checked 為 YYYY-MM-DD。
+// 用法：node tools/routes/check_itineraries.mjs [--city <城市目錄>] [--file 另一份行程 json]（全部通過 exit 0，否則 exit 1）
+//       未指定 --city 時依序取環境變數 CITY_DIR、site.config.json 的 id 對應的城市包、專案的 data/（同 tools/platform/build_items.mjs）
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { join, resolve } from "node:path";
 import { createNet } from "../../web/js/walk-core.js";
 import { buildRoute, createRouteGraph } from "../../web/js/route-core.js";
 import { itineraryToRoute, toMin, fmtMin, leaveMin } from "../../web/js/itinerary-core.js";
 import { ITINERARY } from "../../web/js/config.js";
+import { cityConfig, cityDataDir } from "../platform/city_data_dir.mjs";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const load = (p) => JSON.parse(readFileSync(p, "utf8"));
 const argFile = process.argv.indexOf("--file");
-const file = argFile > 0 ? process.argv[argFile + 1] : root + "data/itineraries.json";
-const seed = load(root + "data/poi/seed.json");
-const scene = load(root + "data/poi/poi-scene.json");
-const hoursAll = load(root + "data/poi/hours.json").items;
-const walk = load(root + "data/geo/walknet.json");
-const geo = load(root + "data/geo/scene.json");
+const dataDir = cityDataDir(process.argv, root);
+// 專案的 data/ 沿用原本的路徑寫法（輸出第一行的檔案路徑不變）；其他城市用其資料目錄
+const dp = resolve(dataDir) === resolve(root, "data") ? root + "data/" : join(dataDir, "/");
+const cfg = cityConfig(process.argv, root);
+const research = cfg.research?.itineraries ?? null;
+const file = argFile > 0 ? process.argv[argFile + 1] : dp + "itineraries.json";
+const seed = load(dp + "poi/seed.json");
+const scene = load(dp + "poi/poi-scene.json");
+const hoursAll = load(dp + "poi/hours.json").items;
+const walk = load(dp + "geo/walknet.json");
+const geo = load(dp + "geo/scene.json");
 const { itineraries } = load(file);
 
 const SPEED = { walk: 100, metro: 700, lrt: 700, ferry: 500, bus: 900, drive: 1500 };
 const DETOUR_MAX = 4;
-const MIN_COUNT = 6;
-const MAX_COUNT = 10;
+const MIN_COUNT = research?.min_count ?? 6;
+const MAX_COUNT = research?.max_count ?? 10;
+const PORT_STAY_MIN = 10; // 渡輪段兩端港口站至少停留分鐘（候船、下船）
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const CJK = /[㐀-鿿＀-￯　-〿]/;
 const URL_RE = /^https?:\/\/[^\s]+$/;
 const HHMM = /^\d{1,2}:\d{2}$/;
@@ -45,6 +59,34 @@ const errors = [];
 const fail = (id, msg) => errors.push(`${id}: ${msg}`);
 const say = (s) => process.stdout.write(s + "\n");
 const str = (v) => typeof v === "string" && v.trim().length > 0;
+
+const ferries = research?.ferries ?? null;
+if (research && research.ferries !== undefined) {
+  const hosts = cfg.research?.quiz?.source_hosts ?? [];
+  if (!ferries || typeof ferries !== "object" || Array.isArray(ferries) || !Object.keys(ferries).length) fail("設定", "research.itineraries.ferries 須為非空物件");
+  else for (const [rid, fe] of Object.entries(ferries)) {
+    const tag = `ferries.${rid}`;
+    if (!Number.isInteger(fe.minutes) || fe.minutes <= 0) fail("設定", `${tag}.minutes 須為正整數`);
+    if (!Array.isArray(fe.ends) || fe.ends.length !== 2 || fe.ends[0] === fe.ends[1] || fe.ends.some((x) => !seedById.has(x) || !sceneById.has(x))) fail("設定", `${tag}.ends 須為 seed 與 poi-scene 內兩個不同的港口景點 id`);
+    if (!Array.isArray(fe.window) || fe.window.length !== 2 || fe.window.some((t) => !HHMM.test(t || "")) || toMin(fe.window[0]) >= toMin(fe.window[1])) fail("設定", `${tag}.window 須為 ["HH:MM", "HH:MM"] 且起點早於終點`);
+    let host = null;
+    try { host = new URL(fe.source).hostname; } catch { /* 下方報錯 */ }
+    if (!host || !/^https:$/.test(new URL(fe.source).protocol)) fail("設定", `${tag}.source 須為 https 網址`);
+    else if (/(^|\.)(google\.[a-z.]+|goo\.gl|g\.page|g\.co)$/i.test(host)) fail("設定", `${tag}.source 不得為 Google 網域`);
+    else if (!hosts.some((h) => host === h.replace(/^\./, "") || host.endsWith(h.startsWith(".") ? h : "." + h))) fail("設定", `${tag}.source 主機 ${host} 不在 research.quiz.source_hosts`);
+    if (!DATE_RE.test(fe.checked || "") || Number.isNaN(Date.parse(fe.checked))) fail("設定", `${tag}.checked 須為有效的 YYYY-MM-DD`);
+    const wf = walk.ferries?.[rid];
+    if (!wf) fail("設定", `${tag} 不在 walknet.ferries（請重跑 build_walknet.py）`);
+    else {
+      if (!Array.isArray(wf.pts) || wf.pts.length < 2) fail("設定", `walknet.ferries.${rid}.pts 少於 2 點`);
+      if (Array.isArray(fe.ends)) {
+        const isls = fe.ends.map((x) => sceneById.get(x)?.isl);
+        if (isls[0] === isls[1]) fail("設定", `${tag}.ends 兩港口在同一座浮島`);
+        else if (!(wf.a?.isl === isls[0] && wf.b?.isl === isls[1]) && !(wf.a?.isl === isls[1] && wf.b?.isl === isls[0])) fail("設定", `walknet.ferries.${rid} 兩端浮島與 ${tag}.ends 不符`);
+      }
+    }
+  }
+}
 
 function haversine(a, b) {
   const R = 6371000;
@@ -156,6 +198,24 @@ for (const it of itineraries) {
         if (pa && pb && pa.isl === pb.isl) fail(id, `${tag} 渡輪段兩站在同一座浮島`);
       }
     }
+    // 7. 渡輪段（城市設定 research.itineraries 存在時）：只能是官方航線的港對港，航程與班次時段依官方
+    if (i > 0 && f?.mode === "ferry" && research) {
+      const fe = f.route && ferries ? ferries[f.route] : null;
+      if (!ferries) fail(id, `${tag} 有渡輪段但 research.itineraries 沒有 ferries 設定`);
+      else if (!str(f.route)) fail(id, `${tag} 渡輪段缺 from.route`);
+      else if (!fe) fail(id, `${tag} from.route「${f.route}」不在 research.itineraries.ferries`);
+      else {
+        if (!walk.ferries?.[f.route]) fail(id, `${tag} from.route「${f.route}」不在 walknet.ferries`);
+        if (f.min !== fe.minutes) fail(id, `${tag} 渡輪 from.min ${f.min} 不等於官方航程 ${fe.minutes} 分鐘`);
+        const prev = sch[i - 1];
+        if (prev.poi === s.poi || !fe.ends?.includes(prev.poi) || !fe.ends?.includes(s.poi)) fail(id, `${tag} 渡輪段上一站 ${prev.poi} 與下一站 ${s.poi} 必須是兩個港口 ${fe.ends?.join("、")}`);
+        for (const port of [prev, s]) if (!(port.stay >= PORT_STAY_MIN)) fail(id, `${tag} 港口站 ${port.poi} stay ${port.stay} 少於 ${PORT_STAY_MIN} 分鐘`);
+        if (Array.isArray(fe.window) && prevLeave >= 0) {
+          if (prevLeave < toMin(fe.window[0])) fail(id, `${tag} 上一站離開 ${fmtMin(prevLeave)} 早於首班船 ${fe.window[0]}`);
+          if (arrive - f.min > toMin(fe.window[1])) fail(id, `${tag} 船班出發 ${fmtMin(arrive - f.min)} 晚於末班船 ${fe.window[1]}`);
+        }
+      }
+    }
 
     // 3. 用餐時段
     if (s.meal !== undefined) {
@@ -193,7 +253,17 @@ for (const it of itineraries) {
   // 6. 地圖路線
   if (!sch.every((s) => sceneById.has(s.poi))) continue;
   const route = itineraryToRoute(it);
-  const res = buildRoute(G, walk, sceneById, route);
+  let res;
+  try {
+    res = buildRoute(G, walk, sceneById, route);
+  } catch (e) {
+    // 城市只有 walknet.ferries、沒有舊式 walknet.ferry 時，舊版 route-core 無法建渡輪折線；渡輪段已由上方第 7 項檢查，這裡只略過折線建構
+    if (sch.some((s, i) => i > 0 && s.from?.mode === "ferry") && !walk.ferry?.a && walk.ferries) {
+      say(`   地圖折線略過：route-core 尚不支援 walknet.ferries（${e.message}）`);
+      continue;
+    }
+    throw e;
+  }
   res.legs.forEach((leg, k) => {
     const s = sch[k + 1];
     const a = sceneById.get(leg.from);

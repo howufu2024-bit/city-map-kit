@@ -802,6 +802,24 @@ def main():
     route = LineString([ferry['a']['dock'], ferry['b']['dock']]) if ferry else None  # 設定無 ferries 時不畫航線
     crosses = [v['name'] for v in islands.values() if v['poly'].intersects(route)] if route is not None else []
 
+    # ── 資料航線（decor.json 的 vessel_routes，build_vessel_routes.py 寫入）：往返航線（非環形）各寫一筆 ferries，供行程渡輪段使用 ──
+    # a、b 為航線兩端：isl = 離端點最近的浮島，dock = 航線端點，shore = 該浮島上離 dock 最近的 walknet 節點（輸出節點）。pts 抄 vessel_routes。沒有 vessel_routes 時不寫 ferries。
+    ferries = {}
+    for rid, vr in (decor.get('vessel_routes') or {}).items():
+        if vr.get('loop') or len(vr.get('pts', [])) < 2:
+            continue
+        ends = {}
+        for key, dock in (('a', vr['pts'][0]), ('b', vr['pts'][-1])):
+            dpt = Point(dock[0], dock[1])
+            isl_ = min(islands, key=lambda k: (islands[k]['poly'].distance(dpt), k))
+            near = [(math.hypot(nd[0] - dock[0], nd[1] - dock[1]), idx) for idx, nd in enumerate(nodes_out[:explicit_count]) if nd[2] == isl_]
+            if not near:
+                raise SystemExit('build_walknet：航線 %s 端點 %s 所在浮島 %s 沒有 walknet 節點' % (rid, key, islands[isl_]['name']))
+            idx = min(near)[1]
+            ends[key] = {'isl': isl_, 'dock': [dock[0], dock[1]], 'shore': [nodes_out[idx][0], nodes_out[idx][1]]}
+        ends['pts'] = [[p[0], p[1]] for p in vr['pts']]
+        ferries[rid] = ends
+
     # ── 檢查 ──
     check = {
         'nodes': len(nodes_out),
@@ -931,6 +949,7 @@ def main():
         'stops': stops,
         'owners': owners,
         'ferry': ferry,
+        **({'ferries': ferries} if ferries else {}),
         # 軌道下方穿越點：[x, z, 軌道切線 tx, tz, isl]；穿越範圍為沿軌道 ±cross_half、垂直軌道 ±cross_depth 的矩形（前端在此範圍內讓動物壓低身子）
         'crossings': [[r2(c['x']), r2(c['z']), round(c['tx'], 4), round(c['tz'], 4), c['isl']] for c in crossings],
         'cross_half': cor.CROSS_HALF_NET,

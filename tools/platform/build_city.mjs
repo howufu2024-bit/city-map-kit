@@ -9,7 +9,7 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statS
 import { basename, dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderSiteJs } from "./build_site.mjs";
-import { buildCityJs } from "./build_city_js.mjs";
+import { buildCityJs, resolveCity } from "./build_city_js.mjs";
 import { applyAdminTitle, applyBrand, renderManifest } from "./build_brand.mjs";
 import { renderBrandAssets } from "./make_brand.mjs";
 
@@ -83,6 +83,16 @@ export function rewriteIndexHtml(html, srcCfg, dstCfg) {
   return html.replace(/\u0000D(\d+)\u0000/g, (_, i) => stash[Number(i)]);
 }
 
+// 集章鈕（#btn-stamps）的 aria-label、data-en-label 寫死基準城市的 38 區（web/index.html）：依目標城市的集章單位數與單位字改寫，字樣與 i18n.js 的 btnLabel 相同。
+// 來源與目標站台 id 相同時原樣回傳（位元組不變）；找不到該鈕或字樣時不動
+export function rewriteStampLabel(html, srcCfg, dstCfg, { n, unit }) {
+  if (srcCfg.id === dstCfg.id) return html;
+  return html.replace(/<button\b[^>]*\bid="btn-stamps"[^>]*>/, (tag) =>
+    tag
+      .replace(/(主題路線與 )\d+ [^"]*?(知識章)/, (_, a, b) => `${a}${n} ${unit.zh}${b}`)
+      .replace(/(routes and )\d+ [^"]*? (quiz stamps)/, (_, a, b) => `${a}${n} ${unit.en} ${b}`));
+}
+
 // 輸出目錄檢查：不存在或為空可用；非空須含標記檔
 function checkOut(out, protect) {
   for (const p of protect) {
@@ -147,6 +157,8 @@ export function buildCity({ cityDir, out, sitePath, root = ROOT }) {
   if (existsSync(idx)) {
     const before = readFileSync(idx, "utf8");
     let after = rewriteIndexHtml(before, baseSite.value, site.value);
+    const resolved = resolveCity(city.value, cityDir);
+    after = rewriteStampLabel(after, baseSite.value, site.value, { n: (resolved.stamps?.districts ?? resolved.order.districts).length, unit: resolved.stamps?.unit ?? { zh: "區", en: "district" } });
     if (branded) after = applyBrand(after, site.value, { srcSite: baseSite.value });
     if (after !== before) writeFileSync(idx, after);
   }

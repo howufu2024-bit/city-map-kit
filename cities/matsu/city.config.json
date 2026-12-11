@@ -25,6 +25,10 @@
   "camera": {
     "homeMinDist": 245
   },
+  "stamps": {
+    "unit": { "zh": "島", "en": "island" },
+    "icons": { "南竿": "temple", "北竿": "house", "東莒": "lighthouse", "東引": "lighthouse" }
+  },
   "layout": {
     "mode": "archipelago",
     "anchor": "南竿鄉",
@@ -55,6 +59,12 @@
       "北竿鄉": [26.2251, 119.9973],
       "莒光鄉": [25.972, 119.9327],
       "東引鄉": [26.3668, 120.4904]
+    },
+    "station_en": {
+      "馬祖": "Matsu",
+      "北竿": "Beigan",
+      "東引": "Dongyin",
+      "東莒": "Dongju"
     }
   },
   "features": {
@@ -63,11 +73,11 @@
     "theme_roads": false,
     "vessels": true,
     "landmarks": true,
-    "quiz": false,
-    "itineraries": false,
+    "quiz": true,
+    "itineraries": true,
     "stamp_routes": false,
     "routes": false,
-    "stamps": false
+    "stamps": true
   },
   "vessels": {
     "airports": [
@@ -229,9 +239,27 @@
   "meta_notes": [
     "港口採官方座標，未用 OSM ferry 資料（Overpass 故障，2026-12-08 User 裁決）：福澳港取國家文化記憶庫，白沙港、青帆港、中柱港取交通部觀光署觀光多媒體資料庫，座標與出處見研究檔 coord_ref。",
     "機場座標為民航局 eAIP AD 2.12 兩端門檻座標的中點，跑道方位 heading_deg 為 eAIP 真方位 TRUE BRG（RWY 03）；跑道方位與港口座標皆採官方資料，未用 OSM（Overpass 故障，2026-12-08 User 裁決）。原始抄錄存 data/raw/vessels-official.json。",
-    "港口與機場英文名查無官方來源，採 layout.piece_en 加 Harbor 或 Airport。航線為示意，通往莒光的航線取西莒青帆港（單月班次先西後東），via 留空由 build_vessel_routes 繞島。"
+    "港口與機場英文名查無官方來源，採 layout.piece_en 加 Harbor 或 Airport。航線為示意，通往莒光的航線取西莒青帆港（單月班次先西後東），via 留空由 build_vessel_routes 繞島。",
+    "天氣測站英文名（weather.station_en）取交通部中央氣象署「氣象測站基本資料」StationNameEN（政府資料開放平臺 https://data.gov.tw/dataset/106682 ，資料集 C-B0074-001 有人站、C-B0074-002 無人站），2026-12-11 查證：馬祖（467990）MATSU、北竿（C0W220）Beigan、東莒（C0W110）Dongju、東引（C0W170）Dongyin；大小寫統一為首字大寫，官方原字串為 MATSU。東引站在該資料集標為已撤銷（2022-02-18），但 2026-12-11 正式 API 的東引鄉觀測仍回傳站名「東引」，官方英文名只有 Dongyin 一種，故收錄。"
   ],
   "research": {
+    "quiz": {
+      "require_checked": true,
+      "source_hosts": [".gov.tw", "taiwan.net.tw", "zh.wikipedia.org", "en.wikipedia.org", "culture.tw"]
+    },
+    "itineraries": {
+      "min_count": 1,
+      "max_count": 4,
+      "ferries": {
+        "nb": {
+          "minutes": 20,
+          "ends": ["mz-0097", "mz-0056"],
+          "window": ["07:00", "17:30"],
+          "source": "https://www.matsu-nsa.gov.tw/zh-TW/transport/island",
+          "checked": "2026-12-11"
+        }
+      }
+    },
     "limits": {
       "min_total": 92,
       "max_total": 120,

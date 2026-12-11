@@ -401,3 +401,53 @@ test("env.DB 不存在（目前正式環境）：新端點回 503「登入功能
   assert.equal((await get("/api/nothing")).status, 404);
   assert.equal((await get("/api/transit", "OPTIONS")).status, 204);
 });
+
+// ── 集章同步的合法鍵（CITY.stamp_districts ?? 行政區）──
+import { spawnSync } from "node:child_process";
+import { cpSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, dirname, basename } from "node:path";
+import { fileURLToPath } from "node:url";
+import { buildCityJs } from "../../tools/platform/build_city_js.mjs";
+import { CITY as KH_CITY } from "../src/city.js";
+import { STAMP_KEYS } from "../src/api-user.js";
+import { DISTRICTS } from "../src/weather.js";
+
+const REPO = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+
+test("高雄集章同步行為不變：CITY 無 stamp_districts、STAMP_KEYS 與行政區 deepEqual、city.js 與產生器輸出逐位元組相同、行政區名通過而鄉名與未知名回 400", async () => {
+  assert.equal(KH_CITY.stamp_districts, undefined);
+  assert.deepEqual(STAMP_KEYS, DISTRICTS);
+  assert.equal(STAMP_KEYS.length, 38);
+  const gen = buildCityJs({ cityDir: join(REPO, "cities", "kaohsiung"), sitePath: join(REPO, "site.config.json") }).worker;
+  assert.equal(gen, readFileSync(join(REPO, "worker", "src", "city.js"), "utf8").replace(/\r\n/g, "\n"), "換行以 LF 比對（工作樹可能因 autocrlf 為 CRLF）");
+  assert.ok(!gen.includes("stamp_districts"));
+  const a = await setupApp();
+  const c = await a.loginAs();
+  const T = Date.parse("2026-10-01T00:00:00Z");
+  const all = Object.fromEntries(DISTRICTS.map((d, i) => [d, { t: T + i, q: "" }]));
+  assert.equal((await a.call("POST", "/api/stamps/merge", { cookie: c, body: { v: 1, stamps: all } })).status, 200);
+  assert.equal((await a.call("POST", "/api/stamps/merge", { cookie: c, body: { v: 1, stamps: { 南竿: { t: T, q: "" } } } })).status, 400);
+  assert.equal((await a.call("POST", "/api/stamps/merge", { cookie: c, body: { v: 1, stamps: { 南竿鄉: { t: T, q: "" } } } })).status, 400);
+});
+
+test("連江縣設定：組出連江縣的 worker 目錄後，島名可同步、鄉名與未知名 400、數量上限 8，案例全過", () => {
+  const tmp = mkdtempSync(join(tmpdir(), "khmap-matsu-stamps-"));
+  try {
+    const cityDir = join(REPO, "cities", "matsu");
+    const w = join(tmp, "worker");
+    cpSync(join(REPO, "worker", "src"), join(w, "src"), { recursive: true, filter: (p) => !/\.bak-/.test(basename(p)) });
+    const worker = buildCityJs({ cityDir, sitePath: join(cityDir, "site.config.json") }).worker;
+    assert.equal(worker.split("stamp_districts").length - 1, 1);
+    writeFileSync(join(w, "src", "city.js"), worker);
+    mkdirSync(join(w, "test"), { recursive: true });
+    cpSync(join(REPO, "worker", "migrations"), join(w, "migrations"), { recursive: true });
+    for (const f of ["helpers.mjs", "d1.mjs", "app-helpers.mjs", "stamps-matsu.cases.mjs"]) cpSync(join(REPO, "worker", "test", f), join(w, "test", f));
+    const r = spawnSync(process.execPath, ["--test", "--test-reporter=tap", join(w, "test", "stamps-matsu.cases.mjs")], { cwd: w, encoding: "utf8", env: { ...process.env, NODE_TEST_CONTEXT: undefined } });
+    assert.equal(r.status, 0, (r.stdout || "") + (r.stderr || ""));
+    assert.match(r.stdout, /# fail 0/);
+    assert.match(r.stdout, /# pass 4/);
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+});

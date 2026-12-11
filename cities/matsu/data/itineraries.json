@@ -1,0 +1,476 @@
+{
+  "generated_at": "2026-12-11",
+  "note": "一日行程。馬祖 D8 手寫（不是由工具產生）。schedule 每站：poi（seed id）、arrive（建議抵達 HH:MM）、stay（停留分鐘）、from（從上一站來的交通：mode 為 walk、bus、drive、ferry，min 為估計分鐘；渡輪段有 route，航程依官方島際交通頁；第一站的 from 是出發方式，label 為出發地）、meal、hours（馬祖全為 unconfirmed，顯示「營業時間未確認」）。所有交通時間與停留時間皆為估計。weekdays 為建議出遊日（0 為週一）。檢查：node tools/routes/check_itineraries.mjs --city cities/matsu",
+  "itineraries": [
+    {
+      "id": "day-nangan-beigan",
+      "name": "南竿北竿跳島一日",
+      "name_en": "Nangan and Beigan Island-Hopping Day",
+      "audience": "適合想一天走過南竿與北竿、願意搭一段交通船的人",
+      "audience_en": "For visitors who want to see both Nangan and Beigan in one day and are happy to take one boat crossing",
+      "intro": "早上在南竿吃馬祖漢堡，逛天后宮、媽祖巨神像與八八坑道，從福澳港搭交通船到北竿；午餐吃魚麵，下午走馬鼻灣公園、塘后道沙灘與戰爭和平紀念公園主題館，最後到芹壁聚落。",
+      "intro_en": "Start in Nangan with a Matsu burger, the Tianhou Temple, the Mazu Giant Statue and Tunnel 88, then take the boat from Fuao Port to Beigan. Lunch on fish noodles, spend the afternoon at Mabi Bay Park, Tanghoudao Beach and the War and Peace Memorial Park exhibition hall, and finish at Qinbi Village.",
+      "time": [
+        "breakfast",
+        "lunch",
+        "afternoon"
+      ],
+      "color": "#2b7fb8",
+      "weekdays": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "weekdays_note": "週一、週二與週四至週日（戰爭和平紀念公園主題館每週三休館）",
+      "weekdays_note_en": "Monday, Tuesday and Thursday to Sunday (the War and Peace Memorial Park exhibition hall closes on Wednesdays)",
+      "sources": [
+        {
+          "name": "馬祖國家風景區管理處 島際交通",
+          "name_en": "Matsu National Scenic Area: Inter-island transport",
+          "url": "https://www.matsu-nsa.gov.tw/zh-TW/transport/island"
+        },
+        {
+          "name": "交通部觀光署 馬祖境天后宮",
+          "name_en": "Tourism Administration: Mazu Tianhou Temple",
+          "url": "https://taiwan.net.tw/m1.aspx?id=A12-00339&sNo=0001127"
+        },
+        {
+          "name": "馬祖國家風景區管理處 媽祖巨神像",
+          "name_en": "Matsu National Scenic Area: Mazu Giant Statue",
+          "url": "https://www.matsu-nsa.gov.tw/zh-TW/attractions/1467"
+        },
+        {
+          "name": "馬祖國家風景區管理處 八八坑道",
+          "name_en": "Matsu National Scenic Area: Tunnel 88",
+          "url": "https://www.matsu-nsa.gov.tw/zh-TW/attractions/1457"
+        },
+        {
+          "name": "馬祖國家風景區管理處 白沙港",
+          "name_en": "Matsu National Scenic Area: Baisha Port",
+          "url": "https://www.matsu-nsa.gov.tw/zh-TW/attractions/1442"
+        },
+        {
+          "name": "交通部觀光署 塘后道沙灘",
+          "name_en": "Tourism Administration: Tanghoudao Beach",
+          "url": "https://taiwan.net.tw/m1.aspx?id=A12-00589&sNo=0001016"
+        },
+        {
+          "name": "交通部觀光署 戰爭和平紀念公園主題館",
+          "name_en": "Tourism Administration: War and Peace Memorial Park exhibition hall",
+          "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0001127&id=A12-00340"
+        },
+        {
+          "name": "馬祖國家風景區管理處 芹壁聚落",
+          "name_en": "Matsu National Scenic Area: Qinbi Village",
+          "url": "https://www.matsu-nsa.gov.tw/zh-TW/attractions/1447"
+        },
+        {
+          "name": "journey.tw 馬祖美食",
+          "name_en": "journey.tw: Matsu food",
+          "url": "https://journey.tw/matsu-food/"
+        },
+        {
+          "name": "食尚玩家 馬祖美食",
+          "name_en": "Supertaste: Matsu food",
+          "url": "https://supertaste.tvbs.com.tw/hot/354420"
+        }
+      ],
+      "unmatched": [],
+      "unmatched_note": "只含研究檔已收錄的景點與店家，沒有來源中未對應的站。回程：白沙港與福澳港在同一行程中各只能列一站，所以回南竿的班船沒有列入時間表，請在末班船前自行返回，船班以官方公告為準。英文名稱：有官方英文者照用，其餘為漢語拼音音譯加英文通名。",
+      "unmatched_note_en": "Only places and eateries already in the research file are used; nothing from the sources is left unmatched. Return trip: Baisha Port and Fuao Port can each appear only once in one itinerary, so the boat back to Nangan is not in the timetable; return before the last sailing, and follow the official notices for sailings. English names: official English names where they exist, otherwise Hanyu Pinyin plus an English generic term.",
+      "schedule": [
+        {
+          "poi": "mz-0021",
+          "arrive": "08:00",
+          "stay": 30,
+          "name_en": "Chaoqun Jiguang Bun Shop",
+          "from": {
+            "mode": "drive",
+            "min": 10,
+            "label": "南竿住宿處或南竿機場出發（依住處而定）",
+            "label_en": "Start from your Nangan lodging or the airport (varies by where you stay)"
+          },
+          "meal": "breakfast",
+          "tip": "馬祖漢堡（炸繼光餅夾豬排蔥蛋）是店裡代表品項；營業時間各來源略有出入（07:00 或 07:30 起），出發前確認。",
+          "tip_en": "The Matsu burger (fried Jiguang bun with pork cutlet and scallion egg) is the signature item. Sources differ on opening time (07:00 or 07:30), so confirm before you go.",
+          "hours": "unconfirmed"
+        },
+        {
+          "poi": "mz-0001",
+          "arrive": "08:35",
+          "stay": 25,
+          "name_en": "Mazu Tianhou Temple",
+          "from": {
+            "mode": "walk",
+            "min": 5
+          },
+          "tip": "每日 6:00 至 20:30 開放；殿口有階梯，輪椅使用者僅能在殿外參拜。",
+          "tip_en": "Open daily 6:00 to 20:30. There are steps at the entrance, so wheelchair users can only pay respects outside.",
+          "hours": "unconfirmed"
+        },
+        {
+          "poi": "mz-0028",
+          "arrive": "09:08",
+          "stay": 40,
+          "name_en": "Mazu Giant Statue",
+          "from": {
+            "mode": "walk",
+            "min": 8
+          },
+          "tip": "從馬港村沿路標往坡上走即可到園區入口。",
+          "tip_en": "From Magang Village, follow the signs uphill to the park entrance.",
+          "hours": "unconfirmed"
+        },
+        {
+          "poi": "mz-0027",
+          "arrive": "10:00",
+          "stay": 30,
+          "name_en": "Tunnel 88",
+          "from": {
+            "mode": "drive",
+            "min": 12
+          },
+          "tip": "每日 08:40-11:30、13:40-17:00 開放；入口在馬祖酒廠後方，沿指標前往。",
+          "tip_en": "Open daily 08:40-11:30 and 13:40-17:00. The entrance is behind the Matsu Distillery; follow the signs.",
+          "hours": "unconfirmed"
+        },
+        {
+          "poi": "mz-0097",
+          "arrive": "10:35",
+          "stay": 25,
+          "name_en": "Fuao Port",
+          "from": {
+            "mode": "drive",
+            "min": 5
+          },
+          "tip": "南北竿交通船由此開往白沙港。官方航程約 20 分鐘；船班依官方公告，出發前查詢；遇風浪或濃霧可能延誤或停航。",
+          "tip_en": "Boats to Beigan leave from here for Baisha Port. Official crossing time is about 20 minutes. Sailings follow official notices, so check before you go; wind, waves or fog may delay or cancel them.",
+          "hours": "unconfirmed"
+        },
+        {
+          "poi": "mz-0056",
+          "arrive": "11:20",
+          "stay": 10,
+          "name_en": "Baisha Port",
+          "from": {
+            "mode": "ferry",
+            "min": 20,
+            "route": "nb"
+          },
+          "tip": "官方航程約 20 分鐘；船班依官方公告，出發前查詢；遇風浪或濃霧可能延誤或停航。回南竿須在此再搭船，時間表未列回程；請在末班前返回。",
+          "tip_en": "Official crossing time is about 20 minutes. Sailings follow official notices, so check before you go; wind, waves or fog may delay or cancel them. To return to Nangan you take a boat from this port again; the return is not in the timetable, so be back before the last sailing.",
+          "hours": "unconfirmed"
+        },
+        {
+          "poi": "mz-0061",
+          "arrive": "11:45",
+          "stay": 45,
+          "name_en": "Yuzhixiang Fish Noodle Shop",
+          "from": {
+            "mode": "drive",
+            "min": 15
+          },
+          "meal": "lunch",
+          "tip": "菜單有魚麵、魚丸、魚餃與炸紅糟鰻魚；營業 11:00-14:00、17:00-19:00。",
+          "tip_en": "The menu has fish noodles, fish balls, fish dumplings and fried red-yeast eel. Open 11:00-14:00 and 17:00-19:00.",
+          "hours": "unconfirmed"
+        },
+        {
+          "poi": "mz-0054",
+          "arrive": "12:35",
+          "stay": 30,
+          "name_en": "Mabi Bay Park",
+          "from": {
+            "mode": "walk",
+            "min": 5
+          },
+          "tip": "緊鄰平緩的弧形沙灘，設有濱海步道。",
+          "tip_en": "The park sits beside a gently curved beach and has a seaside walking path.",
+          "hours": "unconfirmed"
+        },
+        {
+          "poi": "mz-0009",
+          "arrive": "13:12",
+          "stay": 25,
+          "name_en": "Tanghoudao Beach",
+          "from": {
+            "mode": "walk",
+            "min": 7
+          },
+          "tip": "緊鄰北竿機場，可近看飛機升降；漲潮時被海水淹沒，退潮後才露出。",
+          "tip_en": "The beach is next to Beigan Airport, so you can watch planes take off and land. It is covered at high tide and only appears at low tide.",
+          "hours": "unconfirmed"
+        },
+        {
+          "poi": "mz-0008",
+          "arrive": "13:44",
+          "stay": 60,
+          "name_en": "War and Peace Memorial Park Exhibition Hall",
+          "from": {
+            "mode": "walk",
+            "min": 7
+          },
+          "tip": "08:30-12:30、13:30-17:00 開放，每週三休館；服務台可借語音導覽筆。",
+          "tip_en": "Open 08:30-12:30 and 13:30-17:00, closed on Wednesdays. Audio guide pens can be borrowed at the service desk.",
+          "hours": "unconfirmed"
+        },
+        {
+          "poi": "mz-0006",
+          "arrive": "14:56",
+          "stay": 70,
+          "name_en": "Qinbi Village",
+          "from": {
+            "mode": "drive",
+            "min": 12
+          },
+          "tip": "依山面海的閩東石屋群，全天開放。回南竿請回白沙港搭船（直線約 2.6 公里），官方島際交通頁有北竿往南竿的班次，請在末班前離開並預留往返港口的時間。",
+          "tip_en": "Stone houses in the eastern Fujian style, stacked up a hillside above the sea, open all day. To return to Nangan, go back to Baisha Port (about 2.6 km in a straight line) and take a boat; the official inter-island transport page lists the Beigan-to-Nangan sailings, so leave in time for the last one.",
+          "hours": "unconfirmed"
+        }
+      ],
+      "minutes": 486,
+      "start": "08:00",
+      "end": "16:06"
+    },
+    {
+      "id": "day-beigan",
+      "name": "北竿一日（南竿往返）",
+      "name_en": "Beigan Day Trip from Nangan",
+      "audience": "適合住在南竿、想用一天深入北竿聚落、海灘與戰地展館的人",
+      "audience_en": "For visitors staying in Nangan who want a full day in Beigan's villages, beaches and war-history exhibits",
+      "intro": "清早從南竿福澳港搭交通船到北竿，先逛坂里大宅與坂里沙灘，再到芹壁聚落吃老酒麵線，下午看壁山、塘后道沙灘與戰爭和平紀念公園主題館，最後到橋仔村。回南竿須再搭白沙港的班船。",
+      "intro_en": "Take the early boat from Fuao Port in Nangan to Beigan. Visit Banli Mansion and Banli Beach, then Qinbi Village with a lunch of rice-wine mian xian noodles. In the afternoon see Bishan, Tanghoudao Beach and the War and Peace Memorial Park exhibition hall, and finish in Qiaozi Village. The way back to Nangan is another boat from Baisha Port.",
+      "time": [
+        "lunch",
+        "afternoon"
+      ],
+      "color": "#d9822b",
+      "weekdays": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "weekdays_note": "週一、週二與週四至週日（戰爭和平紀念公園主題館每週三休館）",
+      "weekdays_note_en": "Monday, Tuesday and Thursday to Sunday (the War and Peace Memorial Park exhibition hall closes on Wednesdays)",
+      "sources": [
+        {
+          "name": "馬祖國家風景區管理處 島際交通",
+          "name_en": "Matsu National Scenic Area: Inter-island transport",
+          "url": "https://www.matsu-nsa.gov.tw/zh-TW/transport/island"
+        },
+        {
+          "name": "馬祖國家風景區管理處 白沙港",
+          "name_en": "Matsu National Scenic Area: Baisha Port",
+          "url": "https://www.matsu-nsa.gov.tw/zh-TW/attractions/1442"
+        },
+        {
+          "name": "馬祖國家風景區管理處 坂里沙灘",
+          "name_en": "Matsu National Scenic Area: Banli Beach",
+          "url": "https://www.matsu-nsa.gov.tw/zh-TW/attractions/1443"
+        },
+        {
+          "name": "馬祖日報 坂里大宅",
+          "name_en": "Matsu Daily: Banli Mansion",
+          "url": "https://www.matsu-news.gov.tw/news/article/213045"
+        },
+        {
+          "name": "馬祖國家風景區管理處 芹壁聚落",
+          "name_en": "Matsu National Scenic Area: Qinbi Village",
+          "url": "https://www.matsu-nsa.gov.tw/zh-TW/attractions/1447"
+        },
+        {
+          "name": "交通部觀光署 壁山觀景台",
+          "name_en": "Tourism Administration: Bishan Observation Deck",
+          "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0001127&id=C100_405"
+        },
+        {
+          "name": "交通部觀光署 塘后道沙灘",
+          "name_en": "Tourism Administration: Tanghoudao Beach",
+          "url": "https://taiwan.net.tw/m1.aspx?id=A12-00589&sNo=0001016"
+        },
+        {
+          "name": "交通部觀光署 戰爭和平紀念公園主題館",
+          "name_en": "Tourism Administration: War and Peace Memorial Park exhibition hall",
+          "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0001127&id=A12-00340"
+        },
+        {
+          "name": "馬祖國家風景區管理處 橋仔漁村展示館",
+          "name_en": "Matsu National Scenic Area: Qiaozi Fishing Village Exhibition Hall",
+          "url": "https://www.matsu-nsa.gov.tw/Attraction-Content.aspx?a=2713&l=1"
+        },
+        {
+          "name": "journey.tw 馬祖美食",
+          "name_en": "journey.tw: Matsu food",
+          "url": "https://journey.tw/matsu-food/"
+        },
+        {
+          "name": "gofunit 馬祖美食",
+          "name_en": "gofunit: Matsu food",
+          "url": "https://gofunit.com/%E9%A6%AC%E7%A5%96%E7%BE%8E%E9%A3%9F/"
+        }
+      ],
+      "unmatched": [],
+      "unmatched_note": "只含研究檔已收錄的景點與店家，沒有來源中未對應的站。回程：白沙港與福澳港在同一行程中各只能列一站，所以回南竿的班船沒有列入時間表，請在末班船前自行返回，船班以官方公告為準。英文名稱：有官方英文者照用，其餘為漢語拼音音譯加英文通名。",
+      "unmatched_note_en": "Only places and eateries already in the research file are used; nothing from the sources is left unmatched. Return trip: Baisha Port and Fuao Port can each appear only once in one itinerary, so the boat back to Nangan is not in the timetable; return before the last sailing, and follow the official notices for sailings. English names: official English names where they exist, otherwise Hanyu Pinyin plus an English generic term.",
+      "schedule": [
+        {
+          "poi": "mz-0097",
+          "arrive": "07:30",
+          "stay": 30,
+          "name_en": "Fuao Port",
+          "from": {
+            "mode": "drive",
+            "min": 15,
+            "label": "南竿住宿處或南竿機場前往福澳港（依住處而定）",
+            "label_en": "To Fuao Port from your Nangan lodging or the airport (varies by where you stay)"
+          },
+          "tip": "南北竿交通船由此開往白沙港。官方航程約 20 分鐘；船班依官方公告，出發前查詢；遇風浪或濃霧可能延誤或停航。短程班次部分無法線上訂位，建議現場購票。",
+          "tip_en": "Boats to Beigan leave from here for Baisha Port. Official crossing time is about 20 minutes. Sailings follow official notices, so check before you go; wind, waves or fog may delay or cancel them. Some short sailings cannot be booked online, so buying a ticket at the port is advised.",
+          "hours": "unconfirmed"
+        },
+        {
+          "poi": "mz-0056",
+          "arrive": "08:20",
+          "stay": 10,
+          "name_en": "Baisha Port",
+          "from": {
+            "mode": "ferry",
+            "min": 20,
+            "route": "nb"
+          },
+          "tip": "官方航程約 20 分鐘；船班依官方公告，出發前查詢；遇風浪或濃霧可能延誤或停航。回南竿須在此再搭船，時間表未列回程；請在末班前返回。",
+          "tip_en": "Official crossing time is about 20 minutes. Sailings follow official notices, so check before you go; wind, waves or fog may delay or cancel them. To return to Nangan you take a boat from this port again; the return is not in the timetable, so be back before the last sailing.",
+          "hours": "unconfirmed"
+        },
+        {
+          "poi": "mz-0048",
+          "arrive": "08:40",
+          "stay": 30,
+          "name_en": "Banli Mansion",
+          "from": {
+            "mode": "drive",
+            "min": 6
+          },
+          "tip": "右側開放參觀，左側為古厝民宿；位在北竿遊客中心正對面。",
+          "tip_en": "The right wing is open to visitors and the left wing is a guesthouse. It is directly across from the Beigan Visitor Center.",
+          "hours": "unconfirmed"
+        },
+        {
+          "poi": "mz-0047",
+          "arrive": "09:15",
+          "stay": 25,
+          "name_en": "Banli Beach",
+          "from": {
+            "mode": "walk",
+            "min": 4
+          },
+          "tip": "平緩開闊，適合散步踏浪；臨近坂里大宅，步行可到。",
+          "tip_en": "A wide, gentle beach good for a stroll in the shallows, within walking distance of Banli Mansion.",
+          "hours": "unconfirmed"
+        },
+        {
+          "poi": "mz-0006",
+          "arrive": "09:50",
+          "stay": 70,
+          "name_en": "Qinbi Village",
+          "from": {
+            "mode": "drive",
+            "min": 8
+          },
+          "tip": "依山面海的閩東石屋群，屋頂排水口「鯽魚嘴」是閩北建築特色；全天開放。",
+          "tip_en": "Eastern Fujian stone houses stacked up the hillside above the sea. The roof drain spouts shaped like fish mouths are a northern Fujian building feature. Open all day.",
+          "hours": "unconfirmed"
+        },
+        {
+          "poi": "mz-0022",
+          "arrive": "11:05",
+          "stay": 50,
+          "name_en": "Jingwo Snack Shop",
+          "from": {
+            "mode": "walk",
+            "min": 4
+          },
+          "meal": "lunch",
+          "tip": "招牌是老酒麵線；營業 10:00-13:30、16:00-18:30。",
+          "tip_en": "Known for rice-wine mian xian noodles. Open 10:00-13:30 and 16:00-18:30.",
+          "hours": "unconfirmed"
+        },
+        {
+          "poi": "mz-0007",
+          "arrive": "12:05",
+          "stay": 40,
+          "name_en": "Bishan Observation Deck",
+          "from": {
+            "mode": "drive",
+            "min": 8
+          },
+          "tip": "可俯望塘岐與北竿機場；霧季視野常被濃霧遮蔽。",
+          "tip_en": "Looks down over Tangqi and Beigan Airport. In the fog season the view is often hidden by thick fog.",
+          "hours": "unconfirmed"
+        },
+        {
+          "poi": "mz-0009",
+          "arrive": "12:55",
+          "stay": 35,
+          "name_en": "Tanghoudao Beach",
+          "from": {
+            "mode": "drive",
+            "min": 8
+          },
+          "tip": "緊鄰北竿機場，可近看飛機升降；漲潮時被海水淹沒，退潮後才露出。",
+          "tip_en": "The beach is next to Beigan Airport, so you can watch planes take off and land. It is covered at high tide and only appears at low tide.",
+          "hours": "unconfirmed"
+        },
+        {
+          "poi": "mz-0008",
+          "arrive": "13:37",
+          "stay": 60,
+          "name_en": "War and Peace Memorial Park Exhibition Hall",
+          "from": {
+            "mode": "walk",
+            "min": 7
+          },
+          "tip": "08:30-12:30、13:30-17:00 開放，每週三休館；服務台可借語音導覽筆。",
+          "tip_en": "Open 08:30-12:30 and 13:30-17:00, closed on Wednesdays. Audio guide pens can be borrowed at the service desk.",
+          "hours": "unconfirmed"
+        },
+        {
+          "poi": "mz-0050",
+          "arrive": "14:47",
+          "stay": 30,
+          "name_en": "Qiaozi Fishing Village Exhibition Hall",
+          "from": {
+            "mode": "drive",
+            "min": 10
+          },
+          "tip": "展示燕鷗與鳥類生態、大坵梅花鹿、雌光螢等；橋仔村廟宇多達八座，有「廟村」之稱。",
+          "tip_en": "Exhibits cover terns and other birds, the sika deer of Dachiu, female fireflies and more. Qiaozi Village has as many as eight temples and is nicknamed the temple village.",
+          "hours": "unconfirmed"
+        },
+        {
+          "poi": "mz-0060",
+          "arrive": "15:19",
+          "stay": 20,
+          "name_en": "Qiaozi Grandma's Golden Sweet Potato Dumplings",
+          "from": {
+            "mode": "walk",
+            "min": 2
+          },
+          "meal": "snack",
+          "tip": "以黃金地瓜餃為主；營業時間研究檔未載，出發前先確認。回南竿請回白沙港搭船（直線約 4.2 公里），官方島際交通頁有北竿往南竿的班次，請在末班前離開並預留往返港口的時間。",
+          "tip_en": "The shop specializes in golden sweet potato dumplings; opening hours are not recorded, so confirm before you go. To return to Nangan, go back to Baisha Port (about 4.2 km in a straight line) and take a boat; the official inter-island transport page lists the Beigan-to-Nangan sailings, so leave in time for the last one.",
+          "hours": "unconfirmed"
+        }
+      ],
+      "minutes": 489,
+      "start": "07:30",
+      "end": "15:39"
+    }
+  ]
+}

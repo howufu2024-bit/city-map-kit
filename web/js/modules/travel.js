@@ -2,7 +2,7 @@
 // 原 main.js 的旅遊行段原樣搬入（閉包關係不變），引擎經由 engine/registry.js 的掛鉤呼叫。
 // 與引擎共用的狀態經 ctx 取得；逐幀與時段掛鉤在 onSceneReady 內以 ctx.addRuntime 登錄。
 import * as THREE from "three";
-import { CAMERA, RENDER, ENV, WIDTH_SCALE, TERRAIN, FLOAT, POI, NIGHT_PRESET, DAY_PRESET, SEED_FILE, POI_EN_FILE, HOURS_FILE, HOURS, CARD, PANEL, ROUTES_FILE, ITINERARIES_FILE, STAMP_ROUTES_FILE, ROUTE, WEATHER, LABELS, RAIL, UI_PANELS, AUTH, DISTRICT_ORDER, ISLAND_ORDER } from "../config.js";
+import { CAMERA, RENDER, ENV, WIDTH_SCALE, TERRAIN, FLOAT, POI, NIGHT_PRESET, DAY_PRESET, SEED_FILE, POI_EN_FILE, HOURS_FILE, HOURS, CARD, PANEL, ROUTES_FILE, ITINERARIES_FILE, STAMP_ROUTES_FILE, ROUTE, WEATHER, LABELS, RAIL, UI_PANELS, AUTH, DISTRICT_ORDER, STAMP_DISTRICTS, ISLAND_ORDER } from "../config.js";
 import { CITY } from "../city.js";
 import { railWidthScale } from "../engine/geo.js";
 import { buildRail } from "../rail.js";
@@ -215,7 +215,7 @@ registerModule({
     }
     const favs = createFavs();
     // 登入與使用者功能（N1）：背景呼叫 /api/me，後端沒有啟用（503）或連不上時所有登入介面都不顯示；不阻塞地圖
-    const auth = createAuth({ stamps, favs, valid: new Set(DISTRICT_ORDER), visits });
+    const auth = createAuth({ stamps, favs, valid: new Set(STAMP_DISTRICTS), visits });
     const poiLookup = new Map(data.poi.pois.map((p) => [p.id, p]));
     const authUi = createAuthUi({ auth, favs, getPoi: (id) => poiLookup.get(id), onShowPoi: (id) => poi.selectById(id), onPreview: (t, owner) => showUserTrip(t, owner) });
     const thumbs = createThumbs(renderer);

@@ -3,7 +3,7 @@
 //       STAMPS_BREAK=1 node tools/quiz/test_stamps.mjs   故意破壞資料，必須 exit 1（證明測試抓得到錯）
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { DISTRICT_ORDER, STAMPS } from "../../web/js/config.js";
+import { DISTRICT_ORDER, STAMP_DISTRICTS, STAMPS } from "../../web/js/config.js";
 import { emptyBook, parseBook, serializeBook, saveBook, hasStamp, award, stampCount, isCorrect, pickQuestion, validateQuiz, BOOK_VERSION, sanitizeNick, certDateText, certInfo, canDownloadCert, certFileName, certGrid, standaloneStampSvg, NICK_MAX } from "../../web/js/stamps-core.js";
 import { writeKey, readKey } from "../../web/js/store.js";
 import { STAMP_ICON, stampSvg } from "../../web/js/stamp-art.js";
@@ -42,6 +42,10 @@ t("區數為 38", () => {
   eq(DISTRICT_ORDER.length, 38);
   eq(new Set(DISTRICT_ORDER).size, 38);
   eq(STAMPS.total, 38);
+});
+t("集章單位：高雄未設 stamps.districts，STAMP_DISTRICTS 與 DISTRICT_ORDER 相同，STAMPS.total 等於其長度", () => {
+  eq(STAMP_DISTRICTS, DISTRICT_ORDER);
+  eq(STAMPS.total, STAMP_DISTRICTS.length);
 });
 t("題庫 38 區各 3 題，格式完整", () => eq(validateQuiz(quiz, DISTRICT_ORDER), []));
 t("每區都有章的圖示與造型", () => {

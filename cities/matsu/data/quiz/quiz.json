@@ -1,0 +1,600 @@
+{
+  "version": 1,
+  "districts": {
+    "南竿": {
+      "name_en": "Nangan",
+      "questions": [
+        {
+          "id": "q-nangan-1",
+          "q": "南竿島的最高峰雲台山，海拔約多少公尺？",
+          "q_en": "About how high above sea level is Yuntai Mountain, the highest peak in Nangan?",
+          "options": [
+            "約 248 公尺",
+            "約 148 公尺",
+            "約 348 公尺"
+          ],
+          "options_en": [
+            "About 248 meters",
+            "About 148 meters",
+            "About 348 meters"
+          ],
+          "answer": 0,
+          "explain": "雲台山海拔 248 公尺，是南竿鄉的最高峰，也是馬祖列島第二高峰；最高峰在北竿鄉的壁山。",
+          "explain_en": "Yuntai Mountain stands 248 meters above sea level. It is the highest peak in Nangan Township and the second highest in the Matsu Islands; the highest is Bishan in Beigan Township.",
+          "poi": "mz-0004",
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E5%8D%97%E7%AB%BF%E9%84%89"
+          ],
+          "checked": "2026-12-11"
+        },
+        {
+          "id": "q-nangan-2",
+          "q": "依馬祖人的說法，媽祖遺體漂流上岸後葬在南竿的哪裡，這座島因而被稱為「媽祖島」，後來改稱「馬祖」？",
+          "q_en": "According to Matsu people, where in Nangan was Mazu buried after her body drifted ashore, giving the island the name 'Mazu Island', later written 'Matsu'?",
+          "options": [
+            "雲台山山頂的岩洞",
+            "馬港天后宮宮內的靈穴石棺",
+            "福澳港碼頭旁的海灘"
+          ],
+          "options_en": [
+            "A rock cave at the summit of Yuntai Mountain",
+            "A stone coffin in a burial niche inside Magang Tianhou Temple",
+            "The beach beside Fu'ao Harbor"
+          ],
+          "answer": 1,
+          "explain": "馬祖人認為媽祖葬於南竿馬港天后宮宮內的靈穴石棺中，島因此被稱為媽祖島，後來改為馬祖，這也是馬祖地名的由來。",
+          "explain_en": "Matsu people hold that Mazu was buried in a stone coffin in a burial niche inside Magang Tianhou Temple in Nangan. The island was therefore called Mazu Island and later Matsu, which is where the name Matsu comes from.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E5%8D%97%E7%AB%BF%E9%84%89"
+          ],
+          "checked": "2026-12-11"
+        },
+        {
+          "id": "q-nangan-3",
+          "q": "馬祖自 1956 年起實施戰地政務，到哪一年解除？",
+          "q_en": "Matsu was placed under wartime administration from 1956. In which year was it lifted?",
+          "options": [
+            "1987 年",
+            "2000 年",
+            "1992 年"
+          ],
+          "options_en": [
+            "1987",
+            "2000",
+            "1992"
+          ],
+          "answer": 2,
+          "explain": "1956 年 7 月馬祖戰地政務委員會成立，開始長達三十六年的戰地政務時期，至 1992 年解除。",
+          "explain_en": "The Matsu War Zone Administration Committee was set up in July 1956, beginning 36 years of wartime administration that ended in 1992.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E5%8D%97%E7%AB%BF%E9%84%89"
+          ],
+          "checked": "2026-12-11"
+        }
+      ]
+    },
+    "北竿": {
+      "name_en": "Beigan",
+      "questions": [
+        {
+          "id": "q-beigan-1",
+          "q": "馬祖列島裡最高的山，位在北竿島，這座山叫什麼名字？",
+          "q_en": "What is the name of the highest mountain in the Matsu Islands, located on Beigan Island?",
+          "options": [
+            "雲台山",
+            "壁山",
+            "芹山"
+          ],
+          "options_en": [
+            "Yuntai Mountain",
+            "Bishan",
+            "Qinshan"
+          ],
+          "answer": 1,
+          "explain": "壁山是連江縣第一高山，位在北竿島；雲台山在南竿，為第二高峰，北竿的芹山排第三。",
+          "explain_en": "Bishan on Beigan Island is the highest mountain in Lienchiang County. Yuntai Mountain in Nangan is second, and Qinshan in Beigan is third.",
+          "poi": "mz-0007",
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E5%8C%97%E7%AB%BF%E9%84%89",
+            "https://zh.wikipedia.org/zh-tw/%E5%8D%97%E7%AB%BF%E9%84%89"
+          ],
+          "checked": "2026-12-11"
+        },
+        {
+          "id": "q-beigan-2",
+          "q": "北竿的芹壁村保存閩東建築，素有什麼美稱？",
+          "q_en": "Qinbi Village in Beigan preserves Eastern Fujian architecture. What nickname is it known by?",
+          "options": [
+            "東方威尼斯",
+            "亞洲阿爾卑斯",
+            "亞洲地中海"
+          ],
+          "options_en": [
+            "The Venice of the East",
+            "The Alps of Asia",
+            "The Mediterranean of Asia"
+          ],
+          "answer": 2,
+          "explain": "芹壁村是閩東建築保存重點村落，素有「亞洲地中海」之稱，村前海面有一座狀似烏龜的龜島。",
+          "explain_en": "Qinbi Village is a key village for preserving Eastern Fujian architecture and is known as the Mediterranean of Asia. Offshore lies Turtle Island, which looks like a turtle.",
+          "poi": "mz-0006",
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E5%8C%97%E7%AB%BF%E9%84%89"
+          ],
+          "checked": "2026-12-11"
+        },
+        {
+          "id": "q-beigan-3",
+          "q": "北竿機場是在哪一年啟用的？",
+          "q_en": "In which year did Beigan Airport open?",
+          "options": [
+            "1994 年",
+            "1984 年",
+            "2003 年"
+          ],
+          "options_en": [
+            "1994",
+            "1984",
+            "2003"
+          ],
+          "answer": 0,
+          "explain": "北竿機場於 1994 年 1 月啟用；2003 年 1 月南竿機場落成後，北竿不再是馬祖空中交通的主要門戶。",
+          "explain_en": "Beigan Airport opened in January 1994. After Nangan Airport was completed in January 2003, Beigan was no longer the main air gateway to Matsu.",
+          "poi": "mz-0092",
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E5%8C%97%E7%AB%BF%E9%84%89"
+          ],
+          "checked": "2026-12-11"
+        }
+      ]
+    },
+    "高登": {
+      "name_en": "Gaodeng",
+      "questions": [
+        {
+          "id": "q-gaodeng-1",
+          "q": "高登島在行政上隸屬於哪一個鄉？",
+          "q_en": "Which township does Gaodeng Island belong to administratively?",
+          "options": [
+            "南竿鄉",
+            "東引鄉",
+            "北竿鄉"
+          ],
+          "options_en": [
+            "Nangan Township",
+            "Dongyin Township",
+            "Beigan Township"
+          ],
+          "answer": 2,
+          "explain": "高登島屬於北竿島的離島，行政上隸屬連江縣北竿鄉芹壁村。",
+          "explain_en": "Gaodeng Island is an outlying island of Beigan and belongs administratively to Qinbi Village in Beigan Township, Lienchiang County.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E9%AB%98%E7%99%BB%E5%B3%B6"
+          ],
+          "checked": "2026-12-11"
+        },
+        {
+          "id": "q-gaodeng-2",
+          "q": "高登島原本的名稱是什麼？",
+          "q_en": "What was Gaodeng Island's original name?",
+          "options": [
+            "下目島",
+            "上目島",
+            "橫山島"
+          ],
+          "options_en": [
+            "Xiamu Island",
+            "Shangmu Island",
+            "Hengshan Island"
+          ],
+          "answer": 0,
+          "explain": "高登島原名下目島，屬於馬祖列島北竿島的離島。",
+          "explain_en": "Gaodeng Island was originally named Xiamu Island and is an outlying island of Beigan in the Matsu Islands.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E9%AB%98%E7%99%BB%E5%B3%B6"
+          ],
+          "checked": "2026-12-11"
+        },
+        {
+          "id": "q-gaodeng-3",
+          "q": "高登島在馬祖列島中有什麼特點？",
+          "q_en": "What is Gaodeng Island known for among the Matsu Islands?",
+          "options": [
+            "面積最大的島嶼",
+            "最接近中國大陸的島嶼",
+            "最高峰所在的島嶼"
+          ],
+          "options_en": [
+            "It is the largest island",
+            "It is the island closest to mainland China",
+            "It is home to the highest peak"
+          ],
+          "answer": 1,
+          "explain": "高登島是馬祖列島中最接近中國大陸的島嶼，因此具有重要的戰略意義。",
+          "explain_en": "Gaodeng Island is the island in the Matsu Islands closest to mainland China, which gives it great strategic importance.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E9%AB%98%E7%99%BB%E5%B3%B6"
+          ],
+          "checked": "2026-12-11"
+        }
+      ]
+    },
+    "大坵": {
+      "name_en": "Daqiu",
+      "questions": [
+        {
+          "id": "q-daqiu-1",
+          "q": "大坵島近年以哪一種動物的生態而聞名？",
+          "q_en": "Which animal has made Daqiu Island well known in recent years?",
+          "options": [
+            "台灣梅花鹿",
+            "台灣黑熊",
+            "台灣獼猴"
+          ],
+          "options_en": [
+            "Formosan sika deer",
+            "Formosan black bear",
+            "Formosan macaque"
+          ],
+          "answer": 0,
+          "explain": "大坵島近年發展台灣梅花鹿生態而著名；1996 年駐軍撤離後，島上只剩梅花鹿居住，2009 年起推出登島賞鹿行程。",
+          "explain_en": "Daqiu Island has become well known in recent years for its Formosan sika deer. After the garrison left in 1996 only deer lived on the island, and deer-watching trips began in 2009.",
+          "poi": "mz-0057",
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E5%A4%A7%E5%9D%B5%E5%B3%B6"
+          ],
+          "checked": "2026-12-11"
+        },
+        {
+          "id": "q-daqiu-2",
+          "q": "大坵島距離北竿島約多遠？",
+          "q_en": "About how far is Daqiu Island from Beigan Island?",
+          "options": [
+            "約 2 公里",
+            "約 200 公尺",
+            "約 20 公里"
+          ],
+          "options_en": [
+            "About 2 kilometers",
+            "About 200 meters",
+            "About 20 kilometers"
+          ],
+          "answer": 1,
+          "explain": "大坵島距北竿僅約 200 公尺，位在北竿北方、鄰近高登島。",
+          "explain_en": "Daqiu Island is only about 200 meters from Beigan, lying north of Beigan and close to Gaodeng Island.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E5%A4%A7%E5%9D%B5%E5%B3%B6"
+          ],
+          "checked": "2026-12-11"
+        },
+        {
+          "id": "q-daqiu-3",
+          "q": "早年大坵島上的居民，大部分來自哪裡？",
+          "q_en": "Where did most of the early residents of Daqiu Island come from?",
+          "options": [
+            "金門與廈門的沿海",
+            "臺灣西部的沿海",
+            "長樂與連江的沿海"
+          ],
+          "options_en": [
+            "The coasts of Kinmen and Xiamen",
+            "The west coast of Taiwan",
+            "The coasts of Changle and Lianjiang"
+          ],
+          "answer": 2,
+          "explain": "早年島上居民大部分來自長樂和連江沿海，是漁民在漁汛期短暫居住之處；居民陸續外移，1990 年前全數搬離。",
+          "explain_en": "Most early residents came from the coasts of Changle and Lianjiang; fishermen stayed there briefly during the fishing season. Residents gradually moved away and all had left by 1990.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E5%A4%A7%E5%9D%B5%E5%B3%B6"
+          ],
+          "checked": "2026-12-11"
+        }
+      ]
+    },
+    "亮島": {
+      "name_en": "Liangdao",
+      "questions": [
+        {
+          "id": "q-liangdao-1",
+          "q": "亮島原稱「浪島」，改名「亮島」是呼應哪一句期許？",
+          "q_en": "Liangdao was once called 'Langdao'. Which phrase of aspiration does the new name echo?",
+          "options": [
+            "光耀海疆，永固邊防",
+            "島立天中，亮照大陸",
+            "浪靜風平，漁舟唱晚"
+          ],
+          "options_en": [
+            "'Shining over the seas, guarding the frontier forever'",
+            "'An island standing in the heavens, lighting up the mainland'",
+            "'Calm waves and gentle winds, fishing boats singing at dusk'"
+          ],
+          "answer": 1,
+          "explain": "亮島舊稱浪島，後來因呼應「島立天中，亮照大陸」的期許而更名為亮島。",
+          "explain_en": "Liangdao was formerly called Langdao and was renamed Liangdao to echo the phrase 'an island standing in the heavens, lighting up the mainland'.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E4%BA%AE%E5%B3%B6"
+          ],
+          "checked": "2026-12-11"
+        },
+        {
+          "id": "q-liangdao-2",
+          "q": "2012 年在亮島挖掘出的新石器時代人骨，被命名為什麼？",
+          "q_en": "What name was given to the Neolithic human remains excavated on Liangdao in 2012?",
+          "options": [
+            "左鎮人",
+            "長濱人",
+            "亮島人"
+          ],
+          "options_en": [
+            "Zuozhen Man",
+            "Changbin Man",
+            "Liangdao Man"
+          ],
+          "answer": 2,
+          "explain": "2012 年連江縣政府與中央研究院歷史語言研究所合作，在亮島挖掘出距今約 8,300 至 7,900 多年的人骨，命名為亮島人。",
+          "explain_en": "In 2012 the Lienchiang County Government and Academia Sinica's Institute of History and Philology excavated human remains about 8,300 to 7,900 years old on Liangdao and named them Liangdao Man.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E4%BA%AE%E5%B3%B6"
+          ],
+          "checked": "2026-12-11"
+        },
+        {
+          "id": "q-liangdao-3",
+          "q": "亮島位在馬祖列島的哪兩個島嶼之間？",
+          "q_en": "Liangdao lies between which two islands of the Matsu Islands?",
+          "options": [
+            "北竿與東引",
+            "南竿與東莒",
+            "東莒與西莒"
+          ],
+          "options_en": [
+            "Beigan and Dongyin",
+            "Nangan and Dongju",
+            "Dongju and Xiju"
+          ],
+          "answer": 0,
+          "explain": "亮島位於馬祖列島北竿與東引之間，隸屬連江縣北竿鄉橋仔村。",
+          "explain_en": "Liangdao lies between Beigan and Dongyin in the Matsu Islands and belongs to Qiaozai Village in Beigan Township, Lienchiang County.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E4%BA%AE%E5%B3%B6"
+          ],
+          "checked": "2026-12-11"
+        }
+      ]
+    },
+    "東莒": {
+      "name_en": "Dongju",
+      "questions": [
+        {
+          "id": "q-dongju-1",
+          "q": "東莒島的舊稱是什麼？",
+          "q_en": "What was Dongju Island formerly called?",
+          "options": [
+            "東湧島",
+            "東引島",
+            "東犬島"
+          ],
+          "options_en": [
+            "Dongyong Island",
+            "Dongyin Island",
+            "Dongquan Island"
+          ],
+          "answer": 2,
+          "explain": "東莒島又稱東犬島；1971 年白犬鄉更名莒光鄉後，東犬島改稱東莒島。",
+          "explain_en": "Dongju Island was also known as Dongquan Island; it was renamed Dongju Island after Baiquan Township became Juguang Township in 1971.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E6%9D%B1%E8%8E%92%E5%B3%B6"
+          ],
+          "checked": "2026-12-11"
+        },
+        {
+          "id": "q-dongju-2",
+          "q": "1971 年東犬島更名為東莒島，新名稱取自哪一句標語？",
+          "q_en": "In 1971 Dongquan Island was renamed Dongju Island. Which slogan does the new name come from?",
+          "options": [
+            "毋忘在莒",
+            "反攻大陸",
+            "保密防諜"
+          ],
+          "options_en": [
+            "'Never forget Ju'",
+            "'Retake the mainland'",
+            "'Guard secrets against spies'"
+          ],
+          "answer": 0,
+          "explain": "1971 年 11 月政府將白犬鄉更名莒光鄉，以示毋忘在莒，東犬島因此更名為東莒島。",
+          "explain_en": "In November 1971 the government renamed Baiquan Township as Juguang Township to signify 'never forget Ju', and Dongquan Island became Dongju Island.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E6%9D%B1%E8%8E%92%E5%B3%B6"
+          ],
+          "checked": "2026-12-11"
+        },
+        {
+          "id": "q-dongju-3",
+          "q": "東莒島上的哪一處，是莒光鄉第一處國定古蹟？",
+          "q_en": "Which site on Dongju Island is the first nationally designated historic site in Juguang Township?",
+          "options": [
+            "大埔石刻",
+            "東犬燈塔（東莒島燈塔）",
+            "田沃村五靈公廟"
+          ],
+          "options_en": [
+            "Dapu Stone Inscription",
+            "Dongquan Lighthouse (Dongju Island Lighthouse)",
+            "Wulinggong Temple in Tianwo Village"
+          ],
+          "answer": 1,
+          "explain": "東犬燈塔是莒光鄉第一處國定古蹟；大埔石刻為縣定古蹟，田沃村五靈公廟為歷史建築。",
+          "explain_en": "Dongquan Lighthouse is the first nationally designated historic site in Juguang Township. The Dapu Stone Inscription is a county-designated site and Wulinggong Temple in Tianwo Village is a historic building.",
+          "poi": "mz-0010",
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E6%9D%B1%E8%8E%92%E5%B3%B6",
+            "https://zh.wikipedia.org/zh-tw/%E6%9D%B1%E8%8E%92%E5%B3%B6%E7%87%88%E5%A1%94"
+          ],
+          "checked": "2026-12-11"
+        }
+      ]
+    },
+    "西莒": {
+      "name_en": "Xiju",
+      "questions": [
+        {
+          "id": "q-xiju-1",
+          "q": "莒光鄉公所設在哪一座島上？",
+          "q_en": "On which island is the Juguang Township office located?",
+          "options": [
+            "西莒島",
+            "東莒島",
+            "南竿島"
+          ],
+          "options_en": [
+            "Xiju Island",
+            "Dongju Island",
+            "Nangan Island"
+          ],
+          "answer": 0,
+          "explain": "西莒島自 1970 年以後為莒光鄉公所駐地，島上有青帆、西坵、田沃 3 村。",
+          "explain_en": "Since 1970 Xiju Island has been the seat of the Juguang Township office, and the island has three villages: Qingfan, Xiqiu and Tianwo.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E8%A5%BF%E8%8E%92%E5%B3%B6",
+            "https://zh.wikipedia.org/zh-tw/%E6%9D%B1%E8%8E%92%E5%B3%B6"
+          ],
+          "checked": "2026-12-11"
+        },
+        {
+          "id": "q-xiju-2",
+          "q": "西莒島的舊稱是什麼？",
+          "q_en": "What was Xiju Island formerly called?",
+          "options": [
+            "西引島",
+            "西犬島",
+            "西洋島"
+          ],
+          "options_en": [
+            "Xiyin Island",
+            "Xiquan Island",
+            "Xiyang Island"
+          ],
+          "answer": 1,
+          "explain": "西莒島又稱西犬島；1971 年白犬鄉更名莒光鄉後，西犬島改稱西莒島。",
+          "explain_en": "Xiju Island was also known as Xiquan Island; it was renamed Xiju Island after Baiquan Township became Juguang Township in 1971.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E8%A5%BF%E8%8E%92%E5%B3%B6"
+          ],
+          "checked": "2026-12-11"
+        },
+        {
+          "id": "q-xiju-3",
+          "q": "1949 年後西莒島成為前線基地，駐軍期間商貿興盛，一度被稱為什麼？",
+          "q_en": "After 1949 Xiju Island became a frontline base, and its trade flourished during the garrison period. What was it once nicknamed?",
+          "options": [
+            "小上海",
+            "小東京",
+            "小香港"
+          ],
+          "options_en": [
+            "Little Shanghai",
+            "Little Tokyo",
+            "Little Hong Kong"
+          ],
+          "answer": 2,
+          "explain": "國軍東海部隊和美國西方公司駐紮期間，西莒的商貿地位一度加強，曾被稱為「小香港」。",
+          "explain_en": "While the ROC military's East Sea force and the American Western Company were stationed there, Xiju's role in trade grew stronger and it was once called 'Little Hong Kong'.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E8%A5%BF%E8%8E%92%E5%B3%B6"
+          ],
+          "checked": "2026-12-11"
+        }
+      ]
+    },
+    "東引": {
+      "name_en": "Dongyin",
+      "questions": [
+        {
+          "id": "q-dongyin-1",
+          "q": "東引島的舊稱是什麼？",
+          "q_en": "What was Dongyin Island formerly called?",
+          "options": [
+            "東犬島",
+            "東湧島",
+            "東莒島"
+          ],
+          "options_en": [
+            "Dongquan Island",
+            "Dongyong Island",
+            "Dongju Island"
+          ],
+          "answer": 1,
+          "explain": "東引島亦稱東引，是連江縣東引鄉的主島嶼，舊稱東湧島。",
+          "explain_en": "Dongyin Island, also called Dongyin, is the main island of Dongyin Township in Lienchiang County. It was formerly called Dongyong Island.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E6%9D%B1%E5%BC%95%E5%B3%B6"
+          ],
+          "checked": "2026-12-11"
+        },
+        {
+          "id": "q-dongyin-2",
+          "q": "東引島燈塔（東湧燈塔）是在哪一年落成的？",
+          "q_en": "In which year was Dongyin Island Lighthouse (Dongyong Lighthouse) completed?",
+          "options": [
+            "1928 年",
+            "1949 年",
+            "1904 年"
+          ],
+          "options_en": [
+            "1928",
+            "1949",
+            "1904"
+          ],
+          "answer": 2,
+          "explain": "東湧燈塔完工於清光緒 30 年（1904 年），1958 年至 1989 年因軍事理由暫停使用，1989 年恢復運作。",
+          "explain_en": "Dongyong Lighthouse was completed in 1904, the 30th year of the Guangxu reign. It was out of use from 1958 to 1989 for military reasons and resumed operation in 1989.",
+          "poi": "mz-0016",
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E6%9D%B1%E5%BC%95%E5%B3%B6%E7%87%88%E5%A1%94"
+          ],
+          "checked": "2026-12-11"
+        },
+        {
+          "id": "q-dongyin-3",
+          "q": "東引島經中柱島，和西引島（清水島）用什麼相連？",
+          "q_en": "Dongyin Island is linked through Zhongzhu Island to Xiyin Island (Qingshui Island). What connects them?",
+          "options": [
+            "中柱堤",
+            "南北竿大橋",
+            "大坵橋"
+          ],
+          "options_en": [
+            "The Zhongzhu Causeway",
+            "The Nangan-Beigan Bridge",
+            "The Daqiu Bridge"
+          ],
+          "answer": 0,
+          "explain": "東引分為東引、西引（又名清水島）兩島，目前東引島經中柱島（又稱中引），與西引島以中柱堤相連。",
+          "explain_en": "Dongyin consists of two islands, Dongyin and Xiyin (also called Qingshui Island). Dongyin Island is now linked through Zhongzhu Island (also called Zhongyin) to Xiyin Island by the Zhongzhu Causeway.",
+          "poi": null,
+          "sources": [
+            "https://zh.wikipedia.org/zh-tw/%E6%9D%B1%E5%BC%95%E5%B3%B6"
+          ],
+          "checked": "2026-12-11"
+        }
+      ]
+    }
+  }
+}

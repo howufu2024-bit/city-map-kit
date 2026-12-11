@@ -561,3 +561,13 @@ test("修正 3：accept_city 與同類工具的 playwright-core 與 Chrome 路�
     assert.doesNotMatch(t, /["'`][A-Za-z]:[\\/]/, `${f} 含磁碟機代號開頭的絕對路徑`);
   }
 });
+
+test("D8 步驟 10：accept_city 的行程斷言只在 expect.json 有 itineraries 時執行，且檢查行程數、路線鈕、清單項數、折線 mesh；馬祖 expect.json 預期 2 條", () => {
+  const t = readFileSync(join(ROOT, "tools", "platform", "accept_city.mjs"), "utf8");
+  assert.match(t, /if \(EXPECT\.itineraries !== undefined\) \{/);
+  for (const k of ["data/itineraries.json 行程數等於 itineraries", "路線鈕顯示狀態", "路線清單的一日行程項數等於 itineraries", "選取第一條行程後折線 mesh 存在"]) assert.ok(t.includes(k), k);
+  const matsu = JSON.parse(readFileSync(join(ROOT, "cities", "matsu", "expect.json"), "utf8"));
+  assert.equal(matsu.itineraries, 2);
+  const kh = join(ROOT, "cities", "kaohsiung", "expect.json");
+  if (existsSync(kh)) assert.equal(JSON.parse(readFileSync(kh, "utf8")).itineraries, undefined);
+});

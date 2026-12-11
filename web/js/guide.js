@@ -2,7 +2,7 @@
 // 上一島與下一島按鈕（依導覽清單的地理順序走 6 座核心島，再走 5 座外圍區域島）、島內各區的切換按鈕、
 // 右下小地圖（島外框加島內區界細線、目前所在島高亮、視野四邊形，可點擊或拖曳）、右上指北針。
 import * as THREE from "three";
-import { CAMERA, NAV, TERRAIN, MINIMAP, LABELS } from "./config.js";
+import { CAMERA, NAV, TERRAIN, MINIMAP, LABELS, STAMP_DISTRICTS } from "./config.js";
 import { placeList } from "./places-core.js";
 import { pointInRing } from "./engine/geo.js";
 import { tr, districtName, stText } from "./i18n.js";
@@ -168,6 +168,8 @@ export function createGuide({ places, nav, camera, float, viewBounds, getHome, f
     const isl = d.island;
     hereEl.querySelector("b").textContent = placeLabel(d);
     hereStamp.setAttribute("aria-label", stText("hereBtnLabel", { name: districtName(d.name, true) }));
+    // 該區不在集章單位（stamps.districts）時隱藏「在此集章」；集章單位含全部區時不動樣式
+    hereStamp.style.display = STAMP_DISTRICTS.includes(d.name) ? "" : "none";
     hereEl.style.setProperty("--c", hex(TERRAIN.palette[d.color % TERRAIN.palette.length]));
     if (isl !== shownIsland) renderSub(isl);
     for (const b of subEl.children) b.setAttribute("aria-pressed", String(b.dataset.name === d.name));

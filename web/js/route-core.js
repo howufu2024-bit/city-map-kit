@@ -8,7 +8,7 @@
 // 起訖點是景點本身（虛擬節點）：有 walknet 停靠點（stops，沿保留走廊接到橋頭）時從停靠點進出路網，
 // 另外只接「不比停靠點遠 ENTRY_SLACK 以上」的其他連通區節點（大型地標佔地常跨在兩塊之間）；
 // 沒有停靠點時（渡輪岸點）連到附近每個連通區最近的節點。同島且很近時也可直接走過去。大型地標（夜市、車站）另從各方位最近的節點進出。
-// {ferry} 航段走鼓山與旗津之間的渡輪航線。輸出折線點 {x, z, a, b, t, kind, deck, span, bt}：
+// {ferry} 航段走渡輪航線：id 在 walknet.ferries（多條航線，每條有端點與沿航線的 pts）找，找不到時用單一航段 walknet.ferry（鼓山與旗津之間，直線 12 段）。輸出折線點 {x, z, a, b, t, kind, deck, span, bt}：
 //   (a, b, t) 為浮島高度插值（島 a、島 b、權重），橋上的點另有 deck（road、rail）、span（橋長）、bt（沿橋比例）。
 import { heapPush, heapPop, PATH_COST } from "./walk-core.js";
 
@@ -239,7 +239,7 @@ function simplify(pts, tol) {
 export function buildRoute(G, walk, pois, route) {
   const { net, bridges } = G;
   const stops = routeStops(route).map((s) => ({ ...s, pt: -1 }));
-  const ferry = walk.ferry;
+  const ferryOf = (id) => walk.ferries?.[id] ?? walk.ferry;
   const raw = [];
   const push = (p) => raw.push(p);
   const ground = (x, z, isl, kind = "walk") => push({ x, z, a: isl, b: isl, t: 0, kind });
@@ -314,14 +314,29 @@ export function buildRoute(G, walk, pois, route) {
     if (prev) {
       const leg = { from: prev.id, to: s.id, ok: true, len: 0, walknet: 0, links: 0, linkLen: 0, bridges: 0, rail: 0, ferry: !!pendingFerry, snapFrom: 0, snapTo: 0 };
       const start = raw.length - 1;
-      if (pendingFerry) {
+      const ferry = pendingFerry ? ferryOf(pendingFerry.id) : null;
+      if (pendingFerry && !(ferry?.a && ferry?.b)) {
+        // 找不到這條航線：路段標為不連通，折線直接連到下一站
+        leg.ok = false;
+        pendingFerry = null;
+      } else if (pendingFerry) {
         // 渡輪：走到出發岸邊，岸邊、碼頭、對岸碼頭、對岸岸邊，再走到下一站
-        const [A, B] = prev.at.isl === ferry.b.isl ? [ferry.b, ferry.a] : [ferry.a, ferry.b];
+        const reversed = prev.at.isl === ferry.b.isl;
+        const [A, B] = reversed ? [ferry.b, ferry.a] : [ferry.a, ferry.b];
         run(prev.at, { x: A.shore[0], z: A.shore[1], isl: A.isl }, leg);
         ground(A.shore[0], A.shore[1], A.isl);
-        for (let k = 0; k <= FERRY_STEPS; k++) {
-          const f = k / FERRY_STEPS;
-          push({ x: A.dock[0] + (B.dock[0] - A.dock[0]) * f, z: A.dock[1] + (B.dock[1] - A.dock[1]) * f, a: A.isl, b: B.isl, t: f, kind: "ferry" });
+        if (Array.isArray(ferry.pts) && ferry.pts.length >= 2) {
+          // 沿航線 pts 推點（出發端在 b 時反轉），t 依累積長度比例
+          const line = reversed ? [...ferry.pts].reverse() : ferry.pts;
+          const cum = [0];
+          for (let k = 1; k < line.length; k++) cum.push(cum[k - 1] + Math.hypot(line[k][0] - line[k - 1][0], line[k][1] - line[k - 1][1]));
+          const total = cum[cum.length - 1];
+          line.forEach((q, k) => push({ x: q[0], z: q[1], a: A.isl, b: B.isl, t: total > 0 ? cum[k] / total : k / (line.length - 1), kind: "ferry" }));
+        } else {
+          for (let k = 0; k <= FERRY_STEPS; k++) {
+            const f = k / FERRY_STEPS;
+            push({ x: A.dock[0] + (B.dock[0] - A.dock[0]) * f, z: A.dock[1] + (B.dock[1] - A.dock[1]) * f, a: A.isl, b: B.isl, t: f, kind: "ferry" });
+          }
         }
         ground(B.shore[0], B.shore[1], B.isl);
         run({ x: B.shore[0], z: B.shore[1], isl: B.isl }, here, leg);

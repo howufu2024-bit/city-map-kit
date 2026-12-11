@@ -78,6 +78,42 @@ export function validateCity(cfg) {
   }
 }
 
+// 章面圖示代號（web/js/stamp-art.js 的 const I 內的鍵）：stamps.icons 的值必須是其中之一
+export function stampIconCodes() {
+  const src = readFileSync(join(ROOT, "web", "js", "stamp-art.js"), "utf8");
+  const body = src.slice(src.indexOf("const I = {"), src.indexOf("\n};", src.indexOf("const I = {")));
+  return [...body.matchAll(/^  (\w+): `/gm)].map((m) => m[1]);
+}
+
+// stamps 區段（選填）檢查：districts 為 order.districts 的非空子集且不重複；unit 為 {zh, en} 非空字串；icons 的鍵屬於集章單位、值為既有圖示代號。
+// 須在 resolveCity 之後呼叫（order.districts 可能由 groups.json 推得）
+export function validateStamps(resolved) {
+  const st = resolved.stamps;
+  if (st === undefined) return;
+  if (!st || typeof st !== "object" || Array.isArray(st)) fail("stamps", "必須是物件");
+  const all = resolved.order.districts;
+  let units = all;
+  if (st.districts !== undefined) {
+    if (!Array.isArray(st.districts) || !st.districts.length || !st.districts.every(isStr)) fail("stamps.districts", "必須是非空字串陣列");
+    if (new Set(st.districts).size !== st.districts.length) fail("stamps.districts", "不得有重複");
+    const bad = st.districts.filter((d) => !all.includes(d));
+    if (bad.length) fail("stamps.districts", `必須是 order.districts 的子集，不在其中：${bad.join("、")}`);
+    units = st.districts;
+  }
+  if (st.unit !== undefined) {
+    if (!st.unit || typeof st.unit !== "object" || Array.isArray(st.unit)) fail("stamps.unit", "必須是物件 {zh, en}");
+    for (const k of ["zh", "en"]) if (!isStr(st.unit[k])) fail(`stamps.unit.${k}`, "必須是非空字串");
+  }
+  if (st.icons !== undefined) {
+    if (!st.icons || typeof st.icons !== "object" || Array.isArray(st.icons)) fail("stamps.icons", "必須是物件");
+    const codes = stampIconCodes();
+    for (const [k, v] of Object.entries(st.icons)) {
+      if (!units.includes(k)) fail(`stamps.icons.${k}`, "鍵必須是集章單位（stamps.districts，未設時為 order.districts）之一");
+      if (!codes.includes(v)) fail(`stamps.icons.${k}`, `圖示代號 ${JSON.stringify(v)} 不存在於 stamp-art.js`);
+    }
+  }
+}
+
 // order、names_en 未設時，由 <data_dir>/geo/groups.json 推得
 function deriveFromGroups(cfg, cityDir) {
   const gp = join(cityDir, cfg.data_dir, "geo", "groups.json");
@@ -108,6 +144,7 @@ export function resolveCity(cfg, cityDir) {
 export function renderCityJs(cfg, cityDir) {
   validateCity(cfg);
   const r = resolveCity(cfg, cityDir);
+  validateStamps(r);
   const web = {};
   for (const k of Object.keys(r)) if (!WEB_DROP.includes(k)) web[k] = r[k];
   return `// 由 cities/${cfg.id}/city.config.json 產生，勿手改。重新產生：node tools/platform/build_city_js.mjs\nexport const CITY = ${JSON.stringify(web, null, 2)};\n`;
@@ -116,7 +153,13 @@ export function renderCityJs(cfg, cityDir) {
 export function renderWorkerCityJs(cfg, siteCfg, cityDir) {
   validateCity(cfg);
   const r = resolveCity(cfg, cityDir);
+  validateStamps(r);
   const c = { id: r.id, address_prefix: r.address_prefix, bounds: r.bounds, admin: r.admin };
+  // 集章單位集合（stamps.districts，否則 order.districts）與 admin.districts 集合不同時才寫入 stamp_districts（不看 features.stamps）；
+  // 兩集合相同（例如 38 區城市）不加鍵，Worker 讀 CITY.stamp_districts ?? DISTRICTS
+  const stampUnits = r.stamps?.districts ?? r.order.districts;
+  const sortedJson = (a) => JSON.stringify([...a].sort());
+  if (sortedJson(stampUnits) !== sortedJson(r.admin.districts)) c.stamp_districts = [...stampUnits];
   c.features = r.features; // 第 6 階段步驟 9：setup 狀態端點讀功能旗標
   if (r.features.weather) { const { station_en, ...w } = r.weather; void station_en; c.weather = w; }
   if (r.features.transit) {

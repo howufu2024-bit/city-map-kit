@@ -11,7 +11,10 @@
   "poiEnCount": 14,
   "overviewIsles": 4,
   "vesselsEnabled": true,
-  "itemsMin": 101,
+  "itemsMin": 102,
+  "stampsEnabled": true,
+  "stampTotal": 8,
+  "itineraries": 2,
   "errors": 0,
   "badResponses": 0
 }

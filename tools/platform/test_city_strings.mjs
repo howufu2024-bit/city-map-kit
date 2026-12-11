@@ -4,7 +4,7 @@
 import realTest from "node:test";
 import assert from "node:assert/strict";
 import { execSync, spawnSync } from "node:child_process";
-import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
+import { cpSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -40,7 +40,7 @@ const { join } = await import("node:path");
 const url = (f) => pathToFileURL(join(tree, "web", "js", f)).href;
 const cfg = await import(url("config.js"));
 const i18n = await import(url("i18n.js"));
-const keys = ["btn", "btnLabel", "title", "certTitle", "certTitleFull", "rcTitle", "rcShareTitle"];
+const keys = ["btn", "btnLabel", "title", "hint", "certTitle", "certTitleFull", "rcTitle", "rcShareTitle"];
 const stamp = Object.fromEntries(keys.map((k) => [k, (k.startsWith("rc") ? i18n.vText : i18n.stText)(k, { name: "X" })]));
 const names = JSON.parse(process.argv[4]);
 const dn = Object.fromEntries(names.map((n) => [n, [i18n.districtName(n), i18n.districtName(n, true)]]));
@@ -59,7 +59,9 @@ for (const lang of ["zh", "en"]) {
     const a = dump(oldTree, lang);
     const b = dump(ROOT, lang);
     assert.equal(a.nNames, 38);
-    assert.deepStrictEqual(Object.keys(b.cfg), Object.keys(a.cfg));
+    // 有意的變更（馬祖 D8 步驟 5）：config.js 新增匯出 STAMP_DISTRICTS（集章單位；高雄未設 stamps.districts，值等於 DISTRICT_ORDER），其餘匯出不變
+    assert.deepStrictEqual(Object.keys(b.cfg).filter((k) => k !== "STAMP_DISTRICTS"), Object.keys(a.cfg));
+    assert.deepStrictEqual(b.cfg.STAMP_DISTRICTS, a.cfg.DISTRICT_ORDER);
     // 有意的變更（馬祖步驟 10）：POI.modelSizeBy 補登步驟 7 新增的 7 種模型（沿用各自原替代模型的值），高雄不使用這些模型
     const poiNew = { tunnel: 1.6, fort: 1.3, village: 1.4, monument: 1.45, lighthouse: 1.4, pier: 1.45, airport: 1.3 };
     const want = { ...a.cfg, POI: { ...a.cfg.POI, modelSizeBy: { ...a.cfg.POI.modelSizeBy, ...poiNew } } };
@@ -235,6 +237,130 @@ test("auth-core.js 的 escRe 正確轉義特殊字元，address_prefix 含特殊
     const r = spawnSync(process.execPath, ["--input-type=module", "-e", `const m = await import(${JSON.stringify(pathToFileURL(join(dir, "web/js/auth-core.js")).href)}); console.log(JSON.stringify([m.districtOfAddress("示.範(縣)甲乙鄉某路"), m.districtOfAddress("示x範(縣)甲乙鄉某路"), m.districtOfAddress("示.範縣甲乙鄉某路")]));`], { encoding: "utf8" });
     assert.equal(r.status, 0, r.stderr);
     assert.deepStrictEqual(JSON.parse(r.stdout), ["甲乙鄉", "", ""]);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+// ── 馬祖 D8 步驟 5：集章引擎通用化。高雄的集章字串、章面圖示、章面 SVG、集章單位、章數必須與 D8 起點（START）逐項相同 ──
+const D8_START = "1edc1718d4ce1d59f18be2b8bc6ea8c0b5d99bc0";
+const hasStart = spawnSync("git", ["cat-file", "-e", `${D8_START}^{commit}`], { cwd: ROOT, stdio: "ignore" }).status === 0;
+const old8 = join(tmp, "old-d8");
+if (hasStart) {
+  mkdirSync(old8);
+  execSync(`git archive --format=tar ${D8_START} web/js | tar -x -C "${old8}"`, { cwd: ROOT, stdio: "pipe" });
+} else {
+  const msg = `D8 起點 commit ${D8_START} 不存在於此 repo，步驟 5 恆等案例略過`;
+  if (requireExternal()) throw new Error(msg + "；KHMAP_REQUIRE_EXTERNAL=1 時不得略過");
+  console.log("skip：" + msg);
+}
+const test8 = hasStart ? realTest : Object.assign(() => {}, { after: () => {} });
+const DUMP8 = String.raw`
+const [tree, lang, keysJson] = process.argv.slice(2);
+globalThis.location = { search: lang === "en" ? "?lang=en" : "", hostname: "localhost", href: "http://localhost/" };
+const norm = (v) => JSON.parse(JSON.stringify(v ?? null, (k, x) => (x === Infinity ? "__Inf__" : typeof x === "function" ? "__fn__" : x)));
+const { pathToFileURL } = await import("node:url");
+const { join } = await import("node:path");
+const url = (f) => pathToFileURL(join(tree, "web", "js", f)).href;
+const cfg = await import(url("config.js"));
+const i18n = await import(url("i18n.js"));
+const art = await import(url("stamp-art.js"));
+const { stKeys, vKeys } = JSON.parse(keysJson);
+const vars = { name: "X", n: 3, total: 38, date: "2026-01-02", slot: "S", slots: "S1、S2", dist: "10 m", r: 150, title: "T", id: "i", min: 5, label: "L" };
+const out = {};
+out.stText = Object.fromEntries(stKeys.map((k) => [k, i18n.stText(k, vars)]));
+out.vText = Object.fromEntries(vKeys.map((k) => [k, i18n.vText(k, vars)]));
+const D = cfg.DISTRICT_ORDER;
+out.icons = norm(art.STAMP_ICON);
+out.iconKeysOrder = Object.keys(art.STAMP_ICON);
+out.svg = Object.fromEntries(D.map((d) => [d, art.stampSvg(d, i18n.stampLabel(d))]));
+out.svgFull = Object.fromEntries(D.map((d) => [d, art.stampSvg(d, i18n.districtName(d, true))]));
+out.label = D.map((d) => [i18n.stampLabel(d), i18n.districtName(d), i18n.districtName(d, true)]);
+out.color = D.map((d, i) => art.stampColor(i, cfg.STAMPS.palette));
+out.total = cfg.STAMPS.total;
+out.palette = cfg.STAMPS.palette;
+out.stampDistricts = cfg.STAMP_DISTRICTS ?? cfg.DISTRICT_ORDER;
+out.order = D;
+process.stdout.write(JSON.stringify(out));
+`;
+const script8 = join(tmp, "dump8.mjs");
+writeFileSync(script8, DUMP8);
+const textKeys = (name) => [...OLD_I18N8.match(new RegExp(`const ${name} = \\{(.*?)\\n\\};`, "s"))[1].matchAll(/^  (\w+): \[/gm)].map((m) => m[1]);
+const OLD_I18N8 = hasStart ? readFileSync(join(old8, "web/js/i18n.js"), "utf8") : "";
+const dump8 = (tree, lang) => {
+  const keys = JSON.stringify({ stKeys: textKeys("STAMP_TEXT"), vKeys: textKeys("VISIT_TEXT") });
+  const r = spawnSync(process.execPath, [script8, tree, lang, keys], { encoding: "utf8", maxBuffer: 1 << 28 });
+  assert.equal(r.status, 0, r.stderr);
+  return JSON.parse(r.stdout);
+};
+
+for (const lang of ["zh", "en"]) {
+  test8(`D8 步驟 5 高雄恆等：STAMP_TEXT 與 VISIT_TEXT 全部鍵、STAMP_ICON、38 區 stampSvg、區名與章色、STAMPS（${lang}）`, () => {
+    const a = dump8(old8, lang);
+    const b = dump8(ROOT, lang);
+    assert.ok(Object.keys(a.stText).length >= 40, "STAMP_TEXT 鍵數");
+    assert.ok(Object.keys(a.vText).length >= 40, "VISIT_TEXT 鍵數");
+    assert.equal(a.order.length, 38);
+    assert.deepStrictEqual(b.stText, a.stText);
+    assert.deepStrictEqual(b.vText, a.vText);
+    assert.deepStrictEqual(b.icons, a.icons);
+    assert.deepStrictEqual(b.iconKeysOrder, a.iconKeysOrder);
+    assert.deepStrictEqual(b.svg, a.svg);
+    assert.deepStrictEqual(b.svgFull, a.svgFull);
+    assert.deepStrictEqual(b.label, a.label);
+    assert.deepStrictEqual(b.color, a.color);
+    assert.deepStrictEqual(b.total, a.total);
+    assert.deepStrictEqual(b.palette, a.palette);
+    assert.deepStrictEqual(b.order, a.order);
+    assert.deepStrictEqual(b.stampDistricts, a.order, "STAMP_DISTRICTS 與舊 DISTRICT_ORDER 相同");
+    assert.equal(b.total, 38);
+  });
+}
+
+// 非高雄設定：以暫存樹（複製現行 web/js，換掉 city.js）驗證單位字、章數、圖示覆寫
+// 以高雄的 city.js 為底，換成 4 個集章單位（甲乙丙丁）並疊上 stamps 設定
+const withStamps = (stamps) => {
+  const text = readFileSync(join(ROOT, "web/js/city.js"), "utf8");
+  const c = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1));
+  c.order = { islands: c.order.islands, districts: ["甲", "乙", "丙", "丁"] };
+  c.names_en = { districts: { 甲: "Jia", 乙: "Yi", 丙: "Bing", 丁: "Ding" }, islands_short: {} };
+  if (stamps) c.stamps = stamps;
+  return `export const CITY = ${JSON.stringify(c, null, 2)};\n`;
+};
+test("集章設定：stamps.districts、unit、icons 生效；未設 unit 時沿用「區」「district」", () => {
+  const dir = mkdtempSync(join(tmpdir(), "city-stamps-"));
+  try {
+    cpSync(join(ROOT, "web", "js"), join(dir, "web", "js"), { recursive: true, filter: (s) => !/\.bak-/.test(s) });
+    const probe = `
+      globalThis.location = { search: process.argv[1] === "en" ? "?lang=en" : "", hostname: "localhost", href: "http://localhost/" };
+      const cfg = await import(${JSON.stringify(pathToFileURL(join(dir, "web/js/config.js")).href)});
+      const i = await import(${JSON.stringify(pathToFileURL(join(dir, "web/js/i18n.js")).href)});
+      const a = await import(${JSON.stringify(pathToFileURL(join(dir, "web/js/stamp-art.js")).href)});
+      console.log(JSON.stringify({ sd: cfg.STAMP_DISTRICTS, total: cfg.STAMPS.total, btn: i.stText("btnLabel"), hint: i.stText("hint"), full: i.stText("certTitleFull"), icon: a.STAMP_ICON["甲"] ?? null, icon38: a.STAMP_ICON["旗津區"] ?? null, svg: a.stampSvg("甲", "甲").includes("<path") }));
+    `;
+    const run = (extra, lang = "zh") => {
+      writeFileSync(join(dir, "web/js/city.js"), withStamps(extra));
+      const r = spawnSync(process.execPath, ["--input-type=module", "-e", probe, lang], { encoding: "utf8" });
+      assert.equal(r.status, 0, r.stderr);
+      return JSON.parse(r.stdout);
+    };
+    const none = run(null);
+    assert.deepStrictEqual(none.sd, ["甲", "乙", "丙", "丁"]);
+    assert.equal(none.total, 4);
+    assert.equal(none.btn, "打開集章冊：到場打卡集章、主題路線與 4 區知識章");
+    assert.equal(none.full, "全區制霸");
+    assert.equal(none.icon, null);
+    assert.equal(none.icon38, "lighthouse");
+    const set = run({ districts: ["甲", "丙", "丁"], unit: { zh: "島", en: "island" }, icons: { 甲: "temple" } });
+    assert.deepStrictEqual(set.sd, ["甲", "丙", "丁"]);
+    assert.equal(set.total, 3);
+    assert.equal(set.btn, "打開集章冊：到場打卡集章、主題路線與 3 島知識章");
+    assert.equal(set.hint, "選一島答題，答對就蓋章。");
+    assert.equal(set.full, "全島制霸");
+    assert.equal(set.icon, "temple");
+    assert.equal(set.icon38, "lighthouse");
+    const en = run({ unit: { zh: "島", en: "island" } }, "en");
+    assert.equal(en.btn, "Open the stamp book: on-site check-in stamps, routes and 4 island quiz stamps");
+    assert.equal(en.hint, "Pick an island and answer a question to earn its stamp.");
+    assert.equal(en.full, "All 4 islands conquered");
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 

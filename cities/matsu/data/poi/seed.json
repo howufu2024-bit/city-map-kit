@@ -4746,5 +4746,48 @@
     "geocode": {
       "method": "research"
     }
+  },
+  {
+    "id": "mz-0102",
+    "slug": "qingshui-ao",
+    "name": "清水澳",
+    "kind": "spot",
+    "category": "viewpoint",
+    "district": "東引鄉",
+    "address": "連江縣東引鄉清水澳",
+    "lat": 26.379031,
+    "lng": 120.476909,
+    "coord_source": "osm",
+    "coord_ref": "n5146823559",
+    "summary": "東引西岸的海灣，官方藍眼淚專題頁列為觀賞點。",
+    "highlights": [
+      "官方藍眼淚專題頁列為東引觀賞點",
+      "藍眼淚出現與否視海象與季節而定，行前先確認",
+      "海灣地形，近岸活動注意潮汐與風浪"
+    ],
+    "best_time": [
+      "morning",
+      "afternoon"
+    ],
+    "indoor": false,
+    "featured": false,
+    "tags": [
+      "海灣",
+      "藍眼淚"
+    ],
+    "sources": [
+      {
+        "url": "https://www.matsu-nsa.gov.tw/zh-TW/topics/11",
+        "title": "藍眼淚 - 馬祖國家風景區觀光資訊網",
+        "accessed": "2026-12-11"
+      }
+    ],
+    "confidence": "medium",
+    "model": "mountain",
+    "x": 53521.1,
+    "z": -27746.4,
+    "geocode": {
+      "method": "research"
+    }
   }
 ]

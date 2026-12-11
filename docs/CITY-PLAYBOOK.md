@@ -139,7 +139,7 @@
 | `candidates.json` 怎麼用 | 只當線索（名稱、座標、類別）。OSM 資料採 ODbL 授權，站台頁尾已標示 OSM 授權 |
 | 檢查沒過 | 訊息會寫「第 N 筆 <slug>：…」，逐筆修正；常見是 `address` 沒含鄉名、`summary` 超過 40 字、`island` 不在塊名裡 |
 
-## 選用：主題路線（草稿，尚未接入自動檢查）
+## 選用：主題路線（草稿）與一日行程
 
 為城市設計幾條主題路線（例如半日美食、離島小旅行）。目前專案的自動檢查與資料格式只對基準站完成（路線檢查工具綁定基準站的資料），新城市的路線沒有通用的自動檢查，所以這一段只產出草稿文件，由站長人工挑選與確認，不會進組站、不會改任何資料檔。
 
@@ -172,7 +172,16 @@
   - 不要寫來源沒有的資訊。
 ```
 
-草稿通過你的人工確認後，路線要接進地圖，目前沒有現成流程（尚未對新城市驗證，已知限制）；需要時請開 Issue 說明需求。
+草稿通過你的人工確認後，主題路線（`routes`）仍沒有現成流程；一日行程（跳島行程）有現成流程，見下節。
+
+### 把一日行程接進地圖（馬祖 D8 步驟 10 實測流程）
+
+1. 在 `cities/<id>/city.config.json` 的 `research.itineraries` 設行程數範圍（`min_count`、`max_count`）。跨島行程另加 `ferries`：每條航線一個鍵（例：`nb`），內含 `minutes`（官方航程分鐘）、`ends`（兩端港口的景點 id，須在 seed 與 poi-scene）、`window`（官方首末班時間）、`source`（官方頁，主機須在 `research.quiz.source_hosts` 內且非 Google）、`checked`（查證日期）。
+2. 重產路網：`tools/geo/build_walknet.py` 會依場景的往返航線寫入 `data/geo/walknet.json` 的 `ferries`；航線 id 與 `ferries` 設定一致。
+3. 手寫 `cities/<id>/data/itineraries.json`（格式同高雄；`schedule` 每站含 `poi`、`arrive`、`stay`、`from`、`hours`）。渡輪段寫 `from: {mode: "ferry", min: <官方航程>, route: "<航線 id>"}`，上一站與下一站必須是該航線的兩個港口，兩個港口站的 `stay` 不少於 10 分鐘；同一景點在同一行程只能列一次，所以只列單程，回程寫在最後一站 `tip` 與 `unmatched_note`。營業時間沒有結構化資料時，`hours` 一律 `unconfirmed`。每條行程的 `sources` 須含官方交通頁；不得編造班次或時間，查不到就不寫。
+4. 檢查：`node tools/routes/check_itineraries.mjs --city cities/<id>`，最後一行須為「全部通過」（含渡輪段連通、時間窗、港口停留、地圖折線）。
+5. 開功能：`city.config.json` 的 `features.itineraries` 改 `true`；`expect.json` 加 `"itineraries": <行程數>`。
+6. 組站驗收：`build_city.mjs` 組站並供站後執行 `accept_city.mjs`；有 `itineraries` 預期時，工具會核對 `data/itineraries.json` 行程數、HUD「路線」鈕未隱藏、路線清單的一日行程項數與 id、選取第一條行程後折線 mesh 在場景中且各路段連通。沒有 `itineraries` 預期時（例如高雄）這段跳過。
 
 ## 品質清單（站長自己對照）
 

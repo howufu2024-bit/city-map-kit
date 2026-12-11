@@ -1,7 +1,7 @@
 // 景點詳情卡（docs/STAGE3-SPEC.md 第三節，由視覺整理的簡易介紹卡擴充）：桌機在畫面左側，手機是 bottom sheet。
 // 內容：模型縮圖、類別眉標、名稱、summary、重點磚、地址（複製、Google 地圖）、營業時間、價位、室內戶外、最近捷運站（點站名飛過去）、
 // 用餐或推薦時段五格時間軸、資料來源與可信度、收藏、分享、關閉。role="dialog"，開卡時焦點移到標題，關卡時回到觸發元素。
-import { CARD } from "./config.js";
+import { CARD, STAMP_DISTRICTS } from "./config.js";
 import { tr, EN, stText, catName, kindName, slotName, SLOT_IDS, districtName, poiName, summaryOf, openText } from "./i18n.js";
 import { slotsOf } from "./filter.js";
 import { categoryIcon, UI_ICON } from "./icons.js";
@@ -144,8 +144,8 @@ export function createCard({ onClose, getSeed, favs, thumbs, stationEn, onStatio
       toast(ok ? tr("已複製網址", "Link copied") : tr("無法複製，請手動複製網址列", "Copy failed. Please copy the address bar."));
     });
     acts.append(share);
-    // 集章（N5）：進入該區的答題挑戰
-    if (onStamp) {
+    // 集章（N5）：進入該區的答題挑戰；該區不在集章單位（stamps.districts）時不掛
+    if (onStamp && STAMP_DISTRICTS.includes(p.district)) {
       const dn = districtName(p.district, true);
       const stamp = button("card-act stamp-act", stText("cardBtnLabel", { name: dn }), UI_ICON.stamp);
       stamp.append(el("span", "", stText("cardBtn")));

@@ -4,6 +4,9 @@
 
 用法：CITY_DIR=cities/matsu python -X utf8 tools/poi/osm_candidates.py [--force]
 快取：<data>/raw/osm/poi_candidates.json（存在即不連網，印 skip；--force 重抓）。
+追加模式：--add <OSM 代號>:<category>（可重複，例 n5146823559:viewpoint）。不經 classify、不重排、不重抓：
+  以 OSM API v0.6 取該物件（way 取節點外接框中心，與 Overpass out center 相同），存進 <data>/raw/osm/poi_candidates_add.json，
+  讀現有 candidates.json，把尚未存在的代號附加在尾端後寫回；既有項目逐筆不變。一般模式重產時也把 _add 快取附加在尾端。
 環境變數：OVERPASS_ENDPOINTS（逗號分隔，依序輪換）、OVERPASS_MAX_TIME（curl 逾時秒，預設 300）、OVERPASS_GAP（請求間隔秒，預設 2）。
 HTTP 一律透過 curl 子行程（不用 urllib、ssl、hashlib）。
 """
@@ -133,6 +136,90 @@ def build_candidates(elements, townships):
     return items
 
 
+API = 'https://api.openstreetmap.org/api/0.6/'
+ADD_KIND = {'cafe': 'food', 'restaurant': 'food'}
+
+
+def parse_code(code):
+    """'n123' -> ('node', 123)；way 為 w、relation 為 r（relation 不支援）。"""
+    import re
+    m = re.match(r'^([nw])(\d+)$', code)
+    if not m:
+        raise ValueError('不支援的 OSM 代號（只收 n、w 開頭）：%s' % code)
+    return ('node' if m.group(1) == 'n' else 'way'), int(m.group(2))
+
+
+def element_from_api(typ, oid, doc):
+    """OSM API 回傳（node 的 .json 或 way 的 full.json）轉成 Overpass out center 形式的要素。"""
+    els = doc.get('elements') or []
+    if typ == 'node':
+        for e in els:
+            if e.get('type') == 'node' and e.get('id') == oid:
+                return {'type': 'node', 'id': oid, 'lat': e['lat'], 'lon': e['lon'], 'tags': e.get('tags') or {}}
+        raise ValueError('回傳中沒有 node %d' % oid)
+    nodes = {e['id']: e for e in els if e.get('type') == 'node'}
+    for e in els:
+        if e.get('type') == 'way' and e.get('id') == oid:
+            pts = [nodes[n] for n in e.get('nodes', []) if n in nodes]
+            if not pts:
+                raise ValueError('way %d 沒有節點座標' % oid)
+            la = [p['lat'] for p in pts]
+            lo = [p['lon'] for p in pts]
+            return {'type': 'way', 'id': oid, 'center': {'lat': (min(la) + max(la)) / 2, 'lon': (min(lo) + max(lo)) / 2},
+                    'tags': e.get('tags') or {}}
+    raise ValueError('回傳中沒有 way %d' % oid)
+
+
+def fetch_api_element(code, tries=3):
+    typ, oid = parse_code(code)
+    url = API + typ + '/' + str(oid) + ('/full.json' if typ == 'way' else '.json')
+    for i in range(tries):
+        time.sleep(1.2)
+        r = subprocess.run(['curl', '-s', '-S', '--max-time', '60', '-A', UA, url], capture_output=True)
+        try:
+            return element_from_api(typ, oid, json.loads(r.stdout.decode('utf-8')))
+        except Exception as ex:
+            print('fail', url, str(ex)[:80])
+            time.sleep(5 * (i + 1))
+    sys.exit('giving up on ' + code)
+
+
+def add_candidates(existing, add_elements, cats, townships):
+    """把 add_elements 轉成候選並附加在 existing 尾端；已存在的 osm 代號不重複加入；既有項目不動。
+    cats：{代號: category}。回傳新清單（existing 的物件原樣保留在前段）。"""
+    out = list(existing)
+    seen = {c.get('osm') for c in out}
+    for e in add_elements:
+        code = e['type'][0] + str(e['id'])
+        if code in seen or code not in cats:
+            continue
+        pt = element_point(e)
+        tags = e.get('tags') or {}
+        if pt is None or not tags.get('name'):
+            continue
+        lat, lng = pt
+        out.append({
+            'osm': code,
+            'name': tags['name'],
+            'name_en': tags.get('name:en', ''),
+            'kind': ADD_KIND.get(cats[code], 'spot'),
+            'category': cats[code],
+            'lat': round(lat, 6),
+            'lng': round(lng, 6),
+            'township': assign_township(lat, lng, townships),
+            'tags': {k: tags[k] for k in TAG_KEYS if k in tags},
+        })
+        seen.add(code)
+    return out
+
+
+def load_add_cache(path):
+    if not os.path.exists(path):
+        return {'elements': [], 'cats': {}}
+    with open(path, encoding='utf-8') as f:
+        return json.load(f)
+
+
 def fetch_raw(query, endpoints, gap, max_time, tmp):
     for attempt in range(6):
         ep = endpoints[attempt % len(endpoints)]
@@ -152,8 +239,43 @@ def fetch_raw(query, endpoints, gap, max_time, tmp):
     sys.exit('giving up on poi_candidates')
 
 
+def main_add(C, specs):
+    cats = {}
+    for sp in specs:
+        code, _, cat = sp.partition(':')
+        if not cat:
+            sys.exit('--add 格式為 <OSM 代號>:<category>：' + sp)
+        parse_code(code)
+        cats[code] = cat
+    cp = os.path.join(C.RAW, 'poi_candidates_add.json')
+    cache = load_add_cache(cp)
+    have = {e['type'][0] + str(e['id']) for e in cache['elements']}
+    for code in cats:
+        if code not in have:
+            cache['elements'].append(fetch_api_element(code))
+    cache['cats'].update(cats)
+    cache['fetched_at'] = time.strftime('%Y-%m-%dT%H:%M:%S%z')
+    os.makedirs(C.RAW, exist_ok=True)
+    with open(cp, 'w', encoding='utf-8') as f:
+        json.dump(cache, f, ensure_ascii=False, indent=1)
+    out = os.path.join(C.POI, 'candidates.json')
+    with open(out, encoding='utf-8') as f:
+        existing = json.load(f)
+    with open(os.path.join(C.RAW, 'districts.json'), encoding='utf-8') as f:
+        townships = township_polygons(json.load(f)['elements'])
+    items = add_candidates(existing, cache['elements'], cache['cats'], townships)
+    with open(out, 'w', encoding='utf-8') as f:
+        json.dump(items, f, ensure_ascii=False, indent=1)
+        f.write('\n')
+    print('add candidates', len(existing), '->', len(items), out)
+
+
 def main():
     import city as C
+    if '--add' in sys.argv:
+        specs = [sys.argv[i + 1] for i, a in enumerate(sys.argv[:-1]) if a == '--add']
+        main_add(C, specs)
+        return
     cache = os.path.join(C.RAW, 'poi_candidates.json')
     osm = C.CFG['osm']
     force = '--force' in sys.argv
@@ -180,6 +302,8 @@ def main():
     if not townships:
         sys.exit('districts.json 沒有可用的鄉界')
     items = build_candidates(elements, townships)
+    ac = load_add_cache(os.path.join(C.RAW, 'poi_candidates_add.json'))
+    items = add_candidates(items, ac['elements'], ac['cats'], townships)
     os.makedirs(C.POI, exist_ok=True)
     out = os.path.join(C.POI, 'candidates.json')
     with open(out, 'w', encoding='utf-8') as f:

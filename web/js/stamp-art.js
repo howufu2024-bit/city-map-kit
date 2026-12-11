@@ -2,6 +2,8 @@
 // 顏色用 CSS 變數 --sc（章色），由 style.css 依「已得章或未得章」設定；圖示的淡色填滿用 class "f"。
 // 圖示以 40 x 40 為座標系；沒有明確特色的區用通用圖案（星形、房屋）加區名。
 
+import { CITY } from "./city.js";
+
 const I = {
   lighthouse: `<path class="f" d="M15 36 18 12h4l3 24z"/><path d="M16 8h8v5h-8zM15 8l5-4 5 4M16.5 22h7M10 10h3M27 10h3M9 36h22"/>`,
   plane: `<path class="f" d="M20 4l3 11 13 7v3l-13-3-1 10 5 3v2l-7-1.5L13 37v-2l5-3-1-10L4 25v-3l13-7z"/>`,
@@ -38,7 +40,7 @@ const I = {
 };
 
 // 區名 → 圖示。有明確特色的區用特色圖示，其餘用通用圖案（star、house）
-export const STAMP_ICON = {
+const BASE_ICON = {
   旗津區: "lighthouse", 小港區: "plane", 美濃區: "umbrella", 左營區: "pagoda", 苓雅區: "skyscraper", 鹽埕區: "warehouse",
   鼓山區: "mountain", 茂林區: "butterfly", 那瑪夏區: "peaks", 桃源區: "peaks", 六龜區: "spring", 旗山區: "banana",
   甲仙區: "shell", 杉林區: "tree", 楠梓區: "roundtree", 內門區: "drum", 田寮區: "moon", 燕巢區: "fruit", 岡山區: "jar",
@@ -46,6 +48,9 @@ export const STAMP_ICON = {
   阿蓮區: "temple", 鳳山區: "gate", 大樹區: "pineapple", 鳥松區: "bird", 三民區: "house", 湖內區: "house", 新興區: "lantern",
   前金區: "coin", 前鎮區: "container", 大寮區: "star", 仁武區: "star", 大社區: "star",
 };
+
+// 城市設定的 stamps.icons（鍵為集章單位名、值為上面圖示代號）優先；沒有此設定的城市，結果與 BASE_ICON 相同
+export const STAMP_ICON = { ...BASE_ICON, ...(CITY.stamps?.icons ?? {}) };
 
 // 章色（依區名順序輪流取色）
 export function stampColor(index, palette) {

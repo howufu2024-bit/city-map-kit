@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import { renderFooter } from "./build_brand.mjs";
 import { renderBrandAssets } from "./make_brand.mjs";
-import { buildCity, isBackupName } from "./build_city.mjs";
+import { buildCity, isBackupName, rewriteStampLabel } from "./build_city.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const CLI = join(ROOT, "tools", "platform", "build_city.mjs");
@@ -109,6 +109,31 @@ test("示範市未設選填欄位：以主名稱補預設，仍不含高雄用�
   assert.equal(r.status, 0, r.stderr);
   const html = readFileSync(join(out, "web", "index.html"), "utf8");
   for (const w of ["高雄", "Kaohsiung", "愛河", "捷運", "08009527"]) assert.ok(!html.includes(w), `index.html 仍含「${w}」`);
+  rmSync(base, { recursive: true, force: true });
+});
+
+test("集章鈕 aria-label 依目標城市改寫：單位數與單位字；來源與目標相同時位元組不變；找不到鈕時不動", () => {
+  const html = readFileSync(join(ROOT, "web", "index.html"), "utf8");
+  const src = { id: "kaohsiung" }, dst = { id: "matsu" };
+  assert.equal(rewriteStampLabel(html, src, src, { n: 8, unit: { zh: "島", en: "island" } }), html);
+  const out = rewriteStampLabel(html, src, dst, { n: 8, unit: { zh: "島", en: "island" } });
+  const tag = (h) => /<button\b[^>]*\bid="btn-stamps"[^>]*>/.exec(h)[0];
+  assert.ok(tag(out).includes('aria-label="打開集章冊：到場打卡集章、主題路線與 8 島知識章"'));
+  assert.ok(tag(out).includes('data-en-label="Open the stamp book: on-site check-in stamps, routes and 8 island quiz stamps"'));
+  assert.equal(out.replace(tag(out), tag(html)), html, "除集章鈕外不得有任何差異");
+  assert.equal(rewriteStampLabel(html, src, dst, { n: 38, unit: { zh: "區", en: "district" } }), html, "38 區時與來源相同");
+  assert.equal(rewriteStampLabel("<p>x</p>", src, dst, { n: 1, unit: { zh: "島", en: "island" } }), "<p>x</p>");
+});
+
+test("馬祖組站：集章鈕 aria-label 為 8 島知識章", () => {
+  const base = tmp("bc-st-");
+  const out = join(base, "out");
+  const r = run(["--city", join(ROOT, "cities", "matsu"), "--out", out]);
+  assert.equal(r.status, 0, r.stderr);
+  const html = readFileSync(join(out, "web", "index.html"), "utf8");
+  assert.ok(html.includes("主題路線與 8 島知識章"));
+  assert.ok(html.includes("routes and 8 island quiz stamps"));
+  assert.ok(!html.includes("38 區") && !html.includes("38 district"));
   rmSync(base, { recursive: true, force: true });
 });
 

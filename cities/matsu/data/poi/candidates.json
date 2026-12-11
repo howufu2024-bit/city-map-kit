@@ -4000,5 +4000,18 @@
   "tags": {
    "natural": "peak"
   }
+ },
+ {
+  "osm": "n5146823559",
+  "name": "清水澳",
+  "name_en": "Qingshui'ao",
+  "kind": "spot",
+  "category": "viewpoint",
+  "lat": 26.379031,
+  "lng": 120.476909,
+  "township": "東引鄉",
+  "tags": {
+   "natural": "bay"
+  }
  }
 ]

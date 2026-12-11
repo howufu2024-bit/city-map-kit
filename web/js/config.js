@@ -107,6 +107,8 @@ export const ISLAND_ORDER = CITY.order.islands;
 // 區的順序（島內換區的排序依據）：從鼓山開始，核心區沿外圈順時針（鼓山、左營、楠梓、梓官、橋頭、大社、仁武、鳥松、鳳山、大寮、小港、前鎮、旗津），
 // 再走內圈（鹽埕、前金、三民、新興、苓雅）；接著外圍區依相對市中心的方位順時針（從西北的彌陀開始，最後是東南的林園），各區域島內沿用這個順序
 export const DISTRICT_ORDER = CITY.order.districts;
+// 集章單位（city.config.json 的 stamps.districts，選填；須為 order.districts 的子集）：未設時等於 DISTRICT_ORDER。知識章、證書、集章同步都以此為準
+export const STAMP_DISTRICTS = CITY.stamps?.districts ?? DISTRICT_ORDER;
 
 // 小地圖：群島俯視縮圖（尺寸由 CSS 控制：桌機 168、手機 112 px）
 export const MINIMAP = {
@@ -221,7 +223,7 @@ export const AUTH = { api: SITE.api, timeoutMs: 8000, tripColor: "#e0517a" };
 // N5 闖關集章：題庫檔（每區 3 題，data/quiz/quiz.json）、總區數、章色（依區名順序輪流取色）。紀錄格式與版本見 stamps-core.js
 export const QUIZ_FILE = "../data/quiz/quiz.json";
 export const STAMPS = {
-  total: 38,
+  total: STAMP_DISTRICTS.length,
   palette: ["#e0517a", "#2f9e8a", "#d9822b", "#4f78d0", "#8a62c9", "#b8901c", "#d1613b", "#3f9a55"],
 };
 

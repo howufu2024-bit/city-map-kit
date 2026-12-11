@@ -24,6 +24,8 @@ const VISIT_SLOTS = ["breakfast", "lunch", "afternoon", "dinner", "night"];
 export const MAX_VISITS_PER_REQUEST = 500;
 export const MAX_VISIT_ROUTES_PER_REQUEST = 50;
 const bad = (msg) => new HttpError(400, msg);
+// 集章合法鍵：城市設定有 stamp_districts（集章單位與行政區不同，例如馬祖以島為單位）時用它，否則用行政區
+export const STAMP_KEYS = CITY.stamp_districts ?? DISTRICTS;
 
 // 台北日期（UTC+8）：每日投稿上限的計數 key
 const dayKey = (now) => new Date(now + 8 * 3600e3).toISOString().slice(0, 10);
@@ -212,10 +214,10 @@ export async function handleUserApi(c) {
     const b = await readJson(request);
     if (b.v !== 1 || !b.stamps || typeof b.stamps !== "object" || Array.isArray(b.stamps)) throw bad("集章紀錄格式必須是 { v: 1, stamps: {…} }");
     const entries = Object.entries(b.stamps);
-    if (entries.length > DISTRICTS.length) throw bad("集章數量超過行政區數");
+    if (entries.length > STAMP_KEYS.length) throw bad("集章數量超過行政區數");
     const stmts = [];
     for (const [district, s] of entries) {
-      if (!DISTRICTS.includes(district)) throw bad(`不是${CITY.address_prefix}的行政區：${clean(district, 20) || "?"}`);
+      if (!STAMP_KEYS.includes(district)) throw bad(`不是${CITY.address_prefix}的行政區：${clean(district, 20) || "?"}`);
       if (!s || typeof s !== "object" || !Number.isInteger(s.t) || s.t < T_MIN || s.t > now + 86400e3) throw bad(`${district} 的蓋章時間 t 必須是 2020-01-01 到明天之間的毫秒時間戳`);
       const q = s.q === undefined ? "" : clean(s.q, 40);
       if (q === null) throw bad(`${district} 的題目 id q 必須是 40 字以內的字串`);

@@ -6,7 +6,7 @@ import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from "nod
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { buildCityJs, renderCityJs, validateCity } from "./build_city_js.mjs";
+import { buildCityJs, renderCityJs, renderWorkerCityJs, validateCity, validateStamps, resolveCity, stampIconCodes } from "./build_city_js.mjs";
 import { requireExternal } from "./local_paths.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -151,6 +151,58 @@ test("worker/src/city.js 含步驟 9 新增的 CITY.features、SITE.name、SITE.
   assert.deepStrictEqual(m.SITE.modules, site.modules);
   const web = await import(pathToFileURL(join(ROOT, "web", "js", "city.js")).href);
   assert.equal(web.SITE, undefined); // 瀏覽器版不受影響
+});
+
+test("stamps 區段檢查：高雄無此區段通過；districts 子集、unit、icons 的正反例", () => {
+  const base = resolveCity(cfg, CITY_DIR);
+  validateStamps(base);
+  const withSt = (st) => ({ ...base, stamps: st });
+  const D = base.order.districts;
+  validateStamps(withSt({ districts: D.slice(0, 5), unit: { zh: "島", en: "island" }, icons: { [D[0]]: "temple" } }));
+  validateStamps(withSt({}));
+  assert.throws(() => validateStamps(withSt([])), /city\.config：stamps：必須是物件/);
+  assert.throws(() => validateStamps(withSt({ districts: [] })), /stamps\.districts/);
+  assert.throws(() => validateStamps(withSt({ districts: ["不存在"] })), /子集/);
+  assert.throws(() => validateStamps(withSt({ districts: [D[0], D[0]] })), /重複/);
+  assert.throws(() => validateStamps(withSt({ unit: { zh: "島" } })), /stamps\.unit\.en/);
+  assert.throws(() => validateStamps(withSt({ unit: "島" })), /stamps\.unit/);
+  assert.throws(() => validateStamps(withSt({ icons: { 不存在: "temple" } })), /stamps\.icons/);
+  assert.throws(() => validateStamps(withSt({ districts: D.slice(0, 2), icons: { [D[5]]: "temple" } })), /鍵必須是集章單位/);
+  assert.throws(() => validateStamps(withSt({ icons: { [D[0]]: "nosuchicon" } })), /圖示代號/);
+  assert.ok(stampIconCodes().includes("lighthouse") && stampIconCodes().includes("star") && stampIconCodes().length === 32);
+});
+
+test("stamps 區段錯誤時 renderCityJs 與 renderWorkerCityJs 都丟錯；馬祖設定通過並進前端 city.js，Worker city.js 只多 stamp_districts", () => {
+  const bad = JSON.parse(JSON.stringify(cfg)); bad.stamps = { districts: ["不存在"] };
+  assert.throws(() => renderCityJs(bad, CITY_DIR), /stamps\.districts/);
+  assert.throws(() => renderWorkerCityJs(bad, { url: "x" }, CITY_DIR), /stamps\.districts/);
+  const mz = join(ROOT, "cities", "matsu");
+  const { web, worker } = buildCityJs({ cityDir: mz, sitePath: join(mz, "site.config.json") });
+  assert.match(web, /"stamps": \{/);
+  assert.match(web, /"unit": \{\s*"zh": "島"/);
+  assert.ok(!worker.includes("\"unit\"") && !worker.includes("\"icons\""));
+  assert.equal(worker.split("stamp_districts").length - 1, 1);
+  assert.match(worker, /"stamp_districts": \[\s*"南竿",\s*"北竿",\s*"高登",\s*"大坵",\s*"亮島",\s*"東莒",\s*"西莒",\s*"東引"\s*\]/);
+});
+
+test("Worker city.js 的 stamp_districts：集章單位集合與行政區集合（排序後）相同不寫，不同才寫，不看 features.stamps", () => {
+  const site = { url: "x" };
+  // 高雄：兩集合相同，不加鍵
+  assert.ok(!renderWorkerCityJs(cfg, site, CITY_DIR).includes("stamp_districts"));
+  // 行政區順序不同、集合相同：不加鍵
+  const rev = JSON.parse(JSON.stringify(cfg)); rev.admin.districts = [...cfg.admin.districts].reverse();
+  assert.ok(!renderWorkerCityJs(rev, site, CITY_DIR).includes("stamp_districts"));
+  // 集章單位是行政區的真子集：加鍵，內容為 stamps.districts 原順序
+  const sub = JSON.parse(JSON.stringify(cfg)); sub.stamps = { districts: ["鼓山區", "新興區"] };
+  const w = renderWorkerCityJs(sub, site, CITY_DIR);
+  assert.equal(w.split("stamp_districts").length - 1, 1);
+  assert.match(w, /"stamp_districts": \[\s*"鼓山區",\s*"新興區"\s*\]/);
+  // features.stamps 為 false 時照樣依集合判斷
+  const off = JSON.parse(JSON.stringify(sub)); off.features.stamps = false;
+  assert.ok(renderWorkerCityJs(off, site, CITY_DIR).includes("stamp_districts"));
+  // 高雄產生的 Worker city.js 與 repo 內檔案（以 LF 比對）一致
+  const kh = buildCityJs({ cityDir: CITY_DIR, sitePath: join(ROOT, "site.config.json") }).worker;
+  assert.equal(kh, readFileSync(join(ROOT, "worker", "src", "city.js"), "utf8").replace(/\r\n/g, "\n"));
 });
 
 test("產生檔 --check 通過", () => {

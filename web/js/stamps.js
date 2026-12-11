@@ -3,7 +3,7 @@
 // 玩法：選一區 → 從該區 3 題隨機抽 1 題 → 答對蓋章並顯示解說與來源；答錯可換題再試（三題輪流）。
 // 紀錄存 localStorage（store.js 的 readKey、writeKey 已包 try/catch），不可用時仍可玩、只是不保存。純函式見 stamps-core.js。
 import { CITY } from "./city.js";
-import { QUIZ_FILE, STAMPS, STORAGE_KEYS, DISTRICT_ORDER, SITE_URL } from "./config.js";
+import { QUIZ_FILE, STAMPS, STORAGE_KEYS, STAMP_DISTRICTS, SITE_URL } from "./config.js";
 import { EN, districtName, stText as T, stampLabel, vText as V } from "./i18n.js";
 import { readKey, writeKey, toast } from "./store.js";
 import { emptyBook, parseBook, serializeBook, saveBook, hasStamp, award, stampCount, isCorrect, pickQuestion, sanitizeNick, certDateText, certInfo, canDownloadCert, certFileName, certGrid, standaloneStampSvg, NICK_MAX } from "./stamps-core.js";
@@ -35,8 +35,8 @@ export function createStamps({ onShowPoi = () => {}, visits = null, getSeed = ()
   // 登入同步（auth.js）：新蓋章時通知；整冊讀寫由 getBook、setBook 提供
   let onAward = () => {};
   const app = document.getElementById("app");
-  const valid = new Set(DISTRICT_ORDER);
-  const colorOf = (name) => STAMPS.palette[DISTRICT_ORDER.indexOf(name) % STAMPS.palette.length];
+  const valid = new Set(STAMP_DISTRICTS);
+  const colorOf = (name) => STAMPS.palette[STAMP_DISTRICTS.indexOf(name) % STAMPS.palette.length];
 
   // ── 紀錄 ──
   let book = emptyBook();
@@ -164,7 +164,7 @@ export function createStamps({ onShowPoi = () => {}, visits = null, getSeed = ()
     return cv;
   }
   async function downloadCert() {
-    const info = certInfo(book, DISTRICT_ORDER, STAMPS.total);
+    const info = certInfo(book, STAMP_DISTRICTS, STAMPS.total);
     if (!canDownloadCert(info)) return;
     try {
       const cv = await drawCert(info, nick);
@@ -415,7 +415,7 @@ export function createStamps({ onShowPoi = () => {}, visits = null, getSeed = ()
     const h = el("h2", "", T("title"));
     h.id = "stamps-title";
     h.tabIndex = -1;
-    const n = stampCount(book, DISTRICT_ORDER);
+    const n = stampCount(book, STAMP_DISTRICTS);
     let countText = T("count", { n, total: STAMPS.total });
     if (visits && tab === "routes") countText = V("routesCount", { n: visits.routes.filter((r) => visits.state(r).earned).length, total: visits.routes.length });
     else if (visits && tab === "foot") countText = V("footCount", { n: Object.keys(visits.data.visits).filter((id) => !getSeed() || getSeed().has(id)).length });
@@ -437,7 +437,7 @@ export function createStamps({ onShowPoi = () => {}, visits = null, getSeed = ()
     card.append(el("p", "stamps-hint", T("hint")));
     if (!storageOk) card.append(el("p", "stamps-warn", T("noSave")));
     const grid = el("div", "stamps-grid");
-    for (const name of DISTRICT_ORDER) {
+    for (const name of STAMP_DISTRICTS) {
       const got = hasStamp(book, name);
       const b = el("button", `stamp-cell ${got ? "got" : "none"}`);
       b.type = "button";
@@ -734,7 +734,7 @@ export function createStamps({ onShowPoi = () => {}, visits = null, getSeed = ()
       return !box.hidden;
     },
     get count() {
-      return stampCount(book, DISTRICT_ORDER);
+      return stampCount(book, STAMP_DISTRICTS);
     },
     has: (name) => hasStamp(book, name),
     getBook: () => book,

@@ -323,6 +323,64 @@ try {
   check("真實滑鼠點景點能開卡", true, !!mouse.poi);
   await page.keyboard.press("Escape");
 
+  log("// 集章冊");
+  // 選填斷言 stampsEnabled、stampTotal（D8 步驟 5）：stampsEnabled 為 true 時集章鈕未隱藏，點開集章冊、切到知識章分頁，計數文字為「已集 0 / k 章」，
+  // 章格數與 data/quiz/quiz.json 的區數都等於 k（k = stampTotal）；為 false 時集章鈕必須隱藏
+  if (EXPECT.stampsEnabled !== undefined) {
+    const hidden = await page.evaluate(() => document.getElementById("btn-stamps").hidden);
+    check("集章鈕顯示狀態（stampsEnabled）", EXPECT.stampsEnabled === true, !hidden);
+    if (EXPECT.stampsEnabled === true) {
+      const k = EXPECT.stampTotal;
+      check("stampTotal 為正整數", true, Number.isInteger(k) && k > 0);
+      await page.click("#btn-stamps");
+      await page.waitForSelector("#stamps-tab-quiz", { timeout: 15000 });
+      await page.click("#stamps-tab-quiz");
+      await page.waitForSelector(".stamp-cell", { timeout: 15000 });
+      const countText = ((await page.textContent(".stamps-count")) || "").trim();
+      check("集章冊知識章計數文字", `已集 0 / ${k} 章`, countText);
+      check("知識章章格數等於 stampTotal", k, await page.locator(".stamp-cell").count());
+      const quizJson = await getJson("quiz/quiz.json");
+      check("quiz.json 區數等於 stampTotal", k, Object.keys(quizJson.districts || {}).length);
+      summary.stamps = { hidden, countText, cells: await page.locator(".stamp-cell").count() };
+      await page.keyboard.press("Escape");
+      await page.waitForTimeout(500);
+    }
+  }
+
+  log("// 一日行程");
+  // 選填斷言 itineraries（D8 步驟 10）：預期為行程數（整數）。data/itineraries.json 的行程數等於預期；
+  // 預期大於 0 時「路線」鈕未隱藏、路線清單（__kh.routes.list）的一日行程項數等於預期、選取第一條後折線 mesh 存在並在場景中；
+  // 預期為 0 時「路線」鈕必須隱藏。鍵未提供時整段跳過（既有城市不受影響）
+  if (EXPECT.itineraries !== undefined) {
+    const want = EXPECT.itineraries;
+    check("itineraries 預期為非負整數", true, Number.isInteger(want) && want >= 0);
+    const itinFile = await fetch(dataUrl + "itineraries.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    const itins = Array.isArray(itinFile?.itineraries) ? itinFile.itineraries : [];
+    check("data/itineraries.json 行程數等於 itineraries", want, itins.length);
+    const routesHidden = await page.evaluate(() => document.getElementById("btn-routes").hidden);
+    check("路線鈕顯示狀態（itineraries 大於 0 時顯示）", want > 0, !routesHidden);
+    if (want > 0 && itins.length > 0) {
+      const listed = await page.evaluate(() => (window.__kh.routes?.list ?? []).filter((r) => r.day).map((r) => r.id));
+      check("路線清單的一日行程項數等於 itineraries", want, listed.length);
+      check("路線清單的一日行程 id 等於 itineraries.json", itins.map((i) => i.id), listed);
+      const sel = await page.evaluate((id) => {
+        const k = window.__kh;
+        const b = k.routes.select(id);
+        const m = b?.mesh;
+        const res = { ok: !!b, name: m?.name ?? null, inScene: !!m && k.routes.group.children.includes(m), pts: b?.res?.pts?.length ?? 0, ferry: !!b?.res?.legs?.some((l) => l.ferry), connected: b?.res?.ok === true };
+        k.routes.select(null);
+        return res;
+      }, itins[0].id);
+      check("選取第一條行程後折線 mesh 存在", `route-${itins[0].id}`, sel.name);
+      check("折線 mesh 在路線群組內", true, sel.inScene);
+      check("折線點數大於 1", true, sel.pts > 1);
+      check("第一條行程全部路段連通", true, sel.connected);
+      summary.itineraries = { count: itins.length, listed: listed.length, first: itins[0].id, mesh: sel.name, pts: sel.pts, ferry: sel.ferry };
+    } else {
+      summary.itineraries = { count: itins.length, routesHidden };
+    }
+  }
+
   log("// 2. 英文版載入");
   // 2. 英文版載入
   const ctxEn = await newCtx(1440, 900);
