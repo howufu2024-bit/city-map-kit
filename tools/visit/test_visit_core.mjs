@@ -5,7 +5,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { cleanText, parseSite, parseStatus, directionOf, gapAngle, layoutIslands, distToRings, rayExit } from "../../web/js/visit-core.js";
+import { cleanText, parseSite, parseStatus, directionOf, gapAngle, layoutIslands, distToRings, rayExit, isAvoidUi } from "../../web/js/visit-core.js";
 import { buildRoutes } from "../../web/js/vessel-data.js";
 import { CHUANMENZI } from "../../web/js/config.js";
 import { CITY } from "../../web/js/city.js";
@@ -242,24 +242,177 @@ if (!hasBase) {
   if (requireExternal()) throw new Error(msg + "；KHMAP_REQUIRE_EXTERNAL=1 時不得略過");
   console.log("skip：" + msg);
 }
-test("高雄恆等：名冊現況、30 座混合與一圈方向，layoutIslands 與改前 deepEqual", { skip: !hasBase }, async () => {
+test("高雄恆等：未改動的函式（方向、空檔、射線、距離、解析）與改前輸出相同", { skip: !hasBase }, async () => {
   const tmp = mkdtempSync(join(tmpdir(), "visit-core-"));
   mkdirSync(join(tmp, "old"));
   const ar = spawnSync("git", ["archive", "--format=tar", BASE, "web/js"], { cwd: root, maxBuffer: 1 << 28 });
   assert.equal(ar.status, 0, String(ar.stderr));
   assert.equal(spawnSync("tar", ["-x"], { cwd: join(tmp, "old"), input: ar.stdout }).status, 0);
   const OLD = await import(pathToFileURL(join(tmp, "old", "web/js/visit-core.js")).href);
+  // D9 步驟 2 起 layoutIslands 的位置刻意改變（小島移到整個島群凸包外、放大），不再與改前比對位置；其餘函式仍須逐項相同
   const sweep = Array.from({ length: 72 }, (_, i) => parseSite({ ...site(`s${i}.example.org`), lat: CHUANMENZI.center.lat + 2 * Math.sin((i * 5 * Math.PI) / 180), lng: CHUANMENZI.center.lng + 2 * Math.cos((i * 5 * Math.PI) / 180) }));
-  const batches = { 名冊現況: directory, 三十座混合: mixed(30), 一圈方向各一座: sweep, 一圈方向逐座單獨: null };
-  for (const [name, sites] of Object.entries(batches)) {
-    if (sites) {
-      assert.deepEqual(layoutIslands(sites, { rings, center, avoid }), OLD.layoutIslands(sites, { rings, center, avoid }), name);
-    } else {
-      for (const s of sweep) assert.deepEqual(layoutIslands([s], { rings, center, avoid }), OLD.layoutIslands([s], { rings, center, avoid }), s.url);
+  for (const s of [...sweep, ...directory, ...mixed(30)]) {
+    assert.equal(directionOf(s), OLD.directionOf(s), s.url);
+    assert.deepEqual(parseSite({ site_url: s.url, name: s.name, lat: s.lat, lng: s.lng }), OLD.parseSite({ site_url: s.url, name: s.name, lat: s.lat, lng: s.lng }));
+  }
+  const angles = sweep.map((s) => directionOf(s));
+  assert.equal(gapAngle(angles), OLD.gapAngle(angles));
+  assert.equal(rayExit(rings, center, 1, 0), OLD.rayExit(rings, center, 1, 0));
+  assert.equal(distToRings(rings, 5, 5), OLD.distToRings(rings, 5, 5));
+  for (const f of ["directionOf", "gapAngle", "rayExit", "distToRings", "parseSite", "parseStatus", "cleanText", "siteName", "siteCity"]) assert.equal(typeof OLD[f], typeof (await import("../../web/js/visit-core.js"))[f], f);
+});
+
+// ══ D9 步驟 2：小島移到整個島群凸包外、放大、限制在全景畫面內 ══
+import { sceneRadius, islandScale, scaleIsland, polyContains } from "../../web/js/visit-core.js";
+
+const khHull = convexHull(rings.flat());
+const khR = sceneRadius(rings);
+const mzR = sceneRadius(matsuRings);
+const hullDist = (hull, p) => (polyContains(hull, p[0], p[1]) ? -distToRings([hull], p[0], p[1]) : distToRings([hull], p[0], p[1]));
+const toward = (c, p) => Math.atan2(p.z - c[1], p.x - c[0]);
+const angDiff = (a, b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
+
+test("放大：倍率隨場景尺寸，不小於 scaleMin、不大於 scaleMax；scaleIsland 同乘各項尺寸", () => {
+  const sKh = islandScale(khR);
+  assert.ok(sKh > 1.5 && sKh <= I.scaleMax, `高雄倍率 ${sKh}`);
+  assert.equal(islandScale(mzR), I.scaleMin, "馬祖場景小，取下限 scaleMin");
+  assert.equal(I.scaleMin, 1.3);
+  assert.equal(islandScale(1e6), I.scaleMax);
+  assert.equal(islandScale(0), I.scaleMin);
+  const sc = scaleIsland(I, sKh);
+  for (const k of ["radius", "spacing", "clear", "avoid", "hit"]) assert.ok(Math.abs(sc[k] - I[k] * sKh) < 1e-9, k);
+  assert.equal(sc.hitPx, I.hitPx);
+  assert.equal(sc.gapK, I.gapK);
+});
+
+test("凸包外：高雄與馬祖，名冊現況與 30 座混合，全部在凸包外且離凸包邊至少 radius + gapK × 場景尺寸、離島外框至少 clear", () => {
+  for (const [name, rs, c, geo, R, sites] of [["高雄", rings, center, undefined, khR, [...directory, ...mixed(30)]], ["馬祖", matsuRings, archipelagoCenter(matsuScene.islands, matsuGeo, matsuToWorld), matsuGeo, mzR, directory]]) {
+    const hull = convexHull(rs.flat());
+    const isl = scaleIsland(I, islandScale(R));
+    const placed = layoutIslands(sites, { rings: rs, center: c, avoid: name === "高雄" ? avoid : [], island: isl, geo });
+    for (const [i, p] of placed.entries()) {
+      assert.equal(p.fit, "full", `${name} 第 ${i} 座`);
+      const g = hullDist(hull, [p.x, p.z]);
+      assert.ok(g >= isl.radius + I.gapK * R - 1e-6, `${name} 第 ${i} 座離凸包 ${g.toFixed(2)}`);
+      assert.ok(distToRings(rs, p.x, p.z) >= isl.clear - 1e-6);
+      for (let j = 0; j < i; j++) assert.ok(Math.hypot(placed[j].x - p.x, placed[j].z - p.z) >= isl.spacing - 1e-6, `${name} 第 ${j}、${i} 座重疊`);
     }
   }
-  // 沒有方向的站（補在空檔）也相同
-  const nodir = Array.from({ length: 9 }, (_, i) => parseSite(site(`z${i}.example.org`)));
-  assert.deepEqual(layoutIslands(nodir, { rings, center, avoid }), OLD.layoutIslands(nodir, { rings, center, avoid }));
-  for (const f of ["directionOf", "gapAngle", "rayExit", "distToRings", "parseSite", "parseStatus", "cleanText", "siteName", "siteCity"]) assert.equal(typeof OLD[f], typeof (await import("../../web/js/visit-core.js"))[f], f);
+});
+
+test("凸包外：島與島之間的凹口不算外圍（高雄北方的小島不落在海線島與大岡山島之間）", () => {
+  const mz = parseSite({ ...site("mz.example.org"), lat: 26.1281, lng: 119.9414 });
+  const isl = scaleIsland(I, islandScale(khR));
+  const [p] = layoutIslands([mz], { rings, center, avoid, island: isl });
+  assert.ok(hullDist(khHull, [p.x, p.z]) >= isl.radius + I.gapK * khR - 1e-6);
+  assert.ok(angDiff(toward(center, p), p.dir) < 1e-9, "沒有畫面限制時方向不偏離");
+});
+
+// 畫面：以世界座標的軸對齊矩形當作 frame（visit.js 實際用的是全景鏡頭的地面四邊形，介面相同：(x, z) => boolean）
+const rectFrame = (x0, z0, x1, z1) => {
+  const poly = [[x0, z0], [x1, z0], [x1, z1], [x0, z1]];
+  return (x, z) => polyContains(poly, x, z);
+};
+
+test("畫面內：frame 內放得下偏好間隔時照常；放不下時沿同方向往內收（tight），仍在凸包外且至少 radius + minGapK × 場景尺寸", () => {
+  const isl = scaleIsland(I, islandScale(khR));
+  const north = parseSite({ ...site("n.example.org"), lat: 40, lng: CHUANMENZI.center.lng }); // 正北
+  const need = isl.radius + I.gapK * khR;
+  const min = isl.radius + I.minGapK * khR;
+  // 畫面是正北方的一條窄帶（偏離方向就出畫面），上緣在凸包北緣外 (need + min) / 2 處：偏好間隔放不下，最小間隔放得下
+  const hullTopAtCenter = center[1] - rayExit([khHull], center, 0, -1);
+  const topEdge = hullTopAtCenter - (need + min) / 2;
+  const frame = rectFrame(center[0] - 3, topEdge, center[0] + 3, 1e4);
+  const [p] = layoutIslands([north], { rings, center, avoid: [], island: isl, frame });
+  assert.equal(p.fit, "tight");
+  assert.ok(frame(p.x, p.z));
+  const g = hullDist(khHull, [p.x, p.z]);
+  assert.ok(g >= min - 1e-6 && g < need, `離凸包 ${g.toFixed(2)}，最小 ${min.toFixed(2)}、偏好 ${need.toFixed(2)}`);
+  assert.ok(angDiff(toward(center, p), p.dir) < 1e-9, "同方向");
+  // 畫面放得下偏好間隔：同 fit full，位置與沒有畫面限制時相同
+  const wide = rectFrame(-1e4, -1e4, 1e4, 1e4);
+  assert.deepEqual(layoutIslands([north], { rings, center, avoid: [], island: isl, frame: wide }), layoutIslands([north], { rings, center, avoid: [], island: isl }));
+});
+
+test("畫面內：該方向在凸包外完全放不下時，偏離方向找最近的放得下的位置（不超過 maxDev），仍在凸包外並在畫面內", () => {
+  const isl = scaleIsland(I, islandScale(khR));
+  const north = parseSite({ ...site("n.example.org"), lat: 40, lng: CHUANMENZI.center.lng });
+  const hullTop = Math.min(...khHull.map((q) => q[1]));
+  const frame = rectFrame(-1e4, hullTop + 1, 1e4, 1e4); // 畫面上緣在凸包北緣之內：正北方沒有凸包外的位置
+  const [p] = layoutIslands([north], { rings, center, avoid: [], island: isl, frame });
+  assert.ok(p.fit === "full" || p.fit === "tight", p.fit);
+  assert.ok(frame(p.x, p.z));
+  assert.ok(hullDist(khHull, [p.x, p.z]) >= isl.radius + I.minGapK * khR - 1e-6, "在凸包外");
+  const dev = angDiff(p.angle, p.dir);
+  assert.ok(dev > 0.05 && dev <= I.maxDev + 1e-9, `偏離 ${dev}`);
+  // 偏離方向是放得下的最小偏離：比它小的偏離一律放不下（逐步驗證 0.05 弧度內的所有更小偏離，凸包外且在畫面內的點都不存在）
+  const ux = (a) => [Math.cos(a), Math.sin(a)];
+  for (let d = 0; d < dev - 0.06; d += 0.05) {
+    for (const sign of [1, -1]) {
+      const [cx, cz] = ux(p.dir + sign * d);
+      let ok = false;
+      for (let r = 0; r < 600; r += 1) {
+        const x = center[0] + cx * r;
+        const z = center[1] + cz * r;
+        if (frame(x, z) && hullDist(khHull, [x, z]) >= isl.radius + I.minGapK * khR && distToRings(rings, x, z) >= isl.clear) ok = true;
+      }
+      assert.ok(!ok, `偏離 ${(sign * d).toFixed(2)} 其實放得下`);
+    }
+  }
+});
+
+test("畫面內優先：偏離範圍內都放不下時，同方向取畫面內最遠的點（fit = frame，可在凸包內），離島外框仍至少 clear", () => {
+  const isl = scaleIsland(I, islandScale(khR));
+  const north = parseSite({ ...site("n.example.org"), lat: 40, lng: CHUANMENZI.center.lng });
+  // 畫面只框住一小塊海面：在核心島群內部、離島外框夠遠的一塊水域（高雄港內海或同等位置）
+  const c = center;
+  const frame = rectFrame(c[0] - 5, c[1] - 120, c[0] + 5, c[1] - 100);
+  const [p] = layoutIslands([north], { rings, center, avoid: [], island: isl, frame });
+  if (p.fit === "frame") {
+    assert.ok(frame(p.x, p.z));
+    assert.ok(distToRings(rings, p.x, p.z) >= isl.clear - 1e-6);
+  } else {
+    assert.equal(p.fit, "free", "畫面內完全放不下時不限畫面");
+  }
+  // 畫面外完全沒有位置（frame 永遠 false）：fit = free，仍回傳位置且在凸包外
+  const [q] = layoutIslands([north], { rings, center, avoid: [], island: isl, frame: () => false });
+  assert.equal(q.fit, "free");
+  assert.ok(hullDist(khHull, [q.x, q.z]) >= isl.radius + I.minGapK * khR - 1e-6);
+});
+
+test("畫面內：先放的不受後放的影響（有 frame 時新增一站，既有小島不搬家），結果可重現", () => {
+  const isl = scaleIsland(I, islandScale(khR));
+  const hullTop = Math.min(...khHull.map((q) => q[1]));
+  const frame = rectFrame(-1e4, hullTop - 40, 1e4, 1e4);
+  const sites = mixed(12);
+  const a = layoutIslands(sites.slice(0, 7), { rings, center, avoid, island: isl, frame });
+  const b = layoutIslands(sites, { rings, center, avoid, island: isl, frame });
+  assert.deepEqual(b.slice(0, 7), a);
+  assert.deepEqual(layoutIslands(sites, { rings, center, avoid, island: isl, frame }), b);
+  for (const [i, p] of b.entries()) {
+    if (p.fit !== "free" && p.fit !== "frame") assert.ok(frame(p.x, p.z), `第 ${i} 座在畫面內`);
+    for (let j = 0; j < i; j++) assert.ok(Math.hypot(b[j].x - p.x, b[j].z - p.z) >= isl.spacing - 1e-6, `第 ${j}、${i} 座重疊`);
+  }
+});
+
+test("放大後的小島仍避開航線取樣點（avoid 同乘倍率）", () => {
+  const isl = scaleIsland(I, islandScale(khR));
+  const placed = layoutIslands(mixed(30), { rings, center, avoid, island: isl });
+  for (const p of placed) for (const [ax, az] of avoid) assert.ok(Math.hypot(ax - p.x, az - p.z) >= isl.avoid - 1e-6);
+});
+
+test("isAvoidUi：全螢幕遮罩與 modal 對話框不算要避讓的介面（首次造訪說明開著時小島不得被擠到畫面外）", () => {
+  const W = 1440;
+  const H = 900;
+  // 常駐元件（品牌卡、工具列）要避讓
+  assert.equal(isAvoidUi({ left: 16, top: 16, right: 360, bottom: 120 }, W, H), true);
+  assert.equal(isAvoidUi({ left: 0, top: 820, right: 1440, bottom: 900 }, W, H), true);
+  // 全螢幕遮罩（.help，inset: 0）不算
+  assert.equal(isAvoidUi({ left: 0, top: 0, right: 1440, bottom: 900 }, W, H), false);
+  // modal 對話框內的元件（說明卡、略過鈕）不算
+  assert.equal(isAvoidUi({ left: 540, top: 250, right: 900, bottom: 650 }, W, H, true), false);
+  // 零尺寸不算
+  assert.equal(isAvoidUi({ left: 10, top: 10, right: 10, bottom: 40 }, W, H), false);
+  // 寬滿版但不高的元件（底部列）仍要避讓
+  assert.equal(isAvoidUi({ left: 0, top: 0, right: 1440, bottom: 400 }, W, H), true);
 });

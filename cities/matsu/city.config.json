@@ -25,6 +25,9 @@
   "camera": {
     "homeMinDist": 245
   },
+  "labels": {
+    "poi_offsets": true
+  },
   "stamps": {
     "unit": { "zh": "島", "en": "island" },
     "icons": { "南竿": "temple", "北竿": "house", "東莒": "lighthouse", "東引": "lighthouse" }

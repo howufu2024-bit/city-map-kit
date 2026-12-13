@@ -40,6 +40,12 @@ export function validateCity(cfg) {
     if (!isStr(ly.anchor)) fail("layout.anchor", "archipelago 必填（非空字串）");
     for (const k of ["sea_gap", "min_ratio", "min_piece_km2"]) if (!isNum(ly[k])) fail(`layout.${k}`, "archipelago 必填（數字）");
   }
+  // labels（選填）：名牌行為開關。poi_offsets（布林）為 true 時，景點名牌被擋住會改試正上方、正下方（見 web/js/engine/labels.js）
+  if (cfg.labels !== undefined) {
+    if (!cfg.labels || typeof cfg.labels !== "object" || Array.isArray(cfg.labels)) fail("labels", "必須是物件");
+    for (const k of Object.keys(cfg.labels)) if (k !== "poi_offsets") fail(`labels.${k}`, "不認得的鍵（只有 poi_offsets）");
+    if (cfg.labels.poi_offsets !== undefined && typeof cfg.labels.poi_offsets !== "boolean") fail("labels.poi_offsets", "必須是 true 或 false");
+  }
   const ft = cfg.features;
   if (!ft || typeof ft !== "object") fail("features", "缺少");
   for (const k of FEATURE_KEYS) if (typeof ft[k] !== "boolean") fail(`features.${k}`, "必須是 true 或 false");

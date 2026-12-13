@@ -64,7 +64,11 @@ for (const lang of ["zh", "en"]) {
     assert.deepStrictEqual(b.cfg.STAMP_DISTRICTS, a.cfg.DISTRICT_ORDER);
     // 有意的變更（馬祖步驟 10）：POI.modelSizeBy 補登步驟 7 新增的 7 種模型（沿用各自原替代模型的值），高雄不使用這些模型
     const poiNew = { tunnel: 1.6, fort: 1.3, village: 1.4, monument: 1.45, lighthouse: 1.4, pier: 1.45, airport: 1.3 };
-    const want = { ...a.cfg, POI: { ...a.cfg.POI, modelSizeBy: { ...a.cfg.POI.modelSizeBy, ...poiNew } } };
+    // 有意的變更（D9 步驟 2）：串門子小島外移放大，CHUANMENZI.island 刪 gap、spread，新增 sizeK、scaleMin、scaleMax、gapK、minGapK、devFull、maxDev，其餘欄位與 trip 不變
+    const { gap, spread, ...islandKept } = a.cfg.CHUANMENZI.island;
+    assert.deepStrictEqual([gap, spread], [8, 0.45]);
+    const islandNew = { sizeK: 0.045, scaleMin: 1.3, scaleMax: 3, gapK: 0.2, minGapK: 0.1, devFull: 0.45, maxDev: 1.75 };
+    const want = { ...a.cfg, POI: { ...a.cfg.POI, modelSizeBy: { ...a.cfg.POI.modelSizeBy, ...poiNew } }, CHUANMENZI: { ...a.cfg.CHUANMENZI, island: { ...islandKept, ...islandNew } } };
     for (const k of Object.keys(a.cfg)) assert.deepStrictEqual(b.cfg[k], want[k], `config.js 的 ${k}`);
     for (const k of Object.keys(a.i18n)) assert.deepStrictEqual(b.i18n[k], a.i18n[k], `i18n.js 的 ${k}`);
     assert.deepStrictEqual(b.stamp, a.stamp);

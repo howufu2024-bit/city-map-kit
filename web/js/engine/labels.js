@@ -64,6 +64,7 @@ export function createLabels(scene, opts = {}) {
     countText: opts.countText ?? ((text, n) => `${text}, ${n}`),
     shortName: opts.shortName ?? (() => undefined),
     panels: opts.panels || ":not(*)", // 沒有面板選擇器時用不會匹配任何元素的選擇器
+    altOffsets: opts.altOffsets === true, // 城市設定的名牌錯開開關：非區名牌被擋時也試名牌點的正上方、正下方；缺省 false，行為與舊版相同
   };
   // 名牌優先序：引擎只有 always、district、satellite 三級，其餘種類由站台模組以 opts.priority 補上
   const PRIORITY = { ...LABELS.priority, ...opts.priority };
@@ -728,8 +729,8 @@ export function createLabels(scene, opts = {}) {
             // 已顯示的標籤維持原位，隱藏的標籤要多留 8 px 空間才重新出現（已顯示的也不容許重疊）
             const pad = Math.max(gapPx, it.shown ? 0 : LABELS.hysteresis / 2);
             const free = (q) => !placed.some((r) => q[0] - pad < r[2] && q[2] + pad > r[0] && q[1] - pad < r[3] && q[3] + pad > r[1]) && !blockers0.some((o) => hit(q, o));
-            // 區名牌被擋住時，改放到名牌點的正上方或正下方再試（目前用的位置優先，避免跳動）；其他名牌只試原位
-            const offsets = isDistrict(it) ? [...new Set([it.dy ?? 0, 0, -(it.h + 4), it.h + 4])] : [0];
+            // 區名牌被擋住時，改放到名牌點的正上方或正下方再試（目前用的位置優先，避免跳動）；其他名牌只試原位（錯開開關開啟時、或單一名牌加了 alt: true 時，規則與區名牌相同）
+            const offsets = isDistrict(it) || o.altOffsets || it.alt === true ? [...new Set([it.dy ?? 0, 0, -(it.h + 4), it.h + 4])] : [0];
             for (const o of offsets) {
               const q = inside([sx - it.w / 2, sy + o - it.h / 2, sx + it.w / 2, sy + o + it.h / 2], width, height);
               if (free(q)) {

@@ -69,6 +69,8 @@ registerModule({
     shortName: (text) => LABELS.islandShortEn?.[text],
     priority: LABELS.priority,
     panels: UI_PANELS,
+    // 城市設定 labels.poi_offsets（布林，缺省 false）：景點名牌被擋時改試正上方、正下方
+    altOffsets: CITY.labels?.poi_offsets === true,
   },
 
   // 序 2：同步送出旅遊資料的檔案請求（不得 await）

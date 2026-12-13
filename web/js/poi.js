@@ -404,12 +404,26 @@ export function buildPoi({ scene, data, scene0, float, labels, camera, canvas, c
     const r = canvas.getBoundingClientRect();
     ndc.set(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1);
     raycaster.setFromCamera(ndc, camera);
+    // 游標射線穿過多個景點的選取盒（相鄰景點、一前一後）時，取離射線最近的盒中心，不取離鏡頭最近的盒：
+    // 否則前面那個景點的立牌會擋住後面的景點，指著後面的景點卻選到前面的。只有一個命中時與舊行為相同
+    let best = -1;
+    let bestD = Infinity;
     for (const hit of raycaster.intersectObject(proxy)) {
       const p = items[hit.instanceId];
-      if (p.featured || layer !== "far") return hit.instanceId;
+      if (!(p.featured || layer !== "far")) continue;
+      proxy.getMatrixAt(hit.instanceId, pickM);
+      pickC.setFromMatrixPosition(pickM);
+      pickC.y += p.h / 2;
+      const d = raycaster.ray.distanceToPoint(pickC);
+      if (d < bestD) {
+        best = hit.instanceId;
+        bestD = d;
+      }
     }
-    return -1;
+    return best;
   }
+  const pickM = new THREE.Matrix4();
+  const pickC = new THREE.Vector3();
 
   const canHover = matchMedia("(hover: hover) and (pointer: fine)").matches;
   let hoverAt = null;

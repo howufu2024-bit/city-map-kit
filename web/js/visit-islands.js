@@ -2,12 +2,12 @@
 // 只在 GET /api/visit/status 有已加入的站時才由 main.js 動態載入（沒有加入任何站時完全不載入這支檔案）。
 // 效能：所有小島共用一支材質（vessels.js 的 vesselMaterial：頂點色、夜間窗光）與一個 InstancedMesh（一次 draw call），旗面取實例色（名片的主題色）；
 // 名牌走 labels.js（CSS2D，站名一律 textContent）；出發動畫用兩個預先建好的飛機與船 Mesh（共用同一材質，動畫外隱藏）。
-// 位置：visit-core.js 的 layoutIslands（依對方名片的經緯度相對本站的方向，放在群島凸包外一圈海上）。
+// 位置：visit-core.js 的 layoutIslands（依對方名片的經緯度相對本站的方向，放在整個群島凸包之外、全景畫面內的海上）；大小隨場景尺寸放大（islandScale），名牌、點選、出發動畫同步換算。
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { CHUANMENZI, DECOR, SEA, TERRAIN } from "./config.js";
 import { EN, VISIT_TXT } from "./i18n.js";
-import { layoutIslands, siteName } from "./visit-core.js";
+import { layoutIslands, siteName, sceneRadius, islandScale, scaleIsland } from "./visit-core.js";
 import { part, finish, box, ball, BOX, CYL, BALL, C, planeGeometry, vesselMaterial, KINDS } from "./vessels.js";
 import { createVisitCard } from "./visit-card.js";
 
@@ -57,10 +57,13 @@ function islandGeometry() {
 const LABEL_GAP_PX = 28;
 const easeInOut = (f) => f * f * (3 - 2 * f);
 
-export function createVisitIslands({ scene, labels, sites, center, rings, avoid, groundY, flyTo, markDirty, tap, isStill, onOpen = () => {} }) {
+export function createVisitIslands({ scene, labels, sites, center, rings, avoid, frame = null, groundY, flyTo, markDirty, tap, isStill, onOpen = () => {} }) {
   if (!sites.length) return null;
-  const I = CHUANMENZI.island;
-  const T = CHUANMENZI.trip;
+  // 倍率：小島模型以基準半徑建立，實例矩陣乘 scale；其餘尺寸（命中半徑、名牌高度、出發動畫）同乘
+  const scale = islandScale(sceneRadius(rings));
+  const I = scaleIsland(CHUANMENZI.island, scale);
+  const T0 = CHUANMENZI.trip;
+  const T = { ...T0, plane: T0.plane * scale, boat: T0.boat * scale, overshoot: T0.overshoot * scale, side: T0.side * scale };
   const group = new THREE.Group();
   group.name = "visit-islands";
   scene.add(group);
@@ -68,12 +71,12 @@ export function createVisitIslands({ scene, labels, sites, center, rings, avoid,
   const mat = vesselMaterial(uniforms);
 
   // ── 配置 ──
-  const spots = layoutIslands(sites, { rings, center, avoid });
+  const spots = layoutIslands(sites, { rings, center, avoid, island: I, frame });
   const islands = sites.map((site, i) => {
     const s = spots[i];
     const ux = Math.cos(s.angle);
     const uz = Math.sin(s.angle);
-    return { i, site, name: siteName(site, EN), x: s.x, z: s.z, angle: s.angle, ring: s.ring, ux, uz, edge: [center[0] + ux * s.exit, center[1] + uz * s.exit], phase: (i * 2.399) % (PI * 2), period: 6 + ((i * 7) % 5), yaw: (i * 1.7) % (PI * 2) };
+    return { i, site, name: siteName(site, EN), x: s.x, z: s.z, angle: s.angle, dir: s.dir, fit: s.fit, ring: s.ring, ux, uz, edge: [center[0] + ux * s.exit, center[1] + uz * s.exit], phase: (i * 2.399) % (PI * 2), period: 6 + ((i * 7) % 5), yaw: (i * 1.7) % (PI * 2) };
   });
 
   // ── 小島：一個 InstancedMesh ──
@@ -87,11 +90,11 @@ export function createVisitIslands({ scene, labels, sites, center, rings, avoid,
   const m4 = new THREE.Matrix4();
   const pos = new THREE.Vector3();
   const qq = new THREE.Quaternion();
-  const one = new THREE.Vector3(1, 1, 1);
+  const size = new THREE.Vector3(scale, scale, scale);
   function place(time) {
     for (const isl of islands) {
       const y = groundY + Math.sin((time / isl.period) * PI * 2 + isl.phase) * I.bob;
-      mesh.setMatrixAt(isl.i, m4.compose(pos.set(isl.x, y, isl.z), qq.setFromAxisAngle(UP, isl.yaw), one));
+      mesh.setMatrixAt(isl.i, m4.compose(pos.set(isl.x, y, isl.z), qq.setFromAxisAngle(UP, isl.yaw), size));
     }
     mesh.instanceMatrix.needsUpdate = true;
   }
@@ -102,7 +105,8 @@ export function createVisitIslands({ scene, labels, sites, center, rings, avoid,
   nav.className = "vnav";
   nav.setAttribute("aria-label", VISIT_TXT.nav);
   for (const isl of islands) {
-    const it = labels.add({ kind: "visit", text: isl.name, pos: new THREE.Vector3(isl.x, groundY + 3.4, isl.z) });
+    // alt：名牌被擋住時可錯開到名牌點正上方或正下方（手機全景小島名牌常緊貼最外圈的島名牌，只試原位會被收起來，使用者就看不到這座小島是誰）
+    const it = labels.add({ kind: "visit", text: isl.name, pos: new THREE.Vector3(isl.x, groundY + 3.4 * scale, isl.z), alt: true });
     it.el.style.setProperty("--c", isl.site.color || CHUANMENZI.neutral);
     it.el.classList.add("lb-link");
     it.el.setAttribute("role", "button");
@@ -220,7 +224,7 @@ export function createVisitIslands({ scene, labels, sites, center, rings, avoid,
     let best = null;
     let bd = Infinity;
     for (const isl of islands) {
-      c3.set(isl.x, groundY + 1.5, isl.z);
+      c3.set(isl.x, groundY + 1.5 * scale, isl.z);
       const d = cam.position.distanceTo(c3);
       const ppu = window.innerHeight / (2 * d * halfTan);
       const r = Math.max(I.hit, I.hitPx / ppu);
@@ -236,6 +240,7 @@ export function createVisitIslands({ scene, labels, sites, center, rings, avoid,
   return {
     group,
     islands,
+    scale,
     mesh,
     card,
     get open() {
@@ -254,7 +259,7 @@ export function createVisitIslands({ scene, labels, sites, center, rings, avoid,
       for (const isl of islands) {
         c3.set(isl.x, groundY, isl.z);
         const ppu = window.innerHeight / (2 * camera.position.distanceTo(c3) * halfTan);
-        const y = groundY + 3.4 + Math.min(10, LABEL_GAP_PX / (ppu * 0.8));
+        const y = groundY + 3.4 * scale + Math.min(10, LABEL_GAP_PX / (ppu * 0.8));
         if (Math.abs(isl.label.pos.y - y) > 0.01) {
           isl.label.pos.y = y;
           isl.label.obj.position.y = y;

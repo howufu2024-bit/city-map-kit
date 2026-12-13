@@ -205,6 +205,26 @@ test("Worker city.js 的 stamp_districts：集章單位集合與行政區集合�
   assert.equal(kh, readFileSync(join(ROOT, "worker", "src", "city.js"), "utf8").replace(/\r\n/g, "\n"));
 });
 
+test("labels 區段（選填）：高雄無此區段；poi_offsets 必須是布林、不認得的鍵與非物件丟錯；馬祖開啟並進前端 city.js，不進 Worker city.js", () => {
+  assert.equal(cfg.labels, undefined);
+  const ok = (labels) => validateCity({ ...cfg, labels });
+  ok({ poi_offsets: true });
+  ok({ poi_offsets: false });
+  ok({});
+  assert.throws(() => ok({ poi_offsets: "yes" }), /city\.config：labels\.poi_offsets/);
+  assert.throws(() => ok({ poi_offsets: 1 }), /city\.config：labels\.poi_offsets/);
+  assert.throws(() => ok({ poi_offset: true }), /city\.config：labels\.poi_offset/);
+  assert.throws(() => ok([]), /city\.config：labels/);
+  assert.throws(() => ok(null), /city\.config：labels/);
+  const mcfg = JSON.parse(readFileSync(join(ROOT, "cities", "matsu", "city.config.json"), "utf8"));
+  assert.deepStrictEqual(mcfg.labels, { poi_offsets: true });
+  const mdir = join(ROOT, "cities", "matsu");
+  const web = renderCityJs(mcfg, mdir);
+  assert.match(web, /"labels": \{\s+"poi_offsets": true\s+\}/);
+  assert.ok(!renderWorkerCityJs(mcfg, JSON.parse(readFileSync(join(ROOT, "cities", "matsu", "site.config.json"), "utf8")), mdir).includes("poi_offsets"));
+  assert.ok(!renderCityJs(cfg, CITY_DIR).includes("labels"));
+});
+
 test("產生檔 --check 通過", () => {
   const r = spawnSync(process.execPath, [join(ROOT, "tools", "platform", "build_city_js.mjs"), "--check"], { encoding: "utf8" });
   assert.equal(r.status, 0, r.stderr);

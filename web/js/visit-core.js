@@ -1,7 +1,7 @@
 // 串門子小島的純計算（不依賴 Three.js 與 DOM，node 測試可直接匯入；設計見 doc/design-chuanmenzi-20261116.md 第八節）：
 //   parseStatus：驗證 GET /api/visit/status 的回應，只留通過前端再驗證的站（後端已驗證過一次，這裡不信任回應內容）
 //   directionOf：對方名片的經緯度相對本站（CHUANMENZI.center）的方向
-//   layoutIslands：把小島放在本站陸地外圍的海上（同方向重疊時往外再排一圈；沒有經緯度的站補在空出來的方向）
+//   layoutIslands：把小島放在整個島群外圈之外的海上、全景畫面內（同方向重疊時往外再排一圈；沒有經緯度的站補在空出來的方向）；islandScale、scaleIsland：小島隨場景尺寸放大
 import { CHUANMENZI } from "./config.js";
 
 const NAME_MAX = 40;
@@ -179,48 +179,139 @@ export function convexHull(points) {
   return lower.slice(0, -1).concat(upper.slice(0, -1));
 }
 
-// 小島配置。sites 依序放（先放的位置不受後放的影響，新增一站時既有小島不會搬家）：
+// 場景尺寸：全部島外框凸包的外接半徑（凸包頂點外接框的中心到最遠頂點的距離，世界單位）。小島大小與島群的間隔都按這個值等比例縮放
+export function sceneRadius(rings) {
+  const h = convexHull(rings.flat());
+  if (!h.length) return 0;
+  const xs = h.map((p) => p[0]);
+  const zs = h.map((p) => p[1]);
+  const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
+  const cz = (Math.min(...zs) + Math.max(...zs)) / 2;
+  return Math.max(...h.map((p) => Math.hypot(p[0] - cx, p[1] - cz)));
+}
+
+// 小島的放大倍率：島面半徑取 sizeK × 場景尺寸（大場景的全景拉得遠，小島才不會縮成一個點），但不小於 scaleMin 倍（場景小的城市也要比基準大一些），最多 scaleMax 倍
+export function islandScale(R, I = CHUANMENZI.island) {
+  return Math.min(I.scaleMax, Math.max(I.scaleMin, (I.sizeK * R) / I.radius));
+}
+
+// 全景配置時要避讓的介面元件：只算常駐元件。暫時的全螢幕遮罩（寬高都佔畫面九成以上，例如首次造訪的操作說明）與互動式對話框（modal）內的元件不算，
+// 否則說明還開著時每個候選點都會被判定壓到介面，小島就被退讓到畫面外。r 為相對畫面的外框 { left, top, right, bottom }，w、h 為畫面寬高
+export function isAvoidUi(r, w, h, modal = false) {
+  if (modal) return false;
+  const rw = r.right - r.left;
+  const rh = r.bottom - r.top;
+  if (!(rw > 0 && rh > 0)) return false;
+  return !(rw >= w * 0.9 && rh >= h * 0.9);
+}
+
+// 依倍率換算小島的各項尺寸（半徑、同圈間距、離島外框、離航線、點選命中半徑）；其餘欄位原樣保留
+export function scaleIsland(I, s) {
+  return { ...I, radius: I.radius * s, spacing: I.spacing * s, clear: I.clear * s, avoid: I.avoid * s, hit: I.hit * s };
+}
+
+// 點是否在多邊形內。畫面範圍用：visit.js 把全景鏡頭的可視範圍換成地面上的四邊形（凸多邊形）當 frame
+export function polyContains(poly, x, z) {
+  return inRing([x, z], poly);
+}
+
+// 小島配置。sites 依序放（先放的位置不受後放的影響，新增一站時既有小島不搬家）：
 //   有經緯度：方向 = directionOf；沒有：放在目前已用方向最大的空檔中央。
-//   沿該方向從本站陸地的盡頭（rayExit，左右 spread 弧度內取最遠；整個扇形都沒碰到陸地時改取全部島外框凸包的外緣）外 gap 處起，每圈往外加 spacing，直到：離任何島外框至少 clear、離已放的小島至少 spacing、離每個航線取樣點至少 avoid。
-//   同方向的第二座以後自然排到更外圈（ring 1、2…）；同圈相鄰但方向只差一點的也因為 spacing 而往外排。
-// rings：各島外框 [x, z] 點列；avoid：船隻航線取樣點 [x, z]；center：群島中心 [x, z]。
-// 回傳每座島 { x, z, angle, ring, exit }：exit 為該方向上陸地的盡頭距離（出發動畫從 center + u × exit 起跑）
-export function layoutIslands(sites, { rings, center, avoid = [], island = CHUANMENZI.island, geo = CHUANMENZI.center }) {
+//   起點：沿該方向，離「全部島外框凸包」至少 radius + gapK × 場景尺寸（偏好間隔）；小島一定落在整個島群的外圈之外，不會擠進島與島之間的凹口。
+//   由內往外找第一個放得下的點（1 單位一步）：離任何島外框至少 clear、離已放的小島至少 spacing、離每個航線取樣點至少 avoid、且在 frame（全景畫面範圍，可省略）內。
+//   同方向的第二座以後自然排到更外圈（ring 1、2…）。
+//   畫面放不下時依序退讓（回傳的 fit 記錄採用哪一種）：
+//     full   偏好間隔，方向偏離 devFull 弧度內（含正向）
+//     tight  偏離最小者優先（maxDev 弧度內），沿該方向往內收，但仍在凸包外且至少 radius + minGapK × 場景尺寸
+//     frame  兩者都不成立時以「在畫面內」優先：同方向取畫面內最遠、放得下的點（可能在凸包內，離島外框仍至少 clear）
+//     free   沒有 frame 或畫面內完全放不下：不限畫面，沿同方向往外找
+// rings：各島外框 [x, z] 點列；avoid：船隻航線取樣點 [x, z]；center：群島中心 [x, z]；frame：(x, z) => 是否在畫面內（可省略）。
+// 回傳每座島 { x, z, angle, dir, ring, exit, fit }：angle 為本站中心到小島的實際方向，dir 為對方的實際方向（兩者不同代表為了留在畫面內而偏離）；
+// exit 為 angle 方向上陸地的盡頭距離（出發動畫從 center + u × exit 起跑）
+export function layoutIslands(sites, { rings, center, avoid = [], island = CHUANMENZI.island, geo = CHUANMENZI.center, frame = null }) {
   const used = [];
   const placed = [];
-  // 中心在群島外、射線沒碰到任何島外框（rayExit 回 0）時，改用全部島外框頂點的凸包，沿同一方向求凸包外緣的距離（第一次用到才計算）
-  let hull = null;
-  const hullExit = (ux, uz) => {
-    hull ??= [convexHull(rings.flat())];
-    return rayExit(hull, center, ux, uz);
-  };
+  const hullPts = convexHull(rings.flat());
+  const hull = [hullPts];
+  const R = sceneRadius(rings);
+  const needFull = island.radius + island.gapK * R;
+  const needMin = island.radius + island.minGapK * R;
   const free = (x, z) =>
     placed.every((p) => Math.hypot(p.x - x, p.z - z) >= island.spacing) &&
     avoid.every(([ax, az]) => Math.hypot(ax - x, az - z) >= island.avoid) &&
     distToRings(rings, x, z) >= island.clear;
-  for (const s of sites) {
-    const angle = directionOf(s, geo) ?? gapAngle(used);
-    used.push(angle);
+  // 在凸包內為負，外面為到凸包邊的距離
+  const hullGap = (x, z) => (inRing([x, z], hullPts) ? -1 : distToRings(hull, x, z));
+  // 沿 angle 方向由內往外掃，回傳 { r, tier, base } 或 null。tier：full（間隔 >= need）或 tight（>= min 但不足 need）；base 為第一個達到 need 的距離（算圈數用）
+  const scan = (angle, need, min, useFrame) => {
     const ux = Math.cos(angle);
     const uz = Math.sin(angle);
-    const exit = rayExit(rings, center, ux, uz);
-    // 外圈起點取「左右各 spread 弧度內各方向陸地盡頭的最遠者」：避免小島塞進兩座島之間的凹口（凹口在海灣裡，不算外圍）
-    let reach = exit;
-    for (let d = -3; d <= 3; d++) reach = Math.max(reach, rayExit(rings, center, Math.cos(angle + (d * island.spread) / 3), Math.sin(angle + (d * island.spread) / 3)));
-    if (reach === 0) for (let d = -3; d <= 3; d++) reach = Math.max(reach, hullExit(Math.cos(angle + (d * island.spread) / 3), Math.sin(angle + (d * island.spread) / 3)));
-    const base = reach + island.gap;
-    let ring = 0;
-    let x = center[0] + ux * base;
-    let z = center[1] + uz * base;
-    // 先貼著陸地外緣往外找第一個放得下的點（1 單位一步），再算它是第幾圈
-    let r = base;
-    for (let k = 0; k < 4000; k++, r += k < 200 ? 1 : island.spacing) {
-      x = center[0] + ux * r;
-      z = center[1] + uz * r;
-      if (free(x, z)) break;
+    const e = rayExit(hull, center, ux, uz);
+    let tight = null;
+    let base = null;
+    // 有畫面範圍時只掃到全景畫面一定放不下的距離（畫面範圍不一定是凸的：會閃避工具列、小地圖等介面）；沒有時掃到 4000 步
+    const limit = useFrame && frame ? e + 2 * R : Infinity;
+    let r = e;
+    for (let k = 0; k < 4000 && r <= limit; k++, r += k < 200 ? 1 : island.spacing) {
+      const x = center[0] + ux * r;
+      const z = center[1] + uz * r;
+      const hg = hullGap(x, z);
+      const inView = !useFrame || !frame || frame(x, z);
+      if (base === null && hg >= need) base = r;
+      if (!inView || hg < min || !free(x, z)) continue;
+      if (hg >= need) return { r, tier: "full", base };
+      tight = { r, tier: "tight", base: base ?? r };
     }
-    ring = Math.max(0, Math.round((r - base) / island.spacing));
-    placed.push({ x, z, angle, ring, exit });
+    return tight;
+  };
+  const step = 0.05;
+  const offsets = [0];
+  for (let k = 1; k * step <= island.maxDev + 1e-9; k++) offsets.push(k * step, -k * step);
+  for (const s of sites) {
+    const dir = directionOf(s, geo) ?? gapAngle(used);
+    used.push(dir);
+    let pick = null;
+    // 第一輪：方向偏離不大（devFull 內）且有偏好間隔
+    for (const d of offsets) {
+      if (Math.abs(d) > island.devFull + 1e-9) continue;
+      const c = scan(dir + d, needFull, needMin, true);
+      if (c && c.tier === "full") {
+        pick = { ...c, d, fit: "full" };
+        break;
+      }
+    }
+    // 第二輪：偏離小者優先，間隔放寬到最小間隔
+    if (!pick) {
+      for (const d of offsets) {
+        const c = scan(dir + d, needFull, needMin, true);
+        if (c) {
+          pick = { ...c, d, fit: c.tier };
+          break;
+        }
+      }
+    }
+    // 第三輪：在畫面內優先（同方向，不要求在凸包外）
+    if (!pick && frame) {
+      const c = scan(dir, Infinity, -Infinity, true);
+      if (c) pick = { ...c, d: 0, fit: "frame" };
+    }
+    // 最後：不限畫面
+    if (!pick) {
+      const c = scan(dir, needFull, needMin, false) ?? { r: 4000 * island.spacing, base: 0 };
+      pick = { ...c, d: 0, fit: "free" };
+    }
+    const angle = dir + pick.d;
+    const ux = Math.cos(angle);
+    const uz = Math.sin(angle);
+    placed.push({
+      x: center[0] + ux * pick.r,
+      z: center[1] + uz * pick.r,
+      angle,
+      dir,
+      ring: Math.max(0, Math.round((pick.r - pick.base) / island.spacing)),
+      exit: rayExit(rings, center, ux, uz),
+      fit: pick.fit,
+    });
   }
   return placed;
 }

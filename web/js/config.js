@@ -446,10 +446,12 @@ export const GEO_ORIGIN = { lat: CITY.origin[0], lng: CITY.origin[1] };
 // 串門子小島（設計見 doc/design-chuanmenzi-20261116.md 第八節；後端、後台在 worker/src/visit.js、admin.js）。
 // center 是本站名片的座標，tools/deploy/visit_card.mjs 建置時從這裡讀同一組值寫進 khmap-card.json，不要另外維護；
 // 對方名片的 lat、lng 相對 center 的方向，決定小島放在群島外圍的哪個方向。
-// 小島：radius 為島面半徑，spacing 為兩座小島中心至少相隔，gap 為該方向陸地盡頭外第一個嘗試的距離，clear 為離任何島外框至少多遠，
-// spread 為外圈起點取左右各這麼多弧度內陸地盡頭的最遠者（避免小島塞進兩座島之間的凹口），avoid 為離船隻航線取樣點至少多遠（皆世界單位，1 = 100 公尺）；
+// 小島（以下尺寸皆為基準值，世界單位，1 = 100 公尺）：radius 為島面半徑，spacing 為兩座小島中心至少相隔，clear 為離任何島外框至少多遠，avoid 為離船隻航線取樣點至少多遠，hit 為點選命中半徑；
+// 放大：實際倍率 = sizeK × 場景尺寸（全部島外框凸包的外接半徑）÷ radius，不小於 scaleMin、不大於 scaleMax，上述尺寸與出發動畫的模型、側向間距、開出距離同乘此倍率（visit-core.js 的 islandScale、scaleIsland）；
+// 位置：小島放在「整個島群凸包」外，離凸包邊至少 radius + gapK × 場景尺寸（偏好）；全景畫面放不下時往內收到 radius + minGapK × 場景尺寸；
+// 仍不行時，方向偏離對方實際方向（偏離 devFull 弧度內仍要偏好間隔，最多偏離 maxDev 弧度），都不行才以「在全景畫面內」為優先。bob 為上下浮動幅度。
 // 同方向放不下就往外一圈圈排（每圈加 spacing）。
-// 小島不隨距離放大（遠處就是一個小點，拉近才看得到）；點選命中半徑至少 hit 世界單位、至少 hitPx 像素（取大者）。
+// 小島不隨鏡頭距離放大（遠處就是一個小點，拉近才看得到）；點選命中半徑至少 hit 世界單位、至少 hitPx 像素（取大者）。
 // timeoutMs 為讀 status 的逾時；maxBytes 是回應大小上限（位元組，站數不限制，只防異常回應拖垮畫面）。
 // trip：出發動畫總時間（毫秒）、飛機與船的模型比例、行程在小島之外再多開的距離（開出畫面）、與小島的側向間距（從小島旁邊經過，不穿過島）。
 export const CHUANMENZI = {
@@ -457,7 +459,7 @@ export const CHUANMENZI = {
   timeoutMs: 5000,
   maxBytes: 1048576,
   neutral: "#d9d2c9",
-  island: { radius: 4.5, spacing: 16, gap: 8, clear: 8, spread: 0.45, avoid: 8, hit: 7.5, hitPx: 22, bob: 0.15 },
+  island: { radius: 4.5, spacing: 16, clear: 8, avoid: 8, hit: 7.5, hitPx: 22, bob: 0.15, sizeK: 0.045, scaleMin: 1.3, scaleMax: 3, gapK: 0.2, minGapK: 0.1, devFull: 0.45, maxDev: 1.75 },
   trip: { ms: 2000, plane: 2.5, boat: 2.8, overshoot: 120, side: 8 },
 };
 
