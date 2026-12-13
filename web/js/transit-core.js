@@ -234,3 +234,12 @@ export function taipeiClock(date = new Date(), timeZone = "Asia/Taipei") {
   const sec = (Number(get("hour")) % 24) * 3600 + Number(get("minute")) * 60 + Number(get("second")) + (date.getMilliseconds() % 1000) / 1000;
   return { sec, dow };
 }
+
+// 點選裁決：游標射線同時穿過車站選取柱與景點選取盒時，比兩者的「穿過深淺」，數值小（較靠中心）的勝出，同值時車站勝。
+// 深淺由各物體自己算，0 為正中心、0.5 約為貼邊：車站量到月台頂面中心、以月台直徑為 1；景點把射線換到選取盒自身尺寸的座標（各邊長 1）後量到盒中心。
+// 車站選取柱比月台寬又高，離車站約 20 公尺的景點會整個被包住；只看先後順序的話，指著景點也會開到車站。
+// 列車不套用：選取盒與車身同大，停在景點上方時畫面上本來就是列車在前。任一方不是有限數值（沒點到景點、缺資料）時車站勝，與舊行為相同
+export function yieldsToPoi(station, poi) {
+  if (!Number.isFinite(poi) || !Number.isFinite(station)) return false;
+  return poi < station;
+}

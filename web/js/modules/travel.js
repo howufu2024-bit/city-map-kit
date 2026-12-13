@@ -19,6 +19,7 @@ import { createSpeech } from "../engine/speech.js";
 import { tr, EN, districtName, poiName, registerIslands, WEATHER_TXT } from "../i18n.js";
 import { slotAt, slotsOf, haystack } from "../filter.js";
 import { openStatus, taipeiWeekday } from "../hours-core.js";
+import { yieldsToPoi } from "../transit-core.js";
 import { createFavs, toast } from "../store.js";
 import { createThumbs } from "../thumb.js";
 import { createPanel } from "../panel.js";
@@ -305,8 +306,9 @@ registerModule({
         openTalk({ kind: "owner", key: `owner:${o.district.name}`, content: () => ({ title: line.who, lines: [line.text] }), anchor: (out) => animals.ownerAnchor(o, out) });
         return true;
       }
+      // 車站選取柱包住緊貼車站的景點時，射線穿過景點較深（較靠中心）就讓給景點；列車維持優先
       const t = trains.pick(raycaster);
-      if (t) {
+      if (t && !(t.kind === "station" && yieldsToPoi(t.depth, poi.pickDepth(clientX, clientY)))) {
         openTalk(t);
         return true;
       }

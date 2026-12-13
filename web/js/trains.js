@@ -675,7 +675,7 @@ export function buildTrains({ scene, data, float }) {
     return out.set(st.pos[0], RAIL.y + RAIL.platform.height + TOP_H * 0.8 + float.Y[st.isl], st.pos[1]);
   }
 
-  // 點選：先列車、再車站；回傳 {kind, content, anchor, key}
+  // 點選：先列車、再車站；回傳 {kind, content, anchor, key}，車站另帶 depth
   function pick(raycaster) {
     if (pickBox.count) {
       const hit = raycaster.intersectObject(pickBox, false)[0];
@@ -687,9 +687,19 @@ export function buildTrains({ scene, data, float }) {
     }
     updateProxy();
     const hit = raycaster.intersectObject(proxy, false)[0];
-    if (hit && hit.instanceId !== undefined) return stationPick(stations[hit.instanceId]);
+    if (hit && hit.instanceId !== undefined) {
+      // depth：射線穿過月台的深淺，量到月台頂面中心、以月台直徑為 1（0 為正中心，0.5 約為月台邊緣；選取柱比月台寬又高，用柱子本身會太寬鬆）。
+      // main 用來和同一射線命中的景點比較（transit-core.js 的 yieldsToPoi）。列車不帶：選取盒與車身同大，停在景點上方時畫面上本來就是列車在前
+      const st = stations[hit.instanceId];
+      const s = Math.max(1, railScale);
+      pickC.set(st.pos[0], RAIL.y + RAIL.radius * s + float.Y[st.isl], st.pos[1]);
+      const out = stationPick(st);
+      out.depth = raycaster.ray.distanceToPoint(pickC) / (2 * RAIL.platform.radius * s);
+      return out;
+    }
     return null;
   }
+  const pickC = new THREE.Vector3();
   // 即時資料按需讀取（F40）：只有車站泡泡開著、且在「台北現在」模式時，才讀該站所屬系統（站號 C 開頭為輕軌，其餘為捷運；哈瑪星同站兩者都有）。
   // main.js 的 openTalk 呼叫 onOpen、closeTalk 呼叫 onClose；模擬時刻模式（live 為 false）不讀。泡泡內容每秒重算，資料回來後自然換成即時
   let openSt = null;

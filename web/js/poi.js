@@ -424,6 +424,8 @@ export function buildPoi({ scene, data, scene0, float, labels, camera, canvas, c
   }
   const pickM = new THREE.Matrix4();
   const pickC = new THREE.Vector3();
+  const localRay = new THREE.Ray();
+  const BOX_C = new THREE.Vector3(0, 0.5, 0);
 
   const canHover = matchMedia("(hover: hover) and (pointer: fine)").matches;
   let hoverAt = null;
@@ -489,6 +491,16 @@ export function buildPoi({ scene, data, scene0, float, labels, camera, canvas, c
   return {
     items: real,
     tapThrough,
+    // 游標下景點選取盒被射線穿過的深淺：射線換到盒子自身的單位座標（各邊長 1）後到盒中心的距離，0 為正中心、0.5 約為貼邊；
+    // 沒點到景點回傳 Infinity。main 用來和車站比較（transit-core.js 的 yieldsToPoi）
+    pickDepth(x, y) {
+      const k = pick(x, y);
+      if (k < 0) return Infinity;
+      proxy.getMatrixAt(k, pickM);
+      localRay.copy(raycaster.ray).applyMatrix4(pickM.invert());
+      localRay.direction.normalize();
+      return localRay.distanceToPoint(BOX_C);
+    },
     get layer() {
       return layer;
     },
