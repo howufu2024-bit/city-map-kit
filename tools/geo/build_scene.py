@@ -372,11 +372,26 @@ def main_archipelago():
         g, inset = island_shape(r['poly'], min_area)
         pcs.append({'name': r['name'], 'en': r['en'], 'township': r['township'], 'raw': r['poly'], 'shape0': g, 'inset': inset, 'poly': g,
                     'center': (r['poly'].centroid.x, r['poly'].centroid.y)})
+    # 選用：layout.piece_scale {塊名: 倍率}，單塊以真實形心為中心等比放大（1.0 至 2.0）；未設的塊與整個鍵缺省時輸出與舊版逐位元組相同
+    ps = lay.get('piece_scale') or {}
+    names = {p['name'] for p in pcs}
+    for k, v in ps.items():
+        if k not in names:
+            raise SystemExit('layout.piece_scale 的塊名不存在：%s' % k)
+        if not isinstance(v, (int, float)) or isinstance(v, bool) or not (1.0 <= float(v) <= 2.0):
+            raise SystemExit('layout.piece_scale[%s] 必須介於 1.0 至 2.0：%r' % (k, v))
+    for p in pcs:
+        p['scale'] = float(ps.get(p['name'], 1.0))
+        p['origin'] = (p['raw'].centroid.x, p['raw'].centroid.y)
+        p['shape_u'] = p['shape0']  # 未放大的形狀（道路裁切用）
+        p['tops0'] = p['shape0'].buffer(-TOP_INSET, join_style='round')
+        if p['scale'] != 1.0:
+            p['shape0'] = affinity.scale(p['shape0'], p['scale'], p['scale'], origin=p['origin'])
+            p['poly'] = p['shape0']
     offs = A.compress(pcs, lay['anchor'], float(lay['sea_gap']), float(lay['min_ratio']))
     for p in pcs:
         p['offset'] = offs[p['name']]
         p['shape'] = affinity.translate(p['shape0'], *p['offset'])
-        p['tops0'] = p['shape0'].buffer(-TOP_INSET, join_style='round')
     gen = {g['name']: g.get('en', '') for g in groups_def['groups']}
     by_piece = {p['name']: p for p in pcs}
     for gi, g in enumerate(groups_def['groups']):
@@ -402,20 +417,25 @@ def main_archipelago():
                 poi[item.get('district')] = poi.get(item.get('district'), 0) + 1
     area_km2 = {x['name']: x.get('area_km2') for x in groups_def['pieces']}
 
-    def xf(off):
-        return {'origin': [0, 0], 'scale': 1, 'offset': [round(off[0], 6), round(off[1], 6)]}
+    def xf(p):
+        # apply_xform：世界 = (真實 - origin) * scale + offset；放大塊以真實形心為 origin，offset = 形心 + 壓縮平移
+        off = p['offset']
+        if p['scale'] == 1.0:
+            return {'origin': [0, 0], 'scale': 1, 'offset': [round(off[0], 6), round(off[1], 6)]}
+        o = p['origin']
+        return {'origin': [round(o[0], 6), round(o[1], 6)], 'scale': p['scale'], 'offset': [round(o[0] + off[0], 6), round(o[1] + off[1], 6)]}
 
     islands_out, districts_out = [], []
     for gi, g in enumerate(groups_def['groups']):
         ms = [by_piece[m] for m in g['members']]
         gg = unary_union([p['shape'] for p in ms])
         islands_out.append({'name': g['name'], 'en': gen[g['name']], 'isl': gi, 'districts': list(g['members']), 'color': ms[0]['color'],
-                            'poi': poi.get(g['name'], 0) + sum(poi.get(p['name'], 0) for p in ms), 'xform': xf(ms[0]['offset']),
+                            'poi': poi.get(g['name'], 0) + sum(poi.get(p['name'], 0) for p in ms), 'xform': xf(ms[0]),
                             'polys': [poly_out(q) for q in polys(gg)], 'label': island_label(gg)})
         for p in ms:
             rocks = [q for q in polys(p['shape']) if q.area >= 0.5]
             districts_out.append({'name': p['name'], 'en': p['en'], 'area_km2': area_km2.get(p['name']), 'color': p['color'], 'poi': poi.get(p['name'], 0),
-                                  'isl': gi, 'island': g['name'], 'xform': xf(p['offset']),
+                                  'isl': gi, 'island': g['name'], 'xform': xf(p),
                                   'polys': [poly_out(q) for q in polys(p['shape'])], 'label': label_point(p['shape']),
                                   'rock': [ring_out(q.exterior.coords) for q in rocks],
                                   'anchors': [[r2(a.x), r2(a.y)] for a in (polylabel(q, tolerance=0.2) for q in rocks)]})
@@ -431,7 +451,11 @@ def main_archipelago():
                 for seg in lines(line.intersection(p['tops0'])):
                     if seg.length < 0.15:
                         continue
-                    coords = [[r2(x + p['offset'][0]), r2(z + p['offset'][1])] for x, z in seg.simplify(0.02).coords]
+                    sc, o = p['scale'], p['origin']
+                    if sc == 1.0:
+                        coords = [[r2(x + p['offset'][0]), r2(z + p['offset'][1])] for x, z in seg.simplify(0.02).coords]
+                    else:
+                        coords = [[r2((x - o[0]) * sc + o[0] + p['offset'][0]), r2((z - o[1]) * sc + o[1] + p['offset'][1])] for x, z in seg.simplify(0.02).coords]
                     roads.append({'name': pr.get('name', ''), 'highway': pr.get('highway', ''), 'ref': pr.get('ref', ''), 'num': None,
                                   'isl': p['isl'], 'district': p['name'], 'coords': coords})
 
@@ -465,7 +489,7 @@ def main_archipelago():
 
     anchor = next(p for p in pcs if p['township'] == lay['anchor'])
     ac = anchor['center']
-    rb = unary_union([p['shape0'] for p in pcs]).bounds
+    rb = unary_union([p['shape_u'] for p in pcs]).bounds
     real_area = (rb[2] - rb[0]) * (rb[3] - rb[1])
     new_area = (maxx - minx) * (maxz - minz)
     print('scene.json %d bytes, scene-roads.json %d bytes, %.1fs' % (os.path.getsize(out1), os.path.getsize(out2), time.time() - t0))

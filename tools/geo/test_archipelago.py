@@ -150,6 +150,10 @@ try:
     work = os.path.join(tmp, 'matsu')
     shutil.copytree(SRC, work, ignore=shutil.ignore_patterns('raw', 'scene*.json'))
     env = dict(os.environ, CITY_DIR=work)
+    _cp = os.path.join(work, 'city.config.json')
+    _cfg0 = json.load(open(_cp, encoding='utf-8'))
+    _cfg0.get('layout', {}).pop('piece_scale', None)  # 第二部分前段驗證「未放大」的基本行為；放大另在最後一段驗證
+    json.dump(_cfg0, open(_cp, 'w', encoding='utf-8'), ensure_ascii=False)
 
     def build():
         r = subprocess.run([PY, '-X', 'utf8', os.path.join(HERE, 'build_scene.py')], env=env, cwd=ROOT, capture_output=True, text=True, encoding='utf-8')
@@ -289,6 +293,59 @@ try:
     new_area = (nb_[2] - nb_[0]) * (nb_[3] - nb_[1])
     print('外接框面積比值 %.4f（真實 %.0f，壓縮後 %.0f）' % (new_area / real_area, real_area, new_area))
     check('全部塊平移後外接框面積 <= 真實外接框面積 × 0.35', new_area <= 0.35 * real_area, new_area / real_area)
+
+    # ---- layout.piece_scale
+    def mask(path):
+        return re.sub(r'"(generated_at)":"[^"]*"', r'"\1":"-"', open(path, encoding='utf-8').read())
+
+    base_s, base_r = mask(sp), mask(rp)
+    base_scene = json.load(open(sp, encoding='utf-8'))
+
+    def set_ps(ps):
+        c = json.load(open(_cp, encoding='utf-8'))
+        if ps is None:
+            c['layout'].pop('piece_scale', None)
+        else:
+            c['layout']['piece_scale'] = ps
+        json.dump(c, open(_cp, 'w', encoding='utf-8'), ensure_ascii=False)
+
+    set_ps({'南竿': 1.0})
+    rc, out, err = build()
+    check('piece_scale 全為 1.0 時輸出與未設相同（scene.json、scene-roads.json 逐位元組）', rc == 0 and mask(sp) == base_s and mask(rp) == base_r)
+    S = 1.3
+    set_ps({'南竿': S})
+    rc, out, err = build()
+    check('piece_scale 南竿 %.1f build_scene exit 0' % S, rc == 0, err[-500:])
+    sc2 = json.load(open(sp, encoding='utf-8'))
+    d2 = {d['name']: d for d in sc2['districts']}
+    xf = d2['南竿']['xform']
+    check('放大塊 xform.scale == %.1f、origin 為真實形心' % S, xf['scale'] == S and all(abs(a - b) < 1e-4 for a, b in zip(xf['origin'], cen(raw_piece['南竿']))), xf)
+    check('其他塊 xform 為 scale 1、origin [0,0]', all(d['xform']['scale'] == 1 and d['xform']['origin'] == [0, 0] for n, d in d2.items() if n != '南竿'))
+    check('islands[南竿鄉].xform 等於南竿塊 xform', next(i for i in sc2['islands'] if i['name'] == '南竿鄉')['xform'] == xf)
+    # xform 套在真實點上與放大後形狀一致
+    g0, _ = BS.island_shape(raw_piece['南竿'], min_area)
+    ox, oz = xf['origin']
+    fx, fz = xf['offset']
+    mapped = affinity.translate(affinity.scale(g0, S, S, origin=(ox, oz)), fx - ox, fz - oz)
+    got = unary_union([Polygon(poly[0], poly[1:]) for poly in d2['南竿']['polys']])
+    check('apply_xform(真實島形) 與 scene 南竿多邊形一致（對稱差面積 < 0.5%）', mapped.symmetric_difference(got).area < 0.005 * got.area, (mapped.symmetric_difference(got).area, got.area))
+    a1 = unary_union([Polygon(poly[0], poly[1:]) for poly in base_scene['districts'][[d['name'] for d in base_scene['districts']].index('南竿')]['polys']]).area
+    check('南竿面積約為 s 平方倍（%.3f，容許 3%%）' % (got.area / a1 / S / S), abs(got.area / a1 / S / S - 1) < 0.03, (got.area, a1))
+    # 道路：真實座標道路經 xform 後落在放大後島形內
+    roads2 = json.load(open(rp, encoding='utf-8'))['roads']
+    nr = [r for r in roads2 if r['district'] == '南竿']
+    out_n = sum(1 for r in nr for x, z in r['coords'] if not got.buffer(0.05).contains(Point(x, z)))
+    check('南竿道路 %d 段，全部端點落在放大後島形內' % len(nr), len(nr) > 0 and out_n == 0, out_n)
+    shapes2 = {n: unary_union([Polygon(poly[0], poly[1:]) for poly in d2[n]['polys']]) for n in d2}
+    mind2 = min(shapes2[a].distance(shapes2[b]) for i, a in enumerate(nm) for b in nm[i + 1:] if raw_piece[a].distance(raw_piece[b]) >= lay['sea_gap'])
+    check('放大後任兩塊（真實間距足夠者）最近距離 >= sea_gap（最小 %.3f）' % mind2, mind2 >= lay['sea_gap'] - 0.02, mind2)
+    for bad_v in (2.5, 0.8):
+        set_ps({'南竿': bad_v})
+        rc, out, err = build()
+        check('piece_scale %.1f 超出 1.0 至 2.0 時 build_scene 失敗' % bad_v, rc != 0)
+    set_ps({'不存在的島': 1.2})
+    rc, out, err = build()
+    check('piece_scale 塊名不存在時 build_scene 失敗', rc != 0)
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 

@@ -41,6 +41,9 @@
     "sea_gap": 4.0,
     "min_ratio": 0.15,
     "min_piece_km2": 0.3,
+    "piece_scale": {
+      "南竿": 1.2
+    },
     "piece_en": {
       "南竿": "Nangan",
       "北竿": "Beigan",
@@ -241,6 +244,7 @@
       "beihai-tunnel-nangan": 2.6,
       "tunnel-88": 2.2,
       "niujiao-village": 3.0,
+      "jinsha-village": 3.0,
       "northern-frontier": 2.2,
       "kunqiu-beach": 2.6,
       "yixiantian": 2.4,
@@ -288,6 +292,7 @@
       "beihai-tunnel-nangan": "beihai-tunnel-nangan",
       "tunnel-88": "tunnel-88",
       "niujiao-village": "niujiao-village",
+      "jinsha-settlement": "jinsha-village",
       "northern-frontier": "northern-frontier",
       "kunqiu-beach": "kunqiu-beach",
       "yixiantian": "yixiantian",

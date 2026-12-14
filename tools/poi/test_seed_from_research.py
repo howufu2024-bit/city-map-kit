@@ -128,8 +128,8 @@ class SeedModelTest(unittest.TestCase):
             recs = json.load(f)
         out = self.seed(recs)
         feat = {o['name']: o.get('landmark_key') for o, r in zip(out, recs) if r.get('featured')}
-        self.assertEqual(feat, {'東莒島燈塔': 'dongju-lighthouse', '東湧燈塔': 'dongyong-lighthouse', '媽祖巨神像': 'mazu-giant-statue', '芹壁聚落': 'qinbi-village', '南竿北海坑道': 'beihai-tunnel-nangan', '八八坑道': 'tunnel-88', '牛角聚落': 'niujiao-village', '國之北疆': 'northern-frontier', '坤坵沙灘': 'kunqiu-beach', '一線天': 'yixiantian', '大坵島': 'daqiu-deer'})
-        self.assertEqual(sum(1 for o in out if 'landmark_key' in o), 11)
+        self.assertEqual(feat, {'東莒島燈塔': 'dongju-lighthouse', '東湧燈塔': 'dongyong-lighthouse', '媽祖巨神像': 'mazu-giant-statue', '芹壁聚落': 'qinbi-village', '南竿北海坑道': 'beihai-tunnel-nangan', '八八坑道': 'tunnel-88', '牛角聚落': 'niujiao-village', '津沙聚落': 'jinsha-village', '國之北疆': 'northern-frontier', '坤坵沙灘': 'kunqiu-beach', '一線天': 'yixiantian', '大坵島': 'daqiu-deer'})
+        self.assertEqual(sum(1 for o in out if 'landmark_key' in o), 12)
 
     def test_idempotent(self):
         recs = [rec('a', 'beach', 'spot'), rec('b', 'historic', 'spot', 'fort')]

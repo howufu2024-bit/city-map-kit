@@ -67,7 +67,7 @@
     ],
     "hours": "全天開放",
     "indoor": false,
-    "featured": false,
+    "featured": true,
     "tags": [
       "聚落",
       "夕陽"
@@ -81,6 +81,7 @@
     ],
     "confidence": "medium",
     "model": "village",
+    "landmark_key": "jinsha-village",
     "x": -2817.4,
     "z": -1992.3,
     "geocode": {

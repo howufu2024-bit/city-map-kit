@@ -43,7 +43,7 @@
     "best_time": ["afternoon", "dinner"],
     "hours": "全天開放",
     "indoor": false,
-    "featured": false,
+    "featured": true,
     "tags": ["聚落", "夕陽"],
     "sources": [
       {"url": "https://taiwan.net.tw/m1.aspx?id=A12-00337&sNo=0001127", "title": "津沙聚落 > 連江縣(馬祖) > 交通部觀光署", "accessed": "2026-11-30"}
