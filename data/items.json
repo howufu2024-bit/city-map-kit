@@ -2,7 +2,7 @@
  "schema": "content-schema.json",
  "version": 1,
  "meta": {
-  "generated_at": "2026-12-13T20:43:50+0800",
+  "generated_at": "2026-12-14T09:52:45+0800",
   "source": "data/poi/seed.json + data/poi/overrides.json",
   "unit_m": 100,
   "counts": {

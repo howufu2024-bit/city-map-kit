@@ -355,7 +355,7 @@
     "best_time": ["morning", "afternoon"],
     "hours": "配合潮汐於退潮時開放",
     "indoor": false,
-    "featured": false,
+    "featured": true,
     "tags": ["沙灘", "方塊海", "賞鳥", "藍眼淚"],
     "sources": [
       {"url": "https://taiwan.net.tw/m1.aspx?id=A12-00507&sNo=0001127", "title": "莒光坤坵沙灘 > 連江縣(馬祖) > 交通部觀光署", "accessed": "2026-11-30"},
@@ -463,7 +463,7 @@
     "highlights": ["位於天王澳左側岬角", "上窄下寬，橋面離海面僅數十公尺", "兩山崖之間築有坑道，以水泥橋相連"],
     "best_time": ["morning", "afternoon"],
     "indoor": false,
-    "featured": false,
+    "featured": true,
     "tags": ["海蝕溝", "拍照"],
     "sources": [
       {"url": "https://www.taiwan.net.tw/m1.aspx?sno=0042654", "title": "馬祖觀光圈 > 交通部觀光署", "accessed": "2026-11-30"},
@@ -491,7 +491,7 @@
     "best_time": ["afternoon", "dinner"],
     "hours": "全天開放",
     "indoor": false,
-    "featured": false,
+    "featured": true,
     "tags": ["最北", "拍照", "夕陽", "藍眼淚"],
     "sources": [
       {"url": "https://www.taiwan.net.tw/m1.aspx?sno=0042654", "title": "馬祖觀光圈 > 交通部觀光署", "accessed": "2026-11-30"},
@@ -754,7 +754,7 @@
     "best_time": ["morning", "afternoon"],
     "hours": "全天開放",
     "indoor": false,
-    "featured": false,
+    "featured": true,
     "tags": ["聚落", "石屋"],
     "sources": [
       {"url": "https://www.matsu-nsa.gov.tw/zh-TW/attractions/1459", "title": "牛角聚落 - 馬祖國家風景區觀光資訊網", "accessed": "2026-12-08"},
@@ -1447,7 +1447,7 @@
     "best_time": ["morning", "afternoon"],
     "hours": "登島船班依管理處公告",
     "indoor": false,
-    "featured": false,
+    "featured": true,
     "tags": ["梅花鹿", "小島"],
     "sources": [
       {"url": "https://www.taiwan.net.tw/m1.aspx?sNo=0001127&id=10448", "title": "大坵島 > 連江縣(馬祖) > 交通部觀光署", "accessed": "2026-12-08"},

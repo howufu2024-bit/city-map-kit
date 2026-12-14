@@ -35,6 +35,18 @@ POI = C.POI
 
 SEED = 20261024
 
+HOUSE_STYLES = ('stone',)
+
+
+def house_style(cfg):
+    """讀城市設定 decor.house_style：未設定回 None（輸出不加鍵）；合法值回該字串；其餘值 SystemExit 並印出允許值。"""
+    v = (cfg.get('decor') or {}).get('house_style')
+    if v is None:
+        return None
+    if v not in HOUSE_STYLES:
+        raise SystemExit('decor.house_style 值不合法：%r；允許值：%s' % (v, ', '.join(HOUSE_STYLES)))
+    return v
+
 # 道路與軌道的淨空半寬（世界單位）。路寬須與 web/js/config.js 的 ROADS.widths、ROADS.numWidth 一致
 ROAD_WIDTHS = {'motorway': 0.22, 'trunk': 0.2, 'primary': 0.16, 'secondary': 0.12, 'tertiary': 0.08, 'other': 0.06}
 NUM_WIDTH = 0.22
@@ -593,10 +605,12 @@ def main():
     check['houses']['house_overlap'] = hx
     check['trees']['house_overlap'] = int(sum(1 for t in trees if len(idx.query(Point(t[0], t[1]).buffer(0.1), predicate='intersects'))))
 
+    style = house_style(C.CFG)
     out = {
         'generated_at': time.strftime('%Y-%m-%dT%H:%M:%S%z'),
         'seed': SEED,
         'note': 'houses: [x, z, ry, type(0 斜屋頂 1 平頂公寓 2 街屋), w, d, floors, body, roof, isl]；trees: [x, z, kind(0 球形 1 錐形 2 椰子), scale, leaf, isl]；props: [x, z, kind(0 路燈 1 花圃), ry, color, isl]；corridors: 每島保留走廊 {isl, lines: 折線 [x, z, x, z, ...], road: 各折線是否沿道路帶（1 時裝飾只讓出較窄的寬度）, hubs: [x, z, 橋頭標籤, 區塊], pois: 景點 id → 區塊, regions, unreached, crossings: 軌道下方穿越點 [x, z, 軌道切線 tx, tz, 軌道索引, 離最近立柱, 選用原因], hubs_dropped: 不接走廊的軌道拱橋端點, gaps: 景點佔地之間的空隙邊 [ax, az, bx, bz, 景點 A, 景點 B], foot: 河上人行小橋 [ax, az, bx, bz]}；ferry: 渡輪碼頭（build_walknet.py 沿用）',
+        **({'house_style': style} if style else {}),
         'houses': houses,
         'trees': trees,
         'props': props,

@@ -100,6 +100,75 @@ function houseFlat() {
   return mergeGeometries(g, false);
 }
 
+// 石屋色盤（純數值）：花崗石牆四色（青白、黃褐、磚紅、灰）、紅瓦、壓瓦石
+const STONE = {
+  body: [0xcfd8d4, 0xc8a878, 0xb4604c, 0x9d9d98],
+  roof: [0xc2513d, 0xb04a38, 0xcc5c46],
+  stone: 0x8a8a85,
+  win: 0x4a3f3a,
+  door: 0x6b4a36,
+  floorMax: 2,
+};
+
+// 屋面上的壓瓦石：小盒貼在斜面上，cx、cz 為斜面位置，a 為斜面傾角，axis 為傾斜方向
+function stoneRoofRocks(list, y0, rise, half, axis, sign, a) {
+  const g = [];
+  for (const [u, v] of list) {
+    // u：沿屋脊方向的位置；v：離屋脊的水平距離（0 在屋脊、half 在屋簷）
+    const y = y0 + rise * (1 - v / half) + 0.012;
+    if (axis === "z") g.push(piece(BOX, { x: u, y, z: sign * v, sx: 0.09, sy: 0.05, sz: 0.07, rx: sign * a }, 2, STONE.stone));
+    else g.push(piece(BOX, { x: sign * v, y, z: u, sx: 0.07, sy: 0.05, sz: 0.09, rz: -sign * a }, 2, STONE.stone));
+  }
+  return g;
+}
+
+// 石屋牆身：花崗石砌牆，正面一門兩小窗，山牆各一小窗
+function stoneBody(g) {
+  g.push(piece(BOX, { sx: 0.9, sz: 0.84 }, 0));
+  g.push(piece(BOX, { x: -0.2, z: 0.42, sx: 0.16, sy: 0.4, sz: 0.04 }, 2, STONE.door));
+  for (const x of [0.12, 0.3]) g.push(piece(BOX, { x, y: 0.5, z: 0.42, sx: 0.1, sy: 0.18, sz: 0.04 }, 3, STONE.win));
+  for (const x of [-0.45, 0.45]) g.push(piece(BOX, { x, y: 0.5, sx: 0.04, sy: 0.18, sz: 0.1 }, 3, STONE.win));
+}
+
+// 石屋甲：兩坡（二落水）紅瓦屋頂，屋面壓石
+function stoneGable() {
+  const g = [];
+  stoneBody(g);
+  g.push(piece(GABLE, { y: 0.98, sx: 1.04, sy: 0.5, sz: 1.06 }, 1));
+  const a = Math.atan2(0.5, 0.53);
+  const rocks = [[-0.3, 0.14], [0.0, 0.3], [0.3, 0.14], [-0.15, 0.42], [0.18, 0.42]];
+  for (const sign of [1, -1]) g.push(...stoneRoofRocks(rocks, 0.98, 0.5, 0.53, "z", sign, a));
+  return mergeGeometries(g, false);
+}
+
+// 石屋乙：四坡（四落水）紅瓦屋頂，屋面壓石
+function stoneHip() {
+  const g = [];
+  stoneBody(g);
+  // 四邊錐體轉 45 度：底面為正方形，半邊長 = 半徑 × 0.7071
+  const hip = new THREE.CylinderGeometry(0, 0.5, 1, 4, 1).translate(0, 0.5, 0);
+  g.push(piece(hip, { y: 0.98, sx: 1.5, sy: 0.46, sz: 1.5, ry: Math.PI / 4 }, 1));
+  const a = Math.atan2(0.46, 0.53);
+  const rocks = [[-0.2, 0.18], [0.2, 0.18], [-0.2, 0.36], [0.2, 0.36]];
+  for (const axis of ["z", "x"]) for (const sign of [1, -1]) g.push(...stoneRoofRocks(rocks, 0.98, 0.46, 0.53, axis, sign, a));
+  return mergeGeometries(g, false);
+}
+
+// 石屋丙：兩坡屋，兩側山牆砌高出屋面成階梯狀
+function stoneWall() {
+  const g = [];
+  stoneBody(g);
+  g.push(piece(GABLE, { y: 0.98, sx: 0.96, sy: 0.5, sz: 1.04 }, 1));
+  for (const x of [-0.46, 0.46]) {
+    g.push(piece(BOX, { x, y: 0.98, sx: 0.08, sy: 0.22, sz: 0.9 }, 0));
+    g.push(piece(BOX, { x, y: 1.2, sx: 0.08, sy: 0.22, sz: 0.5 }, 0));
+  }
+  const a = Math.atan2(0.5, 0.52);
+  const rocks = [[-0.25, 0.14], [0.0, 0.3], [0.25, 0.14], [-0.15, 0.42], [0.15, 0.42]];
+  for (const sign of [1, -1]) g.push(...stoneRoofRocks(rocks, 0.98, 0.5, 0.52, "z", sign, a));
+  return mergeGeometries(g, false);
+}
+
 // 街屋：一樓騎樓（深色內凹）加遮雨棚，上層兩扇窗，頂上招牌
 function houseShop() {
   const g = [];
@@ -271,16 +340,17 @@ export function buildDecor(scene, srcData, keepout = null) {
   const mat = decorMaterial("land");
   const v = (x, y, z) => new THREE.Vector3(x, y, z);
 
-  // 建築：三種造型各一個 InstancedMesh
-  const houseGeos = [houseGable(), houseFlat(), houseShop()];
+  // 建築：三種造型各一個 InstancedMesh（資料 house_style 為 stone 時改用石屋三型）
+  const stone = srcData.house_style === "stone";
+  const houseGeos = stone ? [stoneGable(), stoneHip(), stoneWall()] : [houseGable(), houseFlat(), houseShop()];
   const houses = shuffle(data.houses.slice(), rand);
   const houseMeshes = houseGeos.map((geo, t) =>
     instanced(`decor-house-${t}`, geo, mat, houses.filter((h) => h[3] === t), (h) => ({
       pos: v(h[0], top, h[1]),
       ry: h[2],
-      scale: v(h[4], h[6] * DECOR.floorH, h[5]),
-      c1: DECOR.body[h[7] % DECOR.body.length],
-      c2: DECOR.roof[h[8] % DECOR.roof.length],
+      scale: v(h[4], (stone ? Math.min(h[6], STONE.floorMax) : h[6]) * DECOR.floorH, h[5]),
+      c1: stone ? STONE.body[h[7] % STONE.body.length] : DECOR.body[h[7] % DECOR.body.length],
+      c2: stone ? STONE.roof[h[8] % STONE.roof.length] : DECOR.roof[h[8] % DECOR.roof.length],
       isl: h[9],
     }), true)
   );

@@ -28,6 +28,9 @@
   "labels": {
     "poi_offsets": true
   },
+  "decor": {
+    "house_style": "stone"
+  },
   "stamps": {
     "unit": { "zh": "島", "en": "island" },
     "icons": { "南竿": "temple", "北竿": "house", "東莒": "lighthouse", "東引": "lighthouse" }
@@ -236,7 +239,12 @@
       "mazu-giant-statue": 2.4,
       "qinbi-village": 3.2,
       "beihai-tunnel-nangan": 2.6,
-      "tunnel-88": 2.2
+      "tunnel-88": 2.2,
+      "niujiao-village": 3.0,
+      "northern-frontier": 2.2,
+      "kunqiu-beach": 2.6,
+      "yixiantian": 2.4,
+      "daqiu-deer": 2.2
     }
   },
   "meta_notes": [
@@ -278,7 +286,12 @@
       "mazu-giant-statue": "mazu-giant-statue",
       "qinbi-village": "qinbi-village",
       "beihai-tunnel-nangan": "beihai-tunnel-nangan",
-      "tunnel-88": "tunnel-88"
+      "tunnel-88": "tunnel-88",
+      "niujiao-village": "niujiao-village",
+      "northern-frontier": "northern-frontier",
+      "kunqiu-beach": "kunqiu-beach",
+      "yixiantian": "yixiantian",
+      "daqiu-island": "daqiu-deer"
     },
     "legacy_coord_exempt": ["chaoqun-jiguangbing"]
   }

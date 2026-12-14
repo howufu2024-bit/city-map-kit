@@ -225,6 +225,18 @@ test("labels 區段（選填）：高雄無此區段；poi_offsets 必須是布�
   assert.ok(!renderCityJs(cfg, CITY_DIR).includes("labels"));
 });
 
+test("decor 區段（選填）：高雄無此鍵；有 decor 鍵時前端 city.js 與 Worker city.js 都不含它", () => {
+  assert.equal(cfg.decor, undefined);
+  const withDecor = { ...cfg, decor: { house_style: "stone" } };
+  const site = JSON.parse(readFileSync(join(ROOT, "site.config.json"), "utf8"));
+  assert.ok(!renderCityJs(withDecor, CITY_DIR).includes("decor"));
+  assert.ok(!renderWorkerCityJs(withDecor, site, CITY_DIR).includes("house_style"));
+  assert.equal(renderCityJs(withDecor, CITY_DIR), renderCityJs(cfg, CITY_DIR));
+  const mcfg = JSON.parse(readFileSync(join(ROOT, "cities", "matsu", "city.config.json"), "utf8"));
+  assert.deepStrictEqual(mcfg.decor, { house_style: "stone" });
+  assert.ok(!renderCityJs(mcfg, join(ROOT, "cities", "matsu")).includes("decor"));
+});
+
 test("產生檔 --check 通過", () => {
   const r = spawnSync(process.execPath, [join(ROOT, "tools", "platform", "build_city_js.mjs"), "--check"], { encoding: "utf8" });
   assert.equal(r.status, 0, r.stderr);

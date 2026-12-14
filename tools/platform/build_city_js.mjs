@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 export const FEATURE_KEYS = ["transit", "weather", "theme_roads", "vessels", "landmarks", "quiz", "itineraries", "stamp_routes", "routes", "stamps"];
-const WEB_DROP = ["data_dir", "osm", "placement", "ferries", "post_publish", "meta_notes", "research", "seo"];
+const WEB_DROP = ["data_dir", "osm", "placement", "ferries", "post_publish", "meta_notes", "research", "seo", "decor"];
 
 const fail = (field, why) => { throw new Error(`city.config：${field}：${why}`); };
 const isStr = (v) => typeof v === "string" && v.length > 0;
