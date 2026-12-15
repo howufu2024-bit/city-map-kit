@@ -113,9 +113,12 @@ test("配置：30 座混合（許多同方向、一部分沒有經緯度）不�
 
 test("配置：200 座與 1000 座也排得開（1000 座在 5 秒內算完）", () => {
   check(layoutIslands(mixed(200), { rings, center, avoid }), "200 座");
+  // 只計排版本身；check 逐點比對航線（1000 × 2000 餘點）不計入，避免機器忙時被檢查本身拖過門檻
   const t = Date.now();
-  check(layoutIslands(mixed(1000), { rings, center, avoid }), "1000 座");
-  assert.ok(Date.now() - t < 5000, `1000 座花了 ${Date.now() - t} ms`);
+  const placed = layoutIslands(mixed(1000), { rings, center, avoid });
+  const ms = Date.now() - t;
+  check(placed, "1000 座");
+  assert.ok(ms < 5000, `1000 座花了 ${ms} ms`);
 });
 
 test("配置：先放的不受後放的影響（新增一站時既有小島不搬家），結果可重現", () => {
