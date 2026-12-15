@@ -389,6 +389,8 @@ export function createNav({ camera, dom, limit, focusAt }) {
       s.az = s.azGoal = a.az + (b.az - a.az) * e;
       s.polar = a.polar + (b.polar - a.polar) * e;
       apply();
+      // 飛行中（含中途被打斷）不累積跟隨基準，結束或中斷後第一幀只記錄、不補跳
+      followIsl = -1;
       if (fly.t >= 1) {
         fly = null;
         // 飛到的 target 高度相對所在島頂面的差（例如地標看向三分之一高度），之後跟隨島高時保留
@@ -428,7 +430,18 @@ export function createNav({ camera, dom, limit, focusAt }) {
     let userMoved = keyNow() !== lastKey;
     // 對焦高度：跟隨畫面中心下方的島（含浮動），平移時 lift 逐漸歸零。
     // 單純跟隨島浮動的高度變化不回報，交給主迴圈的 RENDER.animFps 節拍 render，避免繞過節流
-    const wantY = focusAt(target.x, target.z).y + s.lift;
+    const focus = focusAt(target.x, target.z);
+    const wantY = focus.y + s.lift;
+    // 近距離時，同一座島的浮動與下沉直接跟上（島高以 FLOAT.fps 跳格更新，若也走平滑趨近，近距離會看到島與鏡頭交替移動而抖動）；
+    // 距離 FOLLOW_NEAR 以內整段跟上，到 FOLLOW_FAR 線性淡出，遠景維持原本的平滑趨近（畫面與既有基準一致）。
+    // 換島與 lift 改變走下面的平滑趨近
+    const w = clamp((FOLLOW_FAR - s.dist) / (FOLLOW_FAR - FOLLOW_NEAR), 0, 1);
+    if (w > 0 && focus.isl === followIsl && focus.y !== followY) {
+      target.y += (focus.y - followY) * w;
+      apply();
+    }
+    followIsl = focus.isl;
+    followY = focus.y;
     if (Math.abs(wantY - target.y) > 1e-4) {
       const dy = (wantY - target.y) * approach(dt, NAV.focusTau);
       target.y += dy;
@@ -440,6 +453,10 @@ export function createNav({ camera, dom, limit, focusAt }) {
     consume();
     return userMoved;
   }
+  let followIsl = -1;
+  let followY = 0;
+  const FOLLOW_NEAR = 30;
+  const FOLLOW_FAR = 60;
   let lastKey = "";
   const keyNow = () => `${camera.position.x.toFixed(4)},${camera.position.y.toFixed(4)},${camera.position.z.toFixed(4)},${target.x.toFixed(4)},${target.z.toFixed(4)}`;
   function consume() {
